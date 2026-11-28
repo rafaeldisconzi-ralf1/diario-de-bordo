@@ -65,3 +65,13 @@ Fontes: guias de 2026 (viniensina, Jon Loomer, selzee, bir.ch, ugcbuilder, metri
 - Evento: ideal é Compra. Com pouco volume, otimizar um evento mais acima (Iniciar finalização) é aceito, mas conferir toda semana o custo real por venda no app. Meta cita ~50 resultados/semana como referência, não obrigação.
 - Conferir Pixel + API de Conversões (Compra com valor) para o sinal não falhar.
 - Não mudar durante a aprendizagem; 2–3 dias sem mexer.
+
+## Anúncios com preço de Black Friday (28/11/2026)
+- Criados como NOVOS anúncios no conjunto "Homens 25-64 - Reels e Stories" (os antigos continuam ligados):
+  - "Imagens BF - 7 artes R$ 19,90" (utm_content=imagens-bf)
+  - "Videos BF - 6 videos R$ 19,90" (utm_content=videos-bf)
+- Arquivos em `marketing/anuncios/bf-28-11/` (imagens e vídeos). Sem imagem de IA e sem aprimoramentos de IA ligados.
+- Texto principal e título 5 trocados para "Black Friday: R$ 19,90 por mês (de R$ 24,90) só até segunda".
+- Artes d1 (dono sobrou) e n1 (volta vazia) não mostram preço, então não foram refeitas.
+- Como subir arquivo no editor da Meta pelo Chrome: clicar em "Carregar" por JS, achar o `input[type=file]` novo com `find` e usar `file_upload` (até 3,8 MB por vez; achar o campo de novo a cada lote).
+- Depois de segunda 30/11 23:59: pausar os BF (preço volta a R$ 24,90) e voltar aos anúncios com R$ 24,90.
