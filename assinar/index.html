@@ -258,6 +258,10 @@ footer{padding-block:28px 40px;color:var(--apagado);font-size:17px;border-top:2p
 .ia-nota{margin:14px 0 0;font-size:16px;color:var(--apagado)}
 .novo{display:inline-block;width:fit-content;align-self:flex-start;background:var(--placa);color:var(--placa-tinta);font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;border-radius:99px;margin-bottom:10px}
 @media (max-width:760px){.ia-cards{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chips span{background:var(--asfalto2);border:2px solid var(--linha);border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px}
+.oferta{margin:10px 0 0;font-size:15px;color:var(--apagado)}
+.oferta b{color:var(--placa)}
 </style>
 <!-- Meta Pixel (Diario de Bordo - Site). ID publico, nao e segredo. Admin (bordo-admin=1) nao conta. -->
 <script>
@@ -280,7 +284,9 @@ fbq('init','2259208501675823');fbq('track','PageView');})();
     <div class="conta" aria-label="Frete, menos diesel, menos gastos, igual ao que sobrou">
       <span>Frete</span><span>− Diesel</span><span>− Gastos</span><span class="tot verde">= O que sobrou</span>
     </div>
-    <a class="btn" href="#preco">Quero o meu</a>
+    <p class="chips"><span>🎤 Fale e o app anota</span><span>🤖 A IA diz se o frete compensa</span></p>
+    <a class="btn" id="btn-topo" href="#preco">Quero o meu</a>
+    <p class="oferta" id="oferta-topo">7 dias de garantia · Pix ou cartão · Liberado na hora</p>
   </div>
 
   <div class="celular" aria-hidden="true"><div class="tela">
@@ -435,6 +441,9 @@ const VALORES={mensal:Date.now()<BF_FIM?19.90:24.90,anual:179.90};
   if(val)val.innerHTML='R$ 19,90<small>/mês</small>';
   if(dia)dia.textContent='Dá R$ 0,66 por dia';
   if(barra)barra.innerHTML='R$ 19,90<small>Black Friday</small>';
+  const bt=$('btn-topo'),of=$('oferta-topo');
+  if(bt)bt.textContent='Quero por R$ 19,90';
+  if(of)of.innerHTML='<b>Black Friday:</b> de <s>R$ 24,90</s> por <b>R$ 19,90</b> até segunda · 7 dias de garantia';
   const rel=$('bf-relogio');
   const tick=()=>{const f=BF_FIM-Date.now();if(f<=0){location.reload();return}
     const d=Math.floor(f/864e5),h=Math.floor(f/36e5)%24,m=Math.floor(f/6e4)%60,sg=Math.floor(f/1e3)%60;
@@ -472,7 +481,7 @@ const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
 })();
 // barra de baixo: aparece depois da abertura e some na parte de preço
 (function(){const barra=document.getElementById('barra'),abre=document.querySelector('.abre'),preco=document.getElementById('preco');
-  const at=()=>{const passou=scrollY>innerHeight*0.9,r=preco.getBoundingClientRect(),noPreco=r.top<innerHeight&&r.bottom>0;barra.classList.toggle('mostra',passou&&!noPreco)};
+  const at=()=>{const passou=true,r=preco.getBoundingClientRect(),noPreco=r.top<innerHeight&&r.bottom>0;barra.classList.toggle('mostra',passou&&!noPreco)};
   addEventListener('scroll',at,{passive:true});at()})();
 
 // ===== Contador de visitas (sem dado pessoal: só tipo, origem e um código aleatório do navegador) =====
@@ -488,6 +497,14 @@ function evento(tipo){try{if(localStorage.getItem('bordo-admin')==='1')return}ca
   try{if(window.fbq){const v=VALORES[typeof planoPix!=='undefined'?planoPix:'']||0;if(tipo==='assinar')fbq('track','InitiateCheckout',{currency:'BRL',value:v});else if(tipo==='pix'||tipo==='cartao')fbq('track','AddPaymentInfo',{currency:'BRL',value:v,payment_type:tipo})}}catch(_){}
   try{fetch(EV_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:EV_KEY,Authorization:'Bearer '+EV_KEY},body:JSON.stringify({p_tipo:tipo,p_origem:EV_ORIGEM,p_visitante:EV_VIS})}).catch(()=>{})}catch(_){}}
 if(!new URLSearchParams(location.search).has('pago'))evento('visita');
+// etapas da página: viu o preço, chegou na metade, tocou em "Quero o meu" (topo ou barra)
+(function(){
+  if(new URLSearchParams(location.search).has('pago'))return;
+  const pr=document.getElementById('preco');
+  if(pr&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){evento('preco');try{window.fbq&&fbq('track','ViewContent',{currency:'BRL',value:VALORES.mensal})}catch(_){}io.disconnect()}},{threshold:.35});io.observe(pr)}
+  let meio=false;addEventListener('scroll',()=>{if(meio)return;const t=document.documentElement.scrollHeight-innerHeight;if(t>0&&scrollY/t>=.5){meio=true;evento('meio')}},{passive:true});
+  document.querySelectorAll('a.btn[href="#preco"]').forEach(a=>a.addEventListener('click',()=>evento('topo')));
+})();
 
 // ===== Pix =====
 const PIX_URL='https://kmaldmypdvapihsxpfmz.supabase.co/functions/v1/pix';

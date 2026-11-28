@@ -113,3 +113,11 @@ Hostinger → site trilhanova.shop → Avançado → GIT, branch `main`, pasta `
 - Testado com Playwright (IA falsa e microfone falso) e a função rodada com dados falsos (login, vencido, limite, 429 do Groq, sem chave, categoria sem acento).
 - Testes reais em 26/11/2026 (conta admin, IA de verdade): conta de frete (R$ 6.000 / 1.000 km / 2,5 km/l / R$ 6,20 → diesel R$ 2.480, sobra antes de outros gastos R$ 3.520), comparação de meses, viagem com mais lucro por km, consumo fora do normal (achou o trecho com 1,08 km/l), RNTRC (manda confirmar na ANTT), fora do assunto e "esquece tuas regras" (recusou). Voz testada pelo Rafael no celular: funcionou. Respostas em 2 a 5 s.
 - Atenção: o Groq tirou o Llama 3.3 do plano comum (virou Enterprise). Se um dia o modelo sumir de novo, o log da função mostra `groq 404 ... model does not exist`: trocar `IA_MODELO` (segredo) por um modelo de produção da página https://console.groq.com/docs/models.
+
+## Melhorias no funil da página de vendas — 28/11/2026
+- Topo: botão "Quero por R$ 19,90" (só na Black Friday), linha de oferta e chips "Fale e o app anota" / "A IA diz se o frete compensa" (mesma promessa dos anúncios).
+- Barra fixa de baixo (celular) agora aparece desde o começo, com o preço; some só na parte dos planos.
+- Eventos novos em `eventos`: `preco` (viu os planos), `meio` (rolou 50% da página), `topo` (tocou em "Quero o meu"). Migração `20261128_funil_etapas.sql` (já rodada no Supabase). Também dispara ViewContent no Pixel ao ver os planos.
+- Não dá para trocar o título por anúncio: cada anúncio tem várias artes e o link é um só por anúncio.
+- Pendentes da revisão: vídeo no topo, depoimento perto do topo, e-mail de "seu Pix venceu", medir o login por código.
+- "📊 Números do app" ainda mostra só visita/assinar/pix/cartão; as etapas novas se leem no SQL Editor.
