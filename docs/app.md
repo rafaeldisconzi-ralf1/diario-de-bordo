@@ -130,3 +130,5 @@ Hostinger → site trilhanova.shop → Avançado → GIT, branch `main`, pasta `
 - Pagamentos anteriores a 29/11 12:50 UTC foram marcados como já avisados (sem e-mail retroativo).
 - Primeiro envio real: cliente andersonbrandao491 (Pix aprovado 09:59). Sem erro nos logs. Não dá para ver a caixa de saída do nao-responda@ pelo conector de e-mail (ele só enxerga outra caixa).
 - Pendente: conferir com o cliente se o e-mail chegou (e se caiu no spam).
+
+- 29/11/2026: janela do e-mail "pagamento confirmado" ampliada de 24 h para 10 dias (`emails/index.ts`), para avisar a compra de 22/11 que não recebeu e-mail. Só pega linhas com `email_confirmacao=false`, então não reenvia as antigas.

@@ -30,7 +30,7 @@ Deno.serve(async (req) => {
 
     // 1) pagamento confirmado (reserva a linha antes de mandar, para não mandar duas vezes)
     const { data: pagos } = await sb.from("pagamentos").update({ email_confirmacao: true })
-      .eq("status", "approved").eq("email_confirmacao", false).gte("aprovado_em", iso(24 * 60))
+      .eq("status", "approved").eq("email_confirmacao", false).gte("aprovado_em", iso(10 * 24 * 60))
       .select("id,email,plano,valor,dias");
     for (const p of pagos || []) {
       try {
