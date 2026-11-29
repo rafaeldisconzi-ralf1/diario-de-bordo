@@ -121,3 +121,12 @@ Hostinger → site trilhanova.shop → Avançado → GIT, branch `main`, pasta `
 - Não dá para trocar o título por anúncio: cada anúncio tem várias artes e o link é um só por anúncio.
 - Pendentes da revisão: vídeo no topo, depoimento perto do topo, e-mail de "seu Pix venceu", medir o login por código.
 - "📊 Números do app" ainda mostra só visita/assinar/pix/cartão; as etapas novas se leem no SQL Editor.
+
+## E-mails automáticos de compra — 29/11/2026
+- Função `supabase/functions/emails` (Verify JWT desligado; usa o segredo `SMTP_PASS` que já existia). Não mexe na função `pix`.
+- O banco chama a função a cada 5 min (`pg_cron` job `emails-compra`, migração `20261129_emails_compra.sql`, com o cabeçalho `x-cron`).
+- "Pagamento confirmado": vai para pagamento aprovado nas últimas 24 h (coluna `pagamentos.email_confirmacao`). Diz como entrar (e-mail da compra + código de 6 dígitos).
+- "Seu Pix venceu": 1 por pessoa, entre 1 h e 8 h depois do Pix, só se ela não tem pagamento aprovado nem tentou de novo (coluna `email_venceu`).
+- Pagamentos anteriores a 29/11 12:50 UTC foram marcados como já avisados (sem e-mail retroativo).
+- Primeiro envio real: cliente andersonbrandao491 (Pix aprovado 09:59). Sem erro nos logs. Não dá para ver a caixa de saída do nao-responda@ pelo conector de e-mail (ele só enxerga outra caixa).
+- Pendente: conferir com o cliente se o e-mail chegou (e se caiu no spam).
