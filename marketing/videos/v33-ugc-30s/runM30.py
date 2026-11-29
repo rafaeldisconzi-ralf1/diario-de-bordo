@@ -1,0 +1,26 @@
+from edit import *
+L='/home/claude/ugc/lib/'
+Y,G='Y','G'
+build(dict(dir='/home/claude/ugc/m30/build',video='/home/claude/ugc/m30/joined.mp4',out='/home/claude/ugc/m30/ugc-30s-final.mp4',dur=30,
+music=L+'music30.wav',
+icon='/home/claude/diario-de-bordo/marketing/videos/v29-pack-27-11/icon-512.png',
+caps=[("RODOU O MÊS INTEIRO",{"MÊS":Y,"INTEIRO":Y},0,1.3),
+("E NÃO SABE QUANTO SOBROU?",{"SOBROU?":Y},1.3,2.8),
+("DIESEL, PEDÁGIO,",{"DIESEL,":Y,"PEDÁGIO,":Y},3.1,4.7),
+("DIÁRIA, COMIDA...",{"DIÁRIA,":Y,"COMIDA...":Y},4.7,6.5),
+("QUANDO VÊ, O DINHEIRO",{},6.9,7.95),
+("DO FRETE JÁ FOI.",{"JÁ":Y,"FOI.":Y},7.95,9.3),
+("O DIÁRIO DE BORDO RESOLVE.",{"DIÁRIO":Y,"DE":Y,"BORDO":Y},9.8,11.3),
+("ABASTECEU,",{},11.65,12.65),
+("APERTA O MICROFONE",{"MICROFONE":Y},12.75,13.75),
+("E FALA O VALOR.",{"VALOR.":Y},13.75,15.0),
+("ELE ANOTA SOZINHO",{"SOZINHO":Y},15.15,16.45),
+("E JÁ MOSTRA QUANTO SOBROU",{"SOBROU":G},16.5,18.7),
+("É MENOS DE UM REAL POR DIA,",{"UM":G,"REAL":G},18.95,20.9),
+("E TEM 7 DIAS DE GARANTIA.",{"7":G,"DIAS":G,"DE":G,"GARANTIA.":G},21.2,23.4),
+("TOCA EM SAIBA MAIS",{"SAIBA":Y,"MAIS":Y},24.1,25.6),
+("E COMECE HOJE.",{"HOJE.":Y},25.6,26.95)],
+overlays=[dict(png=L+'p2s.png',x=790,y=800,a=12.8,b=15.0),dict(png=L+'p1s.png',x=790,y=800,a=15.2,b=16.5),dict(png=L+'p3s.png',x=790,y=800,a=16.6,b=18.7)],
+outro=[("DIÁRIO DE BORDO",130,WH),("Veja quanto SOBROU",84,GR),("7 DIAS DE GARANTIA",96,YEL),("Toque em Saiba mais",84,WH)],
+outro_at=27.0,
+sfx=[('whoosh',1.25),('whoosh',3.05),('whoosh',6.85),('whoosh',9.25),('pop',9.85),('whoosh',12.7),('pop',12.95),('whoosh',15.1),('click',15.4),('whoosh',16.45),('ding',16.9),('coin',16.95),('whoosh',18.75),('pop',21.25),('whoosh',24.05),('whoosh',26.95)]))

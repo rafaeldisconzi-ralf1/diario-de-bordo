@@ -44,3 +44,11 @@ Obs. 20/11: Zé Parte 6 e 7 sem votos (0 comentários). Rafael pediu algo novo, 
 | Qua 25/11 19:00 | vid7 orgânico "Quanto sobrou?" (COM voz e legenda, 21,6 s; vid4 do anúncio sem o "Toque em Saiba mais", final Comenta APP; marketing/anuncios/fds-21-11/videos/vid7-org-quanto-sobrou.mp4, engine ?v=D) | "Caminhoneiro, você sabe quanto sobrou da sua última viagem?" · R$ 24,90, 7 dias de garantia · Comenta APP | programado 23/11, FB+IG, legendas automáticas do Meta desligadas. Qua 7h fica livre para a resposta do Zé (V15) |
 | Qui 26/11 19:00 | V16 "Tem dono de caminhão rodando de graça" (COM voz e legenda, 29 s, pasta v25-desafio-quiz, rodando-de-graca.mp4) | Gancho polêmico · Curitiba→Salvador frete R$ 12 mil · só diesel = R$ 4.992 x de verdade R$ 2.532 (metade) · "Você faz essa conta toda viagem?" · Comenta APP | programado 24/11, FB+IG, legendas automáticas desligadas. Substituiu o desafio quiz SEM voz (excluído: Rafael quer sempre narração) |
 | Qua 25/11 07:00 | V17 resposta do Zé (COM voz e legenda, 34,75 s, pasta v26-ze-resposta) | "Ontem o Zé perguntou: qual frete paga mais? Hora da conta." · A R$ 350/dia x B R$ 200/dia · Comenta APP | programado 24/11 às 23h, FB+IG pelo "Criar reel" do Business Suite, legendas automáticas desligadas. Legenda: "Ontem o Zé perguntou… Comenta APP" + 5 hashtags |
+
+## Programados no Business Suite (29/11/2026) — Facebook + Instagram juntos, "Criar reel", legendas automáticas do Meta desligadas
+| Data e hora | Post | Tema/gancho |
+|---|---|---|
+| Dom 29/11 11:00 | UGC 30 s (IA, ator de camiseta verde; pasta v33-ugc-30s, versão 720p) | "Controle de frete: quanto sobrou da sua viagem?" · problema → solução → "menos de um real por dia, 7 dias de garantia" · Comenta APP |
+| Dom 29/11 19:00 | UGC demonstração 10 s (IA, ator de polo branca; v32-ugc-angulos/ugc-c) | "App para caminhoneiro: lance o diesel só falando." · Comenta APP |
+Programado a pedido do Rafael às 10h20 de 29/11. Os dois entraram na lista de Programados (4 linhas: FB e IG de cada). Os vídeos subidos são cópias 720p leves (3,4 MB e 2,8 MB) por causa do limite do envio pelo Chrome.
+

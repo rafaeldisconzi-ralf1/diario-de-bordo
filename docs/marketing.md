@@ -123,6 +123,7 @@ Criado em 10/11/2026, perfil vazio. Arquivos em `marketing/instagram/` (`perfil.
 | V31 ganchos fortes (26/11, voz+legenda; pasta v31-ganchos) | "Pagou pra trabalhar" (−R$ 400 no mês) · "Para! Não aceita esse frete" (IA: −R$ 1.060) · "Frete bonito é armadilha" (R$ 10 mil sobra menos que R$ 7 mil) | Toque em Saiba mais |
 | V30 UGC Grok (26/11; pasta v30-ugc-grok) | Apresentador de IA: "esse app faz a conta do frete pra você" | Toque em Saiba mais |
 | V32 UGC 3 ângulos (28/11; pasta v32-ugc-angulos; Grok + edit.py) | A depoimento real (lê print real) · B "pagou pra trabalhar" · C demonstração (abastecer falando) | 7 dias de garantia · Toque em Saiba mais |
+| V33 UGC 30 s (28/11; pasta v33-ugc-30s; 3 clipes do Grok juntos) | "Rodou o mês inteiro e não sabe quanto sobrou?" · diesel, pedágio, diária, comida | "É menos de um real por dia, 7 dias de garantia. Toca em saiba mais" · ator não fala o nome do app |
 - Versões de anúncio (26/11): r1ad, r2ad, r3bad em v29-pack-27-11/out (gerar.py cria a partir de r1/r2/r3b; final "Toque em Saiba mais").
 - Telas da IA (26/11): prints reais do app no Playwright com Supabase/IA falsos e dados inventados, em `marketing/videos/v29-pack-27-11/telas/` (shots.py refaz). Respostas batem com os dados (custo R$ 3,53/km).
 - Gancho "o único app com IA pro caminhoneiro": NÃO usar "único" (não dá para provar; há apps com IA no exterior e o Meta pode reprovar). Usar "o app do caminhoneiro que tem IA" / "IA que só entende de caminhão".
@@ -133,3 +134,4 @@ Criado em 10/11/2026, perfil vazio. Arquivos em `marketing/instagram/` (`perfil.
 - Para anúncio, dá para mandar direto para a seção: link da página com `#ia` no fim.
 
 - UGC no Grok (28/11): fluxo = imagem 9:16 (prompt com cabine/caminhão real, sem texto) → vídeo 10 s com a fala exata no prompt → baixar pelo Chrome → `edit.py` (legenda, telas, música, efeitos, cartão final). Rafael aprovou: sem aviso de IA; pode juntar clipes de 10 s para vídeo maior. Ator nunca finge ser cliente. Rotação de ângulos em `marketing/videos/v32-ugc-angulos/roteiro.md`.
+- Vídeo longo no Grok (28/11): o Grok só faz 10 s, então fazer 3 clipes (mesma imagem do ator, fala dividida em problema / solução / oferta) e juntar com cortes secos. `edit.py` aceita `dur=`. Nunca pôr "Diário de Bordo" na fala do ator (voz de IA erra "Bordo"); usar "esse app" e mostrar o nome na tela. Detalhes em `v33-ugc-30s/roteiro.md`.

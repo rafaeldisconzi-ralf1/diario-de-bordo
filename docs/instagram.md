@@ -186,6 +186,13 @@ Conclusão: a pergunta (enquete) pesa mais que a duração. A Parte 1 (37 s) seg
 - Automação "Comenta APP" (Caixa de Entrada → Automações → Comentar para enviar mensagem): quem comenta APP em qualquer post recebe um direct com o link de vendas; o comentário recebe "Enviei uma mensagem para você!".
 - Falta testar com outra conta. Se for pedir "Comenta APP", escrever isso na legenda/vídeo.
 
+## 15. Programar Reel pelo Claude no Chrome (testado 29/11/2026)
+O manual dizia que o navegador do Claude não envia arquivos. **Dá para enviar**, com este caminho:
+1. Gerar uma cópia do vídeo de **até 3,8 MB** (limite da ferramenta; 720x1280, ~860 kbps serve para 30 s). Levar ao PC do Rafael com `device_commit_files` (Downloads) e depois `device_stage_files` (só assim o `file_upload` aceita o caminho `/mnt/user-data/uploads/Downloads/...`).
+2. No Business Suite → Criar reel: antes de clicar em "Adicionar vídeo", rodar um JS que troca `HTMLInputElement.prototype.click` para não abrir a janela do Windows e deixar o `<input type=file>` no DOM; clicar no botão; achar o campo com `find` ("hidden video file input") e chamar `file_upload` com a origem `https://business.facebook.com`.
+3. Legenda na caixa de texto → Avançar (Editar, não mexer) → Avançar (Compartilhar): desmarcar "Legendas ocultas" → "Programar" → horas e minutos (clicar na hora, digitar 2 dígitos; clicar nos minutos, digitar 2 dígitos; um campo por vez) → botão azul final vira "Programar". Conferir em Conteúdo → Programados (4 linhas por vídeo: Facebook e Instagram).
+Cuidado: pedir "Programar" antes do botão final (lição de 17/11). Mínimo de 20 minutos à frente.
+
 ## Fontes
 - [Mosseri: 3 sinais (Blck Alpaca resume)](https://blckalpaca.at/en/knowledge-base/social-media/social-media-algorithms-distribution/instagram-algorithm-2026)
 - [Limite de 5 hashtags (Social Media Today)](https://www.socialmediatoday.com/news/instagram-implements-new-limits-on-hashtag-use/808309/)

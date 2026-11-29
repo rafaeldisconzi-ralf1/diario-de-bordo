@@ -57,6 +57,7 @@ def sfx(events,path,T=10.5):
     w=wave.open(path,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(44100)
     w.writeframes((out*32767).astype(np.int16).tobytes());w.close()
 def build(cfg):
+    D=cfg.get('dur',10)
     d=cfg['dir'];os.makedirs(d,exist_ok=True)
     ins=['-i',cfg['video']];fc=[];idx=1;layers=[]
     for i,(t,hl,a,b) in enumerate(cfg['caps']):
@@ -65,18 +66,18 @@ def build(cfg):
     for o in cfg.get('labels',[]):
         p=f"{d}/lab{abs(hash(o['text']))%9999}.png";label(o['text'],p,o['y']);layers.append((p,0,0,o['a'],o['b']))
     for p,*_ in layers: ins+=['-i',p]
-    ins+=['-loop','1','-t','10','-i',f'{d}/outro.png']
+    ins+=['-loop','1','-t',str(D),'-i',f'{d}/outro.png']
     outro(cfg['outro'],f'{d}/outro.png',cfg['icon'])
-    ins=['-i',cfg['video']]+sum([['-i',p] for p,*_ in layers],[])+['-loop','1','-t','10','-i',f'{d}/outro.png']
+    ins=['-i',cfg['video']]+sum([['-i',p] for p,*_ in layers],[])+['-loop','1','-t',str(D),'-i',f'{d}/outro.png']
     chain=['[0:v]scale=1080:-2:flags=lanczos,crop=1080:1920,setsar=1[b]'];prev='b'
     for i,(p,x,y,a,b) in enumerate(layers):
         chain.append(f"[{prev}][{i+1}]overlay={x}:{y}:enable='between(t,{a},{b})'[v{i}]");prev=f'v{i}'
     o=len(layers)+1;T=cfg['outro_at']
     chain.append(f"[{o}:v]format=rgba,fade=t=in:st={T}:d=0.25:alpha=1[o]")
     chain.append(f"[{prev}][o]overlay=eof_action=pass,format=yuv420p[v]")
-    sfx(cfg['sfx'],f'{d}/sfx.wav')
+    sfx(cfg['sfx'],f'{d}/sfx.wav',T=D+0.5)
     vid=f'{d}/video.mp4'
-    subprocess.run(['ffmpeg','-v','error','-y']+ins+['-filter_complex',';'.join(chain),'-map','[v]','-an','-c:v','libx264','-crf','20','-preset','veryfast','-r','30','-t','10',vid],check=True)
+    subprocess.run(['ffmpeg','-v','error','-y']+ins+['-filter_complex',';'.join(chain),'-map','[v]','-an','-c:v','libx264','-crf','20','-preset','veryfast','-r','30','-t',str(D),vid],check=True)
     mus=cfg.get('music',HERE+'/music.wav')
     af="[1:a]volume=0.5,lowpass=f=5000[m];[m][0:a]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=300[md];[2:a]volume=0.45[sx];[0:a][md][sx]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-16:TP=-1.5[a]"
-    subprocess.run(['ffmpeg','-v','error','-y','-i',cfg['video'],'-i',mus,'-i',f'{d}/sfx.wav','-i',vid,'-filter_complex',af,'-map','3:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','160k','-t','10',cfg['out']],check=True)
+    subprocess.run(['ffmpeg','-v','error','-y','-i',cfg['video'],'-i',mus,'-i',f'{d}/sfx.wav','-i',vid,'-filter_complex',af,'-map','3:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','160k','-t',str(D),cfg['out']],check=True)
