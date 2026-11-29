@@ -40,3 +40,8 @@ Regras para o Instagram (conta nova, ainda frágil):
 | 25/11/2026 | IA no app pelo Groq (plano grátis), chat só de caminhão + lançamento por voz que só preenche o formulário | diferencial difícil de copiar (usa os números do próprio motorista); voz ajuda quem tem dificuldade de digitar; o motorista sempre confere antes de salvar |
 | 27/11/2026 | Black Friday com desconto real: mensal R$ 19,90 até 30/11 23h59 | "Preço de Black Friday" sem baixar preço é Black Fraude; o mensal é a porta de entrada |
 | 27/11/2026 | Tirado o "preço de lançamento" (vale R$ 49,90) da página de vendas | pedido do Rafael; a oferta da vez é a Black Friday |
+
+## 29/11/2026 — Rafael: direct de promoção só para quem comentou E já segue a conta
+- Só mandar direct de oferta para quem comentou nos posts **e** está na lista de seguidores (conferir em Seguidores → pesquisar o @). Quem não segue: não mandar.
+- Cada texto diferente e ligado ao comentário da pessoa. Sem link na 1ª mensagem (só se a pessoa pedir). Espera mínima de 5 min entre um e outro.
+- 29/11: enviados 2 direct (d_felipe__ e davi.vidal01). O Davi **não segue** (enviado antes da regra). Dos outros que comentaram, nenhum segue.
