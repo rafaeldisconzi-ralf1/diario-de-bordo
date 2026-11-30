@@ -77,3 +77,5 @@ Fontes: guias de 2026 (viniensina, Jon Loomer, selzee, bir.ch, ugcbuilder, metri
 - Depois de segunda 30/11 23:59: pausar os BF (preço volta a R$ 24,90) e voltar aos anúncios com R$ 24,90.
 
 - 29/11/2026 23h50: Rafael pediu para tirar o que não rendeu. Dados 28–29/11: "Videos - 6 videos 9x16" R$ 79,24 e 16 inícios de compra (R$ 4,95 cada); "Imagens BF" R$ 2,37 e 2 inícios; "Videos BF" R$ 1,98 e 0; "Imagens - 9 artes" R$ 1,30 e 0. **Pausados:** "Imagens - 9 artes 9x16" e "Videos BF - 6 videos". Ativos: "Videos - 6 videos 9x16" e "Imagens BF - 7 artes". Amostra pequena (os pausados quase não receberam verba). Saldo pré-pago R$ 91,20; segunda é o último dia (R$ 40).
+
+- 30/11/2026 08h: Rafael aprovou a continuação em dezembro. Saldo R$ 82,50. Conjunto "Homens 25-64 - Reels e Stories": **término movido de 30/11 para 02/12 23:59** (publicado). Falta (planejado para 00h05 de 01/12): pausar "Imagens BF" e baixar o orçamento de R$ 40 para **R$ 20/dia** (≈ R$ 40 no total em 01 e 02/12). Fica no ar só "Videos - 6 videos 9x16". Atenção: o conjunto pode gastar até R$ 70 num dia; o saldo limita. Custo por venda real do fim de semana ≈ R$ 40 (teto R$ 45).
