@@ -75,3 +75,5 @@ Fontes: guias de 2026 (viniensina, Jon Loomer, selzee, bir.ch, ugcbuilder, metri
 - Artes d1 (dono sobrou) e n1 (volta vazia) não mostram preço, então não foram refeitas.
 - Como subir arquivo no editor da Meta pelo Chrome: clicar em "Carregar" por JS, achar o `input[type=file]` novo com `find` e usar `file_upload` (até 3,8 MB por vez; achar o campo de novo a cada lote).
 - Depois de segunda 30/11 23:59: pausar os BF (preço volta a R$ 24,90) e voltar aos anúncios com R$ 24,90.
+
+- 29/11/2026 23h50: Rafael pediu para tirar o que não rendeu. Dados 28–29/11: "Videos - 6 videos 9x16" R$ 79,24 e 16 inícios de compra (R$ 4,95 cada); "Imagens BF" R$ 2,37 e 2 inícios; "Videos BF" R$ 1,98 e 0; "Imagens - 9 artes" R$ 1,30 e 0. **Pausados:** "Imagens - 9 artes 9x16" e "Videos BF - 6 videos". Ativos: "Videos - 6 videos 9x16" e "Imagens BF - 7 artes". Amostra pequena (os pausados quase não receberam verba). Saldo pré-pago R$ 91,20; segunda é o último dia (R$ 40).
