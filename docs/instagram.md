@@ -222,3 +222,11 @@ Cuidado: pedir "Programar" antes do botão final (lição de 17/11). Mínimo de 
 O Rafael reprovou: os posts de 29/11 (cópias 720p subidas por mim) tiveram menos views e ele quer o jeito de sempre.
 **Jeito certo:** deixar o "Criar reel" aberto com a legenda digitada, copiar o vídeo ORIGINAL (1080p) para a pasta Downloads dele com nome claro (ex.: SEG-30-11-07h-nome.mp4) e avisar. Ele escolhe o arquivo e programa.
 Dica: se o Business Suite disser "Nenhuma Página ou perfil", trocar o ativo em "Trocar portfólio empresarial" para a Página "Diário de Bordo C…, appdiario…" (page_id 1444453755417487).
+
+## Aprendizado: Reel do @maxcarrau.ia sobre postar o mesmo vídeo em todos os apps (30/11/2026)
+Lido pela legenda (texto na tela + legenda do post). Não ouvi o áudio; li um quadro a cada 2 s, então pode faltar palavra.
+- Ideia: 1 vídeo, 6 passos: (1) legenda reescrita para cada app (ex.: gancho diferente no LinkedIn), (2) capa e configurações de cada app, (3) melhor horário de cada app, (4) **Reel de teste** no Instagram (aparece primeiro para quem não segue), (5) **Scoreboard** 48 h depois (placar de views por app), (6) **"bis"**: repostar o vencedor com legenda nova. "O mesmo vídeo ganha uma segunda chance."
+- Roda numa ferramenta paga (Pozy, US$ 29/mês segundo um comentário). **Nada pago sem o ok do Rafael.** As 6 skills são entregues por DM a quem comenta CLIPS (não recebemos).
+- Formato do vídeo: legenda grande no centro, animação simples (mascote pixel), cara falando embaixo, 40 s, e fecha com 3 passos ("salve, siga, comente CLIPS") e entrega por DM.
+- O que já fazemos: Reel de teste (1.000 seguidores), horário 18h–21h, ler resultado depois de 48 h.
+- O que dá para copiar de graça: (a) **repostar o Reel vencedor com gancho/legenda novos** depois de 2–3 semanas; (b) **placar simples** por post (views, salvamentos, envios) 48 h depois, na planilha/registro; (c) legenda diferente para Instagram e Facebook (hoje é a mesma); (d) fechar vídeo com "comente PALAVRA que eu mando X" (respeitando nosso limite de DMs).
