@@ -217,3 +217,8 @@ Cuidado: pedir "Programar" antes do botão final (lição de 17/11). Mínimo de 
 - [Mosseri: segundos assistidos (Hypebot)](https://www.hypebot.com/how-instagram-reels-algorithm-works.md)
 - [Séries com cliffhanger: 3 a 5 partes (Influencers Time)](https://www.influencers-time.com/cliffhanger-series-the-retention-loop-that-beats-one-off-pos/)
 - [Reels vinculados (eMarketer)](https://www.emarketer.com/content/instagram-introduces-linked-reels-enable-serialized-storytelling-drive-engagement)
+
+### Aviso (29/11/2026): não usar mais o truque do Chrome para subir vídeo
+O Rafael reprovou: os posts de 29/11 (cópias 720p subidas por mim) tiveram menos views e ele quer o jeito de sempre.
+**Jeito certo:** deixar o "Criar reel" aberto com a legenda digitada, copiar o vídeo ORIGINAL (1080p) para a pasta Downloads dele com nome claro (ex.: SEG-30-11-07h-nome.mp4) e avisar. Ele escolhe o arquivo e programa.
+Dica: se o Business Suite disser "Nenhuma Página ou perfil", trocar o ativo em "Trocar portfólio empresarial" para a Página "Diário de Bordo C…, appdiario…" (page_id 1444453755417487).
