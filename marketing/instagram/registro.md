@@ -56,6 +56,7 @@ Programado a pedido do Rafael às 10h20 de 29/11. Os dois entraram na lista de P
 ## Para segunda 30/11/2026 (jeito certo: legenda pronta, Rafael escolhe o vídeo original)
 | Hora | Vídeo (original 1080p, na pasta Downloads) | Tema |
 |---|---|---|
-| 07:00 | SEG-30-11-07h-ze-posto.mp4 (v29-pack-27-11/out/posto.mp4, 30 s) | Zé: "Qual posto sai mais barato?" A ou B (resposta amanhã) |
+| 08:40 (era 07:00, perdeu a hora) | SEG-30-11-07h-ze-posto.mp4 (v29-pack-27-11/out/posto.mp4, 30 s) | Zé: "Qual posto sai mais barato?" A ou B (resposta amanhã) |
 | 19:00 | SEG-30-11-19h-sobrou-de-verdade.mp4 (v29-pack-27-11/out/r1.mp4, 32 s) | "Você acha que sobrou R$ 8.400?" → sobrou R$ 1.750 · Comenta APP |
 Views em 29/11: UGC 30 s (11h) 32 views; UGC demonstração (19h) 8 views na primeira hora. Em 26/11 o "rodando de graça" teve 127.
+Programados por Rafael (arquivo original) + Claude (legenda, hora, conferência) em 30/11 às 08h: 4 linhas em Programados (FB e IG, 08:40 e 19:00), legendas automáticas desligadas.
