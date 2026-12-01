@@ -79,3 +79,9 @@ Fontes: guias de 2026 (viniensina, Jon Loomer, selzee, bir.ch, ugcbuilder, metri
 - 29/11/2026 23h50: Rafael pediu para tirar o que não rendeu. Dados 28–29/11: "Videos - 6 videos 9x16" R$ 79,24 e 16 inícios de compra (R$ 4,95 cada); "Imagens BF" R$ 2,37 e 2 inícios; "Videos BF" R$ 1,98 e 0; "Imagens - 9 artes" R$ 1,30 e 0. **Pausados:** "Imagens - 9 artes 9x16" e "Videos BF - 6 videos". Ativos: "Videos - 6 videos 9x16" e "Imagens BF - 7 artes". Amostra pequena (os pausados quase não receberam verba). Saldo pré-pago R$ 91,20; segunda é o último dia (R$ 40).
 
 - 30/11/2026 08h: Rafael aprovou a continuação em dezembro. Saldo R$ 82,50. Conjunto "Homens 25-64 - Reels e Stories": **término movido de 30/11 para 02/12 23:59** (publicado). Falta (planejado para 00h05 de 01/12): pausar "Imagens BF" e baixar o orçamento de R$ 40 para **R$ 20/dia** (≈ R$ 40 no total em 01 e 02/12). Fica no ar só "Videos - 6 videos 9x16". Atenção: o conjunto pode gastar até R$ 70 num dia; o saldo limita. Custo por venda real do fim de semana ≈ R$ 40 (teto R$ 45).
+
+## 01/12 (madrugada) — continuação executada
+- Pausado: "Imagens BF - 7 artes R$ 19,90". Ativo só: "Videos - 6 videos 9x16" (o vencedor).
+- Orçamento do conjunto "Homens 25-64 - Reels e Stories": R$ 40 → **R$ 20/dia** (aprovado pelo Rafael). Fim: 02/12 23:59.
+- Gasto máximo possível por dia agora ≈ R$ 35. Até 30/11–01/12 já gastou R$ 43,62 (4 compras, R$ 10,91 por compra).
+- Anúncios param sozinhos quando o saldo acaba. Regra mantida: pausar se passar R$ 50 sem venda.
