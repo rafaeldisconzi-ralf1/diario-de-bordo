@@ -62,3 +62,4 @@ Views em 29/11: UGC 30 s (11h) 32 views; UGC demonstração (19h) 8 views na pri
 Programados por Rafael (arquivo original) + Claude (legenda, hora, conferência) em 30/11 às 08h: 4 linhas em Programados (FB e IG, 08:40 e 19:00), legendas automáticas desligadas.
 
 - 30/11/2026 16h: carrossel "Agora você pode falar com o seu diário" (post-02, 6 cards, nosso gerador, telas do v30 com dados inventados) sobre IA no app. Legenda em `post-02/legenda.txt`. Rafael posta pelo celular.
+- 01/12: post-02 (carrossel IA) agendado no Meta Business Suite para hoje 19:00 (Facebook + Instagram). Imagens copiadas em Desktop\Diário de Bordo\carrossel-ia.
