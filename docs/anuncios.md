@@ -99,3 +99,9 @@ Visto quadro a quadro (94 s, ~24 quadros). Sem áudio: só as legendas queimadas
 **Para nós (a verificar, nada mudado)**
 - Nossa campanha é Advantage+ vendas com público Advantage+ e posicionamentos automáticos. Conferir se os anúncios têm aprimoramentos/tradução ligados e ver em qual posicionamento o dinheiro está indo (relatório por posicionamento) antes de cortar algum.
 - Copiar a isca "comente PALAVRA" nos posts (já anotado em docs/instagram.md).
+
+### 02/12 20h — conferência (só olhar, nada mudado)
+- Anúncio campeão "Videos - 6 videos 9x16", 01–02/12: gastou R$ 35,09, 5 "resultados" (início de compra, não venda paga).
+- Gasto por lugar: Instagram Reels R$ 16,83 · Instagram Feed R$ 7,50 · Instagram Stories R$ 6,51 (0 resultados) · Facebook Reels R$ 2,13 · Facebook Feed (app) R$ 1,41 · resto centavos (Marketplace R$ 0,01).
+- Aprimoramentos Advantage+: o campeão está sem nenhum ligado. O "Imagens BF" (pausado) tinha "Aprimorar CTA" e "Ajustar brilho e contraste".
+- ATENÇÃO: o conjunto termina HOJE 02/12 23:59. Sem decisão do Rafael, os anúncios param à meia-noite.
