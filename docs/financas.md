@@ -65,3 +65,9 @@ rodar `select aplicar_pagamentos('<email>')`. Não entram como venda (valor 0).
 
 ## Preço de lançamento: mensagem retirada (27/11/2026)
 - A pedido do Rafael, saiu da página de vendas o quadro "Preço de lançamento" ("o app vale R$ 49,90… depois do lançamento passa para R$ 49,90") e a linha "Depois do lançamento: R$ 49,90" do cartão mensal (virou "Sem fidelidade. Pague mês a mês."). Não há mais promessa de aumento para R$ 49,90 na página.
+
+## Preço atual (desde 02/12/2026)
+- **Mensal R$ 19,90** (o preço da Black Friday virou o preço normal, decisão do Rafael em 02/12). **Anual R$ 179,90** (12 meses no mensal = R$ 238,80).
+- Entre 01/12 00h e 02/12 ~20h o mensal voltou a R$ 24,90 sozinho (fim da Black Friday); depois ficou fixo em R$ 19,90.
+- Onde mudar o preço: `supabase/functions/pix/index.ts` (PLANOS, é o que cobra) e `assinar/index.html` (cartão, barra de baixo, linha do topo, janela de pagamento, VALORES do Pixel). Também o texto do e-mail de Pix vencido em `supabase/functions/emails/index.ts`.
+- O quadro e a faixa de Black Friday foram tirados da página.

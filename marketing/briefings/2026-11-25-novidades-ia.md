@@ -104,3 +104,8 @@ Use como base para telas e balões (podem resumir, mas sem mudar os números):
 - "A IA achou o trecho em que meu caminhão bebeu o dobro de diesel."
 - "Mão suja de graxa? Fala que o app anota."
 - "Pergunta qualquer coisa de caminhão. De bolo ela não entende." (humor)
+
+## ⚠️ Preço mudou (02/12/2026)
+- O mensal agora é **R$ 19,90** (não é mais R$ 24,90). Anual continua R$ 179,90.
+- Criativos novos: usar "R$ 19,90 por mês". Não chamar de Black Friday (acabou).
+- Criativos antigos com "R$ 24,90" (anúncios e vídeos de 21/11 a 27/11) estão com preço errado: trocar antes de usar de novo.

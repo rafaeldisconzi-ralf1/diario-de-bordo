@@ -5,7 +5,7 @@ Ele usa muito pelo celular, então mande resultados prontos (link, vídeo, arqui
 
 ## O que é
 App web (PWA) para caminhoneiro lançar viagens, frete, diesel, gastos e diárias e ver **quanto sobrou**.
-Vendido por assinatura (R$ 24,90/mês ou R$ 179,90/ano) via Pix e cartão no Mercado Pago, com liberação automática.
+Vendido por assinatura (R$ 19,90/mês desde 02/12/2026, ou R$ 179,90/ano) via Pix e cartão no Mercado Pago, com liberação automática.
 Público: motoristas e donos de caminhão com pouca familiaridade com tecnologia — tudo simples, botões grandes.
 
 ## Mapa do manual

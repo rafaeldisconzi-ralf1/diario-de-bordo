@@ -46,3 +46,4 @@ Regras para o Instagram (conta nova, ainda frágil):
 - Cada texto diferente e ligado ao comentário da pessoa. Sem link na 1ª mensagem (só se a pessoa pedir). Espera mínima de 5 min entre um e outro.
 - 29/11: enviados 2 direct (d_felipe__ e davi.vidal01). O Davi **não segue** (enviado antes da regra). Dos outros que comentaram, nenhum segue.
 - 29/11 (tarde): direct para seguidores novos do ramo (sem curtida/comentário visível): claudiopereirados120 e motoradesenrolado. Os Reels recentes têm 1 curtida, então não dá para listar quem curtiu pela web.
+| 02/12/2026 | Mensal fica em R$ 19,90 de vez; tirado o quadro da Black Friday | decisão do Rafael: manter o preço, sem o selo de promoção |
