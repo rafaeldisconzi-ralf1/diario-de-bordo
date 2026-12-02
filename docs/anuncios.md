@@ -85,3 +85,17 @@ Fontes: guias de 2026 (viniensina, Jon Loomer, selzee, bir.ch, ugcbuilder, metri
 - Orçamento do conjunto "Homens 25-64 - Reels e Stories": R$ 40 → **R$ 20/dia** (aprovado pelo Rafael). Fim: 02/12 23:59.
 - Gasto máximo possível por dia agora ≈ R$ 35. Até 30/11–01/12 já gastou R$ 43,62 (4 compras, R$ 10,91 por compra).
 - Anúncios param sozinhos quando o saldo acaba. Regra mantida: pausar se passar R$ 50 sem venda.
+
+## 02/12 — Aprendizado: reel do @antonio.ferriani "Configurações que você PRECISA desligar se quiser escalar com pouco orçamento"
+Visto quadro a quadro (94 s, ~24 quadros). Sem áudio: só as legendas queimadas no vídeo. Os "porquês" dele NÃO ficaram claros; abaixo é só o que ele mostra desligando/ajustando no Gerenciador (conjunto + anúncio). Não é regra provada; testar com cuidado.
+**No conjunto de anúncios**
+- Mostra a tela de Conversão: local Site, meta "Maximizar o número de conversões", evento Comprar, atribuição Padrão. "Configurações horríveis" = fala sobre as opções automáticas em volta.
+- Posicionamentos: desmarca vários (Marketplace, coluna direita do Facebook, Explorar do Instagram, Business Explore, Feed do Threads, Notificações do Facebook, Apps e sites) e deixa Stories/Reels/Feed. Mexe no "gasto limitado em posicionamentos excluídos".
+**No anúncio**
+- Destinos personalizados (otimizar destino do site, navegação por produtos, complementos): tudo Desativado.
+- Aprimoramentos de criativo Advantage+: 0 de 5 ligados; dos essenciais só deixa "Comentários relevantes".
+- Tradução de texto, experiências interativas, geração de texto por IA, ofertas p/ cadastro por e-mail, códigos promocionais: desativados.
+- Fim do vídeo: aparece ele falando, CTA "Comenta ESCALA que te mando" (isca para comentário + seguir; 512 curtidas, 382 comentários).
+**Para nós (a verificar, nada mudado)**
+- Nossa campanha é Advantage+ vendas com público Advantage+ e posicionamentos automáticos. Conferir se os anúncios têm aprimoramentos/tradução ligados e ver em qual posicionamento o dinheiro está indo (relatório por posicionamento) antes de cortar algum.
+- Copiar a isca "comente PALAVRA" nos posts (já anotado em docs/instagram.md).
