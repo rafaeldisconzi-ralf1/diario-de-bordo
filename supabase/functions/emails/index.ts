@@ -69,7 +69,7 @@ ${botao(APP, "Abrir o Diário de Bordo")}
       if (temPago || recente || !reserva?.length) continue;
       try {
         const bf = agora < BF_FIM;
-        const oferta = bf ? "Hoje ainda vale o preço da Black Friday: R$ 19,90 no mensal (até segunda, 30/11)." : "Mensal R$ 24,90 ou anual R$ 179,90.";
+        const oferta = bf ? "Hoje ainda vale o preço da Black Friday: R$ 19,90 no mensal (até segunda, 30/11)." : "Mensal R$ 19,90 ou anual R$ 179,90.";
         await t.sendMail({
           from: `"Diário de Bordo" <${DE}>`, to: email,
           subject: "Seu Pix venceu. Quer gerar outro?",

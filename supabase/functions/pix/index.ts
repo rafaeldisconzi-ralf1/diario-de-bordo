@@ -3,14 +3,12 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const PLANOS: Record<string, { valor: number; dias: number; nome: string }> = {
-  mensal: { valor: 24.9, dias: 30, nome: "Diário de Bordo - Mensal" },
+  mensal: { valor: 19.9, dias: 30, nome: "Diário de Bordo - Mensal" },
   anual: { valor: 179.9, dias: 365, nome: "Diário de Bordo - Anual" },
 };
-// Black Friday 2026: mensal R$ 19,90 até o fim de segunda 30/11 (Brasília). Depois volta sozinho para R$ 24,90.
-const BF_FIM = Date.parse("2026-12-01T03:00:00Z");
-function planosEm(quando = Date.now()) {
-  if (quando >= BF_FIM) return PLANOS;
-  return { ...PLANOS, mensal: { ...PLANOS.mensal, valor: 19.9, nome: "Diário de Bordo - Mensal (Black Friday)" } };
+// Desde 02/12/2026 o mensal fica em R$ 19,90 (o preço da Black Friday virou o preço normal).
+function planosEm(_quando = Date.now()) {
+  return PLANOS;
 }
 // Limite por IP (o banco conta de forma atômica). Se o banco falhar, deixa passar para não travar vendas.
 async function liberado(req: Request, acao: string, max: number, janelaMin: number) {
