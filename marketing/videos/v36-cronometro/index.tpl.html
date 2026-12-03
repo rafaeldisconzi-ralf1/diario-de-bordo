@@ -135,7 +135,7 @@ window.render=function(t){
  const sb=$('#subs'),box=sb.querySelector('.box');
  let cur=WORDS.findIndex(w=>t>=w.s&&t<w.e+0.12);
  if(cur<0)cur=WORDS.findIndex(w=>w.s>t&&w.s-t<0.25);
- if(cur>=0&&t<23.3){const c=WORDS[cur].c;
+ if(false&&cur>=0&&t<23.3){const c=WORDS[cur].c;
   const idxs=WORDS.map((w,i)=>i).filter(i=>WORDS[i].c===c);const pos=idxs.indexOf(cur);const g=Math.floor(pos/3);const blk=idxs.slice(g*3,g*3+3);
   const KEY=['desafio!','minuto,','sobrou','faltou.','grátis','sete','cartão,','pix,','e-mail.','dezenove','noventa','link','teste.','pronto:','viagem.'];
   box.innerHTML=blk.map(i=>{const w=WORDS[i];const k=KEY.includes(w.w.toLowerCase())?' k':'';return '<b class="'+(i===cur?'now':k.trim())+'">'+w.w+'</b>'}).join('');
