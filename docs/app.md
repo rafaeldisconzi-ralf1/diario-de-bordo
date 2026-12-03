@@ -142,7 +142,7 @@ Hostinger → site trilhanova.shop → Avançado → GIT, branch `main`, pasta `
 
 ## Revisão de 03/12/2026 (pagamento, login, teste, lembretes)
 Achados e correções:
-- **2 clientes pagaram (22/11 e 29/11) e nunca entraram no app** (nem pediram o código). O pagamento fica guardado e libera quando entrarem. Agora a função `emails` manda lembrete "Falta só entrar no app" 2 h depois do pagamento e de novo 3 dias depois (coluna `pagamentos.lembrete_entrar`, migração `20261203_lembrete_entrar.sql`). Os 2 antigos ficaram marcados (=2) e só recebem com ok do Rafael.
+- **2 clientes pagaram (22/11 e 29/11) e nunca entraram no app** (nem pediram o código). O pagamento fica guardado e libera quando entrarem. Agora a função `emails` manda lembrete "Falta só entrar no app" 2 h depois do pagamento e de novo 3 dias depois (coluna `pagamentos.lembrete_entrar`, migração `20261203_lembrete_entrar.sql`). Os 2 antigos receberam 1 lembrete às 10h45 de 03/12, com ok do Rafael.
 - **Rede de segurança de pagamento**: a cada 5 min, `emails` reconfere no Mercado Pago (pela função `pix`, ação `status`) até 15 pagamentos pendentes das últimas 48 h. Se o aviso do Mercado Pago se perder e a pessoa fechar a página, a conta libera mesmo assim. Também soma pagamento aprovado que ficou sem somar quando a conta já existe.
 - **App aberto em segundo plano** não percebia o pagamento (a IA seguia com cadeado) nem o fim do teste. Agora a conta é reconferida ao voltar para o app e a cada 2 min (`atualizarConta`).
 - Conta antiga (antes de 03/12, sem teste) via "Seu teste grátis acabou". Agora só vê isso quem teve teste (`teveTeste()`).
