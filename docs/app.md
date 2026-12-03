@@ -139,3 +139,16 @@ Hostinger → site trilhanova.shop → Avançado → GIT, branch `main`, pasta `
 - Lembretes: push (`avisos`, 9h) e e-mail (`emails`, entre 9h e 20h) 2 dias antes, no último dia e no dia seguinte. Marcados em `avisos_enviados` para não repetir.
 - Painel 📊 Números do app: "Com acesso liberado" separa pagando / cortesia / no teste, e a linha "Teste grátis (desde 03/12): X de Y" mostra quantos pagaram.
 - Testado com Playwright (Pixel 5, servidor falso): teste no 1º dia, no último dia, acabado e pagante.
+
+## Revisão de 03/12/2026 (pagamento, login, teste, lembretes)
+Achados e correções:
+- **2 clientes pagaram (22/11 e 29/11) e nunca entraram no app** (nem pediram o código). O pagamento fica guardado e libera quando entrarem. Agora a função `emails` manda lembrete "Falta só entrar no app" 2 h depois do pagamento e de novo 3 dias depois (coluna `pagamentos.lembrete_entrar`, migração `20261203_lembrete_entrar.sql`). Os 2 antigos ficaram marcados (=2) e só recebem com ok do Rafael.
+- **Rede de segurança de pagamento**: a cada 5 min, `emails` reconfere no Mercado Pago (pela função `pix`, ação `status`) até 15 pagamentos pendentes das últimas 48 h. Se o aviso do Mercado Pago se perder e a pessoa fechar a página, a conta libera mesmo assim. Também soma pagamento aprovado que ficou sem somar quando a conta já existe.
+- **App aberto em segundo plano** não percebia o pagamento (a IA seguia com cadeado) nem o fim do teste. Agora a conta é reconferida ao voltar para o app e a cada 2 min (`atualizarConta`).
+- Conta antiga (antes de 03/12, sem teste) via "Seu teste grátis acabou". Agora só vê isso quem teve teste (`teveTeste()`).
+- "Já paguei" sem resultado agora diz o e-mail da conta e pede para conferir se pagou com ele.
+- Página de vendas: corrige e-mail digitado errado (gmail.comll etc.) e avisa quando o e-mail do pagamento é diferente da conta do app (veio com `?email=`).
+Sem mudança (anotado):
+- Quem paga antes de criar conta ganha os 7 dias do teste + os dias pagos (os dias contam a partir da entrada).
+- Estorno ou contestação no Mercado Pago não tira o acesso sozinho: tirar à mão se acontecer.
+- `aplicar_pagamentos` usa a data do servidor (UTC): pagando depois das 21h, a pessoa pode ganhar 1 dia a mais. Inofensivo.
