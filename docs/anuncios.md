@@ -105,3 +105,10 @@ Visto quadro a quadro (94 s, ~24 quadros). Sem áudio: só as legendas queimadas
 - Gasto por lugar: Instagram Reels R$ 16,83 · Instagram Feed R$ 7,50 · Instagram Stories R$ 6,51 (0 resultados) · Facebook Reels R$ 2,13 · Facebook Feed (app) R$ 1,41 · resto centavos (Marketplace R$ 0,01).
 - Aprimoramentos Advantage+: o campeão está sem nenhum ligado. O "Imagens BF" (pausado) tinha "Aprimorar CTA" e "Ajustar brilho e contraste".
 - ATENÇÃO: o conjunto termina HOJE 02/12 23:59. Sem decisão do Rafael, os anúncios param à meia-noite.
+
+## 03/12 — Diagnóstico: anúncios não vendem
+- Campanha "Vendas - Fim de semana 28-30/11" (últimos 14 dias): 28 inícios de compra a R$ 6,27 → gasto ≈ R$ 175. Fim de semana 21–23/11: ≈ R$ 95–120. Total ≈ R$ 270–295 em anúncios.
+- Vendas pagas no Supabase (12 dias): **3** (21/11 R$ 24,90; 29/11 2 × R$ 19,90) = R$ 64,70. Nenhuma desde 29/11. 10 Pix gerados e não pagos (cancelados).
+- Custo real por venda ≈ R$ 90–100 (meta ≤ R$ 25, teto R$ 45). Gargalo: depois do clique. Início de compra sai barato (R$ 6), mas só ~1 em 10 paga.
+- Status da campanha em 03/12: "Erro no pagamento" (provável: saldo pré-pago zerado; o conjunto também terminou 02/12). Não recarregar sem ok do Rafael.
+- Próximo passo proposto: consertar o funil (testar compra no celular, e-mail de Pix vencido, oferta/prova) antes de voltar a gastar.
