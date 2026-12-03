@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2b2e33">
-<meta name="app-version" content="nuvem-2026-12-03.1">
+<meta name="app-version" content="nuvem-2026-12-03.2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Diário de Bordo">
@@ -944,17 +944,29 @@ async function aoEntrar(sess){
   SESS=sess;
   if(S.sync.uid&&S.sync.uid!==sess.user.id){S={trips:[],avulsos:[],perfil:{nome:'',modelo:'',placa:'',ano:'',patrao:''},sync:{h:{},ultimo:null,uid:null}}}
   S.sync.uid=sess.user.id;S.exemplo=false;gravar();
-  await carregarConta();render();sugerirInstalar();await sincronizar();
+  await carregarConta();contaEm=Date.now();contaDia=hoje();render();sugerirInstalar();await sincronizar();
+}
+// app aberto em segundo plano: ao voltar, confere a conta (pagou, venceu, virou o dia) sem precisar fechar o app
+let contaEm=0,contaDia='',contaPend=false;
+async function atualizarConta(){
+  if(!SESS||!navigator.onLine||Date.now()-contaEm<60000)return;
+  contaEm=Date.now();const antes=CONTA?CONTA.teste_ate+'|'+CONTA.pago_ate:'';
+  await carregarConta();
+  const agora=CONTA?CONTA.teste_ate+'|'+CONTA.pago_ate:'';
+  if(agora!==antes||contaDia!==hoje())contaPend=true;
+  if(contaPend&&!document.querySelector('#modal .sheet')){contaPend=false;contaDia=hoje();render()}
 }
 const acessoAte=()=>{if(!CONTA)return null;const a=[CONTA.teste_ate,CONTA.pago_ate].filter(Boolean).sort();return a[a.length-1]||null};
 const diasRestantes=()=>{const a=acessoAte();if(!a)return null;return Math.round((new Date(a+'T12:00:00')-new Date(hoje()+'T12:00:00'))/864e5)};
 // teste grátis (7 dias para conta nova, desde 03/12/2026). A IA é só para quem pagou.
 const pagante=()=>!!CONTA&&(CONTA.admin||(!!CONTA.pago_ate&&CONTA.pago_ate>=hoje()));
 const emTeste=()=>!!CONTA&&!CONTA.admin&&!!CONTA.teste_ate&&CONTA.teste_ate>=hoje()&&!pagante();
+// conta antiga (antes de 03/12) nasceu sem teste: teste_ate fica antes do dia em que foi criada
+const teveTeste=()=>!!CONTA&&!!CONTA.teste_ate&&!!CONTA.criado_em&&CONTA.teste_ate>CONTA.criado_em.slice(0,10);
 const linkAssinar=()=>'/assinar/?email='+encodeURIComponent(SESS?SESS.user.email:'')+'#preco';
 function telaAssinar(){
   const jaPagou=CONTA&&CONTA.pago_ate;
-  if(!jaPagou&&CONTA&&CONTA.teste_ate)return `<div class="login card">
+  if(!jaPagou&&teveTeste())return `<div class="login card">
     <h2 style="margin:0">Seu teste grátis acabou</h2>
     <p style="margin:0">Tudo o que você lançou está guardado. Assine por <b>R$ 19,90 por mês</b> e continue de onde parou. A assinatura também libera a IA: lançar falando e perguntar se o frete compensa.</p>
     <a class="btn full start" href="${linkAssinar()}" style="min-height:72px;font-size:24px;text-decoration:none">Assinar com Pix ou cartão</a>
@@ -972,7 +984,7 @@ function telaAssinar(){
   </div>`;
 }
 function bindAssinar(){
-  document.getElementById('japaguei').onclick=async e=>{e.target.disabled=true;e.target.textContent='Conferindo…';await carregarConta();render();if(diasRestantes()<0)toast('Ainda não chegou. Espere uns segundos e toque de novo.')};
+  document.getElementById('japaguei').onclick=async e=>{e.target.disabled=true;e.target.textContent='Conferindo…';await carregarConta();render();if(diasRestantes()<0){e.target.disabled=false;e.target.textContent='Já paguei';toast('Ainda não chegou para '+SESS.user.email+'. Confira se pagou com este mesmo e-mail. Pix cai em segundos; cartão pode levar alguns minutos.')}};
   document.getElementById('sairbloq').onclick=sair;
 }
 function avisoAcesso(){
@@ -1216,8 +1228,8 @@ if(sb){
   sb.auth.onAuthStateChange((ev,sess)=>{if(ev==='SIGNED_IN'&&sess&&(!SESS||SESS.user.id!==sess.user.id))aoEntrar(sess);else if(ev==='TOKEN_REFRESHED'&&sess)SESS=sess});
   window.addEventListener('online',()=>{render();agendarSync()});
   window.addEventListener('offline',atualizarSelo);
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')agendarSync()});
-  setInterval(()=>{if(document.visibilityState==='visible')sincronizar()},120000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){agendarSync();atualizarConta()}});
+  setInterval(()=>{if(document.visibilityState==='visible'){sincronizar();atualizarConta()}},120000);
 }
 
 if(!sb)authPronto=true;

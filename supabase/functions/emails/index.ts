@@ -27,6 +27,28 @@ Deno.serve(async (req) => {
     const agora = Date.now();
     const iso = (min: number) => new Date(agora - min * 60_000).toISOString();
     let confirmados = 0, venceram = 0;
+    const brt = new Date(agora - 3 * 3600_000), hora = brt.getUTCHours();
+
+    // 0) rede de segurança: se o aviso do Mercado Pago se perdeu e a pessoa fechou a página,
+    //    confere de novo os pagamentos pendentes das últimas 48 h (a função 'pix' busca no Mercado Pago e libera).
+    let conferidos = 0;
+    const { data: pend } = await sb.from("pagamentos").select("id")
+      .in("status", ["pending", "in_process", "authorized"]).lt("criado_em", iso(3)).gte("criado_em", iso(48 * 60))
+      .order("criado_em", { ascending: false }).limit(15);
+    for (const p of pend || []) {
+      try {
+        await fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/pix`, {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ acao: "status", id: p.id }),
+        });
+        conferidos++;
+      } catch (e) { console.error("conferir", p.id, e); }
+    }
+    // pagamento aprovado que não foi somado, mas a conta já existe: soma agora
+    const { data: soltos } = await sb.from("pagamentos").select("email").eq("status", "approved").eq("aplicado", false);
+    for (const e of new Set((soltos || []).map((p) => p.email.toLowerCase()))) {
+      const { data: tem } = await sb.from("perfis").select("id").ilike("email", e).limit(1);
+      if (tem?.length) await sb.rpc("aplicar_pagamentos", { alvo_email: e });
+    }
 
     // 1) pagamento confirmado (reserva a linha antes de mandar, para não mandar duas vezes)
     const { data: pagos } = await sb.from("pagamentos").update({ email_confirmacao: true })
@@ -86,7 +108,6 @@ ${botao(PAGINA, "Gerar outro Pix")}`),
     }
     // 3) teste grátis: e-mail 2 dias antes, no último dia e no dia seguinte (das 9h às 20h de Brasília, 1 vez cada)
     let testes = 0;
-    const brt = new Date(agora - 3 * 3600_000), hora = brt.getUTCHours();
     if (hora >= 9 && hora < 20) {
       const dia = (n: number) => { const x = new Date(brt); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
       const hojeS = dia(0);
@@ -119,7 +140,37 @@ ${botao(PAGINA, "Gerar outro Pix")}`),
         }
       }
     }
-    return new Response(JSON.stringify({ ok: true, confirmados, venceram, testes }), { headers: { "Content-Type": "application/json" } });
+    // 4) pagou e ainda não entrou no app: lembrete 2 h depois e de novo 3 dias depois (das 9h às 20h de Brasília)
+    let lembretes = 0;
+    if (hora >= 9 && hora < 20) {
+      const { data: semConta } = await sb.from("pagamentos").select("id,email,lembrete_entrar,aprovado_em")
+        .eq("status", "approved").eq("aplicado", false).lt("lembrete_entrar", 2).lt("aprovado_em", iso(120));
+      for (const p of semConta || []) {
+        if (p.lembrete_entrar === 1 && Date.parse(p.aprovado_em) > agora - 3 * 24 * 3600_000) continue;
+        const { data: tem } = await sb.from("perfis").select("id").ilike("email", p.email).limit(1);
+        if (tem?.length) continue; // já entrou (a soma acontece acima)
+        const { data: reserva } = await sb.from("pagamentos").update({ lembrete_entrar: p.lembrete_entrar + 1 })
+          .eq("id", p.id).eq("lembrete_entrar", p.lembrete_entrar).select("id");
+        if (!reserva?.length) continue;
+        const link = `${APP}?email=${encodeURIComponent(p.email)}`;
+        try {
+          await t.sendMail({
+            from: `"Diário de Bordo" <${DE}>`, to: p.email,
+            subject: "Seu pagamento está confirmado. Falta só entrar no app",
+            text: `Seu pagamento do Diário de Bordo está confirmado, mas você ainda não entrou no app.\n\nOs seus dias só começam a contar quando você entrar. Não perdeu nada.\n\nPara entrar:\n1. Abra ${link}\n2. Confira o e-mail: ${p.email}\n3. Toque em Receber código. O código de 6 dígitos chega neste e-mail (olhe também o spam).\n4. Digite o código no app.\n\nDiário de Bordo`,
+            html: caixa(`<p style="font-size:20px;font-weight:bold">Falta só entrar no app</p>
+<p>Seu pagamento está confirmado, mas você ainda não entrou. <b>Os seus dias só começam a contar quando você entrar.</b> Não perdeu nada.</p>
+<ol><li>Toque no botão abaixo.</li><li>Confira o e-mail: <b>${esc(p.email)}</b></li><li>Toque em <b>Receber código</b>. Ele chega neste e-mail (olhe também o spam).</li><li>Digite o código no app.</li></ol>
+${botao(link, "Entrar no Diário de Bordo")}`),
+          });
+          lembretes++;
+        } catch (e) {
+          console.error("lembrete", p.id, e);
+          await sb.from("pagamentos").update({ lembrete_entrar: p.lembrete_entrar }).eq("id", p.id);
+        }
+      }
+    }
+    return new Response(JSON.stringify({ ok: true, conferidos, confirmados, venceram, testes, lembretes }), { headers: { "Content-Type": "application/json" } });
   } catch (e) {
     console.error(e);
     return new Response(JSON.stringify({ erro: "falhou" }), { status: 500 });

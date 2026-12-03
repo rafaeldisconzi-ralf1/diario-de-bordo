@@ -481,7 +481,32 @@ if(!new URLSearchParams(location.search).has('pago'))evento('visita');
 const PIX_URL='https://kmaldmypdvapihsxpfmz.supabase.co/functions/v1/pix';
 const PLANOS={mensal:{nome:'Mensal',valor:'R$ 19,90',obs:'30 dias de acesso'},anual:{nome:'Anual',valor:'R$ 179,90',obs:'1 ano de acesso'}};
 const fundo=document.getElementById('pix'),jan=document.getElementById('pix-janela');
-let emailPix=(new URLSearchParams(location.search).get('email')||'').trim(),planoPix='anual',espera=null;
+let emailPix=(new URLSearchParams(location.search).get('email')||'').trim().toLowerCase(),planoPix='anual',espera=null;
+const emailConta=emailPix; // veio do app: é o e-mail da conta
+// corrige erros comuns no e-mail (gmail.comll, gmial.com, hotmail.con…) — mesmo jeito do app
+function sugestaoEmail(e){
+  const m=e.match(/^([^@\s]+)@([^@\s]+)$/);if(!m)return null;let [,u,d]=m;
+  const certos={'gmail.com':['gmial.com','gmai.com','gmal.com','gamil.com','gmail.co','gmail.cm','gnail.com','gmaill.com','gmail.comm','gmail.con','gmail.om','gmail.c'],
+    'hotmail.com':['hotmal.com','hotmai.com','hotmial.com','hotmail.co','hotmail.con','hotmil.com','hotmaill.com'],
+    'outlook.com':['outlok.com','outllok.com','outlook.co','outlook.con','oulook.com'],
+    'yahoo.com.br':['yaho.com.br','yahoo.combr','yahoo.com.b'],'icloud.com':['iclod.com','icloud.co','icloud.con']};
+  for(const [ok,errs] of Object.entries(certos)){
+    if(d===ok)return null;
+    if(d.startsWith(ok)&&d.length>ok.length&&!(ok.endsWith('.com')&&d===ok+'.br'))return u+'@'+ok;
+    if(errs.includes(d))return u+'@'+ok;
+  }
+  return null;
+}
+// confere o e-mail antes de cobrar. Devolve o e-mail certo, ou null quando pediu para a pessoa conferir (toca de novo para seguir)
+function conferirEmail(inp,err,btn){
+  const e=inp.value.trim().toLowerCase();
+  if(!/^\S+@\S+\.\S+$/.test(e)){err.textContent='Confira o e-mail. Exemplo: joao@gmail.com';return null}
+  if(btn.dataset.conf===e)return e;
+  const sug=sugestaoEmail(e);
+  if(sug){inp.value=sug;btn.dataset.conf=sug;err.textContent='Você quis dizer '+sug+'? Corrigimos para você. Toque de novo para continuar.';return null}
+  if(emailConta&&e!==emailConta){btn.dataset.conf=e;err.textContent='Atenção: sua conta no app é '+emailConta+'. O pagamento libera a conta do e-mail digitado aqui. Para usar outro mesmo assim, toque de novo.';return null}
+  return e;
+}
 const escH=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function fecharPix(){clearInterval(espera);fundo.hidden=true;document.body.style.overflow=''}
 fundo.addEventListener('click',e=>{if(e.target===fundo)fecharPix()});
@@ -500,8 +525,7 @@ function telaEmail(){
   const ok=document.getElementById('pix-ok'),inp=document.getElementById('pix-email');
   inp.addEventListener('keydown',e=>{if(e.key==='Enter')ok.click()});
   ok.onclick=async()=>{
-    const e=inp.value.trim().toLowerCase(),err=document.getElementById('pix-erro');
-    if(!/^\S+@\S+\.\S+$/.test(e)){err.textContent='Confira o e-mail. Exemplo: joao@gmail.com';return}
+    const err=document.getElementById('pix-erro'),e=conferirEmail(inp,err,ok);if(!e)return;
     emailPix=e;ok.disabled=true;ok.textContent='Gerando…';err.textContent='';
     try{
       const r=await fetch(PIX_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({acao:'criar',email:e,plano:planoPix})});
@@ -511,8 +535,7 @@ function telaEmail(){
   };
   const ct=document.getElementById('pix-cartao');
   ct.onclick=async()=>{
-    const e=inp.value.trim().toLowerCase(),err=document.getElementById('pix-erro');
-    if(!/^\S+@\S+\.\S+$/.test(e)){err.textContent='Confira o e-mail. Exemplo: joao@gmail.com';return}
+    const err=document.getElementById('pix-erro'),e=conferirEmail(inp,err,ct);if(!e)return;
     emailPix=e;ct.disabled=true;ok.disabled=true;ct.textContent='Abrindo…';err.textContent='';
     try{
       const r=await fetch(PIX_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({acao:'cartao',email:e,plano:planoPix})});
