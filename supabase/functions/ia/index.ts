@@ -103,11 +103,11 @@ Deno.serve(async (req) => {
     const acao = String(body.acao || "");
     if (!["pergunta", "voz"].includes(acao)) return json({ erro: "Pedido inválido." }, 400);
 
-    // só quem tem acesso em dia (ou admin)
+    // a IA é só para quem pagou (ou admin). No teste grátis ela fica bloqueada (decisão de 03/12/2026).
     const { data: p } = await sb.from("perfis").select("teste_ate,pago_ate,admin").eq("id", user.id).maybeSingle();
     const hoje = new Date(Date.now() - 3 * 3600_000).toISOString().slice(0, 10);
-    const ate = [p?.teste_ate, p?.pago_ate].filter(Boolean).sort().pop();
-    if (!p?.admin && (!ate || ate < hoje)) return json({ erro: "Seu acesso venceu. Renove para usar a IA." }, 403);
+    if (!p?.admin && (!p?.pago_ate || p.pago_ate < hoje))
+      return json({ erro: "A IA é para assinantes. Assine para liberar.", assinar: true }, 403);
 
     if (!Deno.env.get("GROQ_API_KEY")) return json({ erro: "A IA ainda está sendo ligada. Tente mais tarde." }, 503);
 

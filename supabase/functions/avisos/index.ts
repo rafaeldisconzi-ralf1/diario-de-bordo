@@ -95,12 +95,19 @@ Deno.serve(async (req) => {
         [d(0)]: { tipo: "vence0", titulo: "Seu acesso vence hoje", texto: "Toque aqui para renovar. Seus lançamentos continuam guardados." },
         [d(-1)]: { tipo: "venceu", titulo: "Seu acesso venceu", texto: "Renove pelo Pix e continue de onde parou." },
       };
+      // teste grátis (nunca pagou ou o pago acaba antes do teste): avisa 2 dias antes, no último dia e no dia seguinte
+      const alvosTeste: Record<string, { tipo: string; titulo: string; texto: string }> = {
+        [d(2)]: { tipo: "teste2", titulo: "Faltam 2 dias do seu teste grátis", texto: "Assine por R$ 19,90 e libere a IA. Seus lançamentos continuam com você." },
+        [d(0)]: { tipo: "teste0", titulo: "Seu teste grátis acaba hoje", texto: "Toque aqui para assinar e não parar de lançar suas viagens." },
+        [d(-1)]: { tipo: "testefim", titulo: "Seu teste grátis acabou", texto: "Seus lançamentos estão guardados. Assine e continue de onde parou." },
+      };
       const { data: perfis } = await sb.from("perfis").select("id,email,teste_ate,pago_ate,admin");
       let n = 0;
       for (const p of perfis || []) {
         if (p.admin) continue;
         const ate = [p.teste_ate, p.pago_ate].filter(Boolean).sort().pop();
-        const a = ate && alvos[ate];
+        const noTeste = !!p.teste_ate && (!p.pago_ate || p.pago_ate < p.teste_ate);
+        const a = ate && (noTeste ? alvosTeste[ate] : alvos[ate]);
         if (!a) continue;
         const { error } = await sb.from("avisos_enviados").insert({ user_id: p.id, tipo: a.tipo, dia: dia(hoje) });
         if (error) continue; // já avisado hoje

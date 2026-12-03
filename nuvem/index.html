@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2b2e33">
-<meta name="app-version" content="nuvem-2026-11-26.1">
+<meta name="app-version" content="nuvem-2026-12-03.1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Diário de Bordo">
@@ -50,6 +50,8 @@ button:active{transform:scale(.95);filter:brightness(.85)}
 .ia-bts{display:grid;grid-template-columns:72px 1fr;gap:10px}.ia-bts .btn{min-height:60px;font-size:18px}
 .btn.ia-mic{background:#6d28d9;color:#fff;border:none}.btn.ia-mic svg{width:28px;height:28px}
 .btn.ia-mic.gravando{animation:pulso 1.2s ease-in-out infinite}
+.cadeado{display:block;font-size:12px;font-weight:700;opacity:.85;margin-top:2px}
+.acts2 .btn{flex-direction:column}
 </style>
 <title>Diário de Bordo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -734,7 +736,15 @@ const IA_PARA_TODOS=true;
 function botoesIA(){
   if(!sb||!SESS)return '';
   if(!IA_PARA_TODOS&&!(CONTA&&CONTA.admin))return '';
-  return `<div class="acts2"><button class="btn voz" data-a="voz">${ICON.mic}Lançar falando</button><button class="btn ia" data-a="ia">${ICON.chat}Pergunte ao Diário</button></div>`;
+  const cad=pagante()?'':'<span class="cadeado">🔒 Assinantes</span>';
+  return `<div class="acts2"><button class="btn voz" data-a="voz">${ICON.mic}Lançar falando${cad}</button><button class="btn ia" data-a="ia">${ICON.chat}Pergunte ao Diário${cad}</button></div>`;
+}
+function iaBloqueada(){
+  open(`<h3>A IA é para assinantes</h3>
+    <p style="margin:0;font-size:18px">No teste grátis você usa o app inteiro, menos a IA. Assinando, você libera:</p>
+    <ul style="margin:0;padding-left:22px;font-size:18px;line-height:1.5"><li><b>Lançar falando:</b> fala "abasteci 300 litros a 6 e 19" e o app preenche.</li><li><b>Pergunte ao Diário:</b> a IA olha seus números e diz se o frete compensa.</li></ul>
+    <a class="btn full primary" href="${linkAssinar()}" style="min-height:68px;font-size:22px;text-decoration:none;display:flex;align-items:center;justify-content:center">Assinar por R$ 19,90</a>
+    <p class="muted" style="margin:0">Assinando no teste, você não perde os dias que faltam. 7 dias de garantia.</p>`,null);
 }
 async function chamarIA(corpo){
   const {data}=await sb.auth.getSession();const t=data.session&&data.session.access_token;
@@ -774,6 +784,7 @@ function telaOuvindo(titulo,dica){
     <button class="btn full primary" id="ouv-ok" style="min-height:72px">Pronto, terminei</button></div>`,null);
 }
 async function lancarVoz(){
+  if(!pagante())return iaBloqueada();
   const emViagem=!!ativa(),cats=emViagem?CATS:CATS_FORA;
   telaOuvindo('Lançar falando',`Fale como se fosse anotar. Ex.: <b>“Abasteci 300 litros a 6 e 19”</b>, <b>“Pedágio 87 reais”</b>, <b>“Duas diárias de 250”</b>.`);
   const x=document.getElementById('x');let g;
@@ -829,6 +840,7 @@ function contextoIA(){
 }
 function iaFormata(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}
 function abrirIA(){
+  if(!pagante())return iaBloqueada();
   const sug=['Quanto sobrou este mês?','Qual viagem deu mais lucro?','Qual minha média de km por litro?','Um frete de R$ 6.000 para 1.000 km compensa?','O que revisar antes de uma viagem longa?'];
   open(`<h3>Pergunte ao Diário</h3><p class="muted" style="margin:0">Pergunte sobre suas viagens, diesel, fretes e manutenção. A IA olha os seus lançamentos para responder.</p>
     <div id="ia-msgs" class="ia-msgs" aria-live="polite"></div>
@@ -936,9 +948,20 @@ async function aoEntrar(sess){
 }
 const acessoAte=()=>{if(!CONTA)return null;const a=[CONTA.teste_ate,CONTA.pago_ate].filter(Boolean).sort();return a[a.length-1]||null};
 const diasRestantes=()=>{const a=acessoAte();if(!a)return null;return Math.round((new Date(a+'T12:00:00')-new Date(hoje()+'T12:00:00'))/864e5)};
+// teste grátis (7 dias para conta nova, desde 03/12/2026). A IA é só para quem pagou.
+const pagante=()=>!!CONTA&&(CONTA.admin||(!!CONTA.pago_ate&&CONTA.pago_ate>=hoje()));
+const emTeste=()=>!!CONTA&&!CONTA.admin&&!!CONTA.teste_ate&&CONTA.teste_ate>=hoje()&&!pagante();
 const linkAssinar=()=>'/assinar/?email='+encodeURIComponent(SESS?SESS.user.email:'')+'#preco';
 function telaAssinar(){
   const jaPagou=CONTA&&CONTA.pago_ate;
+  if(!jaPagou&&CONTA&&CONTA.teste_ate)return `<div class="login card">
+    <h2 style="margin:0">Seu teste grátis acabou</h2>
+    <p style="margin:0">Tudo o que você lançou está guardado. Assine por <b>R$ 19,90 por mês</b> e continue de onde parou. A assinatura também libera a IA: lançar falando e perguntar se o frete compensa.</p>
+    <a class="btn full start" href="${linkAssinar()}" style="min-height:72px;font-size:24px;text-decoration:none">Assinar com Pix ou cartão</a>
+    <button class="btn full" id="japaguei" style="min-height:60px">Já paguei</button>
+    <p class="muted" style="margin:0">7 dias de garantia. Conta: <b>${esc(SESS.user.email)}</b></p>
+    <button class="link" id="sairbloq">Sair da conta</button>
+  </div>`;
   return `<div class="login card">
     <h2 style="margin:0">${jaPagou?'Seu acesso venceu':'Falta liberar seu acesso'}</h2>
     <p style="margin:0">${jaPagou?`Venceu em ${dBR(CONTA.pago_ate)}/${CONTA.pago_ate.slice(0,4)}. Seus lançamentos estão guardados. É só pagar o Pix para continuar usando.`:'Para começar a usar, é só pagar o Pix do plano. Assim que cair, o app libera.'}</p>
@@ -953,7 +976,9 @@ function bindAssinar(){
   document.getElementById('sairbloq').onclick=sair;
 }
 function avisoAcesso(){
-  const d=diasRestantes();if(d===null||d>5)return '';
+  const d=diasRestantes();
+  if(emTeste())return `<div class="card aviso teste-aviso"><div style="line-height:1.45">🎁 <b>Teste grátis:</b> ${d===0?'acaba hoje':d===1?'falta 1 dia':'faltam '+d+' dias'} (até ${dBR(CONTA.teste_ate)}). <a href="${linkAssinar()}">Assinar por R$ 19,90</a> e liberar a IA. Assinando agora, você não perde os dias que faltam.</div></div>`;
+  if(d===null||d>5)return '';
   return d<0?`<div class="card aviso">Seu acesso venceu em ${dBR(acessoAte())}. Seus lançamentos continuam guardados. Para renovar, fale com a gente.</div>`
     :`<div class="card aviso">Seu acesso vai até ${dBR(acessoAte())} (${d===0?'hoje':d===1?'falta 1 dia':'faltam '+d+' dias'}). <a href="${linkAssinar()}">Renovar com Pix</a></div>`;
 }
@@ -1031,7 +1056,7 @@ async function painelFunil(dias){
   const linha=(t,n,ant,nota)=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)"><span>${t}${nota?`<br><span class="muted" style="font-size:15px">${nota}</span>`:''}</span><b style="font-size:22px;white-space:nowrap">${n}${ant!=null?pc(n,ant):''}</b></div>`;
   const nomes={instagram:'Instagram',ig:'Instagram',ig_bio:'Instagram (link da bio)',anuncio_meta:'Anúncio (Instagram ou Facebook)',facebook:'App do Facebook',whatsapp:'WhatsApp',google:'Google',youtube:'YouTube',tiktok:'TikTok',direto:'Direto / WhatsApp',site:'Do próprio site'};
   const cli=c?`<h4 style="margin:6px 0 4px">Clientes</h4>`+linha('Usaram o app nas últimas 24 h',c.ativos_24h)+linha('Usaram nos últimos 7 dias',c.ativos_7d)
-   +linha('Com acesso liberado',c.com_acesso,null,`${c.pagantes} pagando · ${c.cortesia} cortesia`)+linha('Vencem nos próximos 7 dias',c.vencem_7d)
+   +linha('Com acesso liberado',c.com_acesso,null,`${c.pagantes} pagando · ${c.cortesia} cortesia${c.em_teste!=null?` · ${c.em_teste} no teste grátis`:''}`)+(c.teste_inicios!=null?linha('Teste grátis (desde 03/12)',`${c.teste_pagaram||0} de ${c.teste_inicios||0}`,null,`pagaram de quem começou o teste · ${c.teste_acabaram||0} já terminaram o teste`):'')+linha('Vencem nos próximos 7 dias',c.vencem_7d)
    +linha('Sem acesso (vencidos ou nunca pagaram)',c.vencidos)+linha('Contas criadas (total)',c.total,null,`${c.novos_7d} novas nos últimos 7 dias`)
    +`<h4 style="margin:18px 0 4px">Página de vendas</h4>`:'';
   el.className='';el.innerHTML=cli+linha('Abriram a página de vendas',f.visitas)+linha('Tocaram em Assinar',f.assinar,f.visitas)

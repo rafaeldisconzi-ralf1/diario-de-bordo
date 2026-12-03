@@ -84,7 +84,42 @@ ${botao(PAGINA, "Gerar outro Pix")}`),
         console.error("venceu", email, e);
       }
     }
-    return new Response(JSON.stringify({ ok: true, confirmados, venceram }), { headers: { "Content-Type": "application/json" } });
+    // 3) teste grátis: e-mail 2 dias antes, no último dia e no dia seguinte (das 9h às 20h de Brasília, 1 vez cada)
+    let testes = 0;
+    const brt = new Date(agora - 3 * 3600_000), hora = brt.getUTCHours();
+    if (hora >= 9 && hora < 20) {
+      const dia = (n: number) => { const x = new Date(brt); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+      const hojeS = dia(0);
+      const msgs: Record<string, { tipo: string; assunto: string; titulo: string; texto: string }> = {
+        [dia(2)]: { tipo: "email_teste2", assunto: "Faltam 2 dias do seu teste grátis", titulo: "Faltam 2 dias do seu teste grátis",
+          texto: "Gostou de ver quanto sobrou de cada viagem? Assine por R$ 19,90 por mês e continue usando. Assinando agora, você não perde os dias que faltam do teste. E ainda libera a IA: lançar falando e perguntar se o frete compensa." },
+        [dia(0)]: { tipo: "email_teste0", assunto: "Seu teste grátis acaba hoje", titulo: "Seu teste grátis acaba hoje",
+          texto: "Amanhã o app pede a assinatura. Seus lançamentos ficam guardados. Assine por R$ 19,90 por mês para continuar sem parar e liberar a IA." },
+        [dia(-1)]: { tipo: "email_testefim", assunto: "Seu teste acabou. Seus lançamentos estão guardados.", titulo: "Seu teste grátis acabou",
+          texto: "Tudo o que você lançou continua guardado. Assine por R$ 19,90 por mês e continue de onde parou. Tem 7 dias de garantia." },
+      };
+      const { data: emTeste } = await sb.from("perfis").select("id,email,teste_ate,pago_ate,admin")
+        .in("teste_ate", Object.keys(msgs)).eq("admin", false);
+      for (const p of emTeste || []) {
+        if (!p.email || (p.pago_ate && p.pago_ate >= p.teste_ate)) continue; // já pagou
+        const m = msgs[p.teste_ate];
+        const { error } = await sb.from("avisos_enviados").insert({ user_id: p.id, tipo: m.tipo, dia: hojeS });
+        if (error) continue; // já mandado hoje
+        const link = `${PAGINA}?email=${encodeURIComponent(p.email)}#preco`;
+        try {
+          await t.sendMail({
+            from: `"Diário de Bordo" <${DE}>`, to: p.email, subject: m.assunto,
+            text: `${m.titulo}\n\n${m.texto}\n\nAssinar: ${link}\n\nDiário de Bordo`,
+            html: caixa(`<p style="font-size:20px;font-weight:bold">${esc(m.titulo)}</p><p>${esc(m.texto)}</p>${botao(link, "Assinar por R$ 19,90")}`),
+          });
+          testes++;
+        } catch (e) {
+          console.error("teste", p.email, e);
+          await sb.from("avisos_enviados").delete().eq("user_id", p.id).eq("tipo", m.tipo).eq("dia", hojeS);
+        }
+      }
+    }
+    return new Response(JSON.stringify({ ok: true, confirmados, venceram, testes }), { headers: { "Content-Type": "application/json" } });
   } catch (e) {
     console.error(e);
     return new Response(JSON.stringify({ erro: "falhou" }), { status: 500 });
