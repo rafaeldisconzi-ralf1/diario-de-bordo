@@ -48,3 +48,7 @@ Regras para o Instagram (conta nova, ainda frágil):
 - 29/11 (tarde): direct para seguidores novos do ramo (sem curtida/comentário visível): claudiopereirados120 e motoradesenrolado. Os Reels recentes têm 1 curtida, então não dá para listar quem curtiu pela web.
 | 02/12/2026 | Mensal fica em R$ 19,90 de vez; tirado o quadro da Black Friday | decisão do Rafael: manter o preço, sem o selo de promoção |
 | 03/12/2026 | **Teste grátis de 7 dias** (sem cartão), IA só para quem paga | 28 inícios de compra e só ~1 em 10 pagava: a barreira é pagar antes de usar. A IA fica como motivo para assinar. Avaliar em 2 semanas pelo painel |
+
+## 03/12/2026 — Teste grátis: posts
+- Slide 4 do carrossel (cita a IA com a assinatura) fica. Decisão do Rafael. O vídeo não fala da IA.
+- Anúncios pagos continuam parados, sem saldo. Rafael não vai pôr saldo por enquanto.
