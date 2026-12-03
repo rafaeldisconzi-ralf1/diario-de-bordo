@@ -6,78 +6,155 @@
 @font-face{font-family:BC;src:url(fonts/barlow-condensed-latin-800-normal.woff2);font-weight:800}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden;background:#16181b;font-family:B;color:#f4f3ee}
-#bg{position:absolute;inset:0;background:radial-gradient(ellipse 900px 1100px at 50% 55%,#26282c 0%,#1b1c1d 55%,#141517 100%)}
-.s{position:absolute;left:0;right:0;opacity:0;text-align:center}
-.big{font:800 150px/.95 BC;text-transform:uppercase}
-.mid{font:800 96px/1 BC;text-transform:uppercase}
-.y{color:#f2b705}.g{color:#5fd39a}.p{color:#b794f6}.r{color:#ff6b5e}
-#cal{position:absolute;left:90px;right:90px;top:1000px;display:flex;gap:14px;opacity:0}
-#cal i{flex:1;height:130px;border-radius:18px;background:#22252a;font:800 70px/130px BC;font-style:normal;text-align:center;color:#6b6f76}
+#stage{position:absolute;inset:-40px;left:-40px;width:1160px;height:2000px}
+#bg{position:absolute;inset:0;background:#16181b}
+#bgx{position:absolute;inset:0;opacity:.0;background:repeating-linear-gradient(135deg,rgba(0,0,0,.06) 0 40px,transparent 40px 80px)}
+.c{position:absolute;left:0;right:0;text-align:center;opacity:0;transform-origin:50% 50%;text-transform:uppercase}
+#wrap{position:absolute;left:40px;top:40px;width:1080px;height:1920px;overflow:visible}
+.BC{font-family:BC;font-weight:800;text-transform:uppercase}
+.y{color:#f2b705}.g{color:#5fd39a}.r{color:#ff6b5e}.k{color:#16181b}
+#a1{top:560px;font:800 250px/.9 BC}
+#atag{top:380px}
+#atag span{background:#16181b;color:#f2b705;font:800 80px BC;padding:12px 34px;letter-spacing:3px}
+#b1{top:330px;font:800 150px/.95 BC}
+#bq{top:1050px;font:800 330px/1 BC;color:#f2b705}
+#c1{top:420px;font:800 160px/.95 BC}
+#c2{top:380px;font:800 230px/.9 BC}
+#cal{position:absolute;left:70px;right:70px;top:980px;display:flex;gap:12px;opacity:0}
+#cal i{flex:1;height:170px;border-radius:20px;background:#22252a;font:800 96px/170px BC;font-style:normal;text-align:center;color:#555a62}
 #cal i.on{background:#f2b705;color:#16181b}
-.stamp{position:absolute;left:120px;right:120px;border:14px solid #f2b705;color:#f2b705;border-radius:24px;text-align:center;font:800 130px/1 BC;padding:26px 0 18px;opacity:0;text-transform:uppercase;background:#1b1c1d}
-#ph{position:absolute;left:270px;top:380px;width:540px;height:1000px;border-radius:64px;background:#0c0d0e;padding:18px;box-shadow:0 40px 90px rgba(0,0,0,.6);opacity:0}
-#ph div{width:100%;height:100%;border-radius:48px;overflow:hidden}
+#cl{top:1210px;font:800 100px/1 BC;color:#5fd39a}
+.stamp{position:absolute;left:90px;right:90px;border:18px solid #16181b;color:#16181b;border-radius:28px;text-align:center;font:800 190px/1 BC;padding:26px 0 16px;opacity:0;text-transform:uppercase;white-space:nowrap}
+#ph{position:absolute;left:300px;top:250px;width:480px;height:890px;border-radius:60px;background:#0c0d0e;padding:16px;box-shadow:0 40px 90px rgba(0,0,0,.6);opacity:0}
+#ph div{width:100%;height:100%;border-radius:46px;overflow:hidden}
 #ph img{width:100%;display:block}
-.lock{position:absolute;left:100px;right:100px;background:#22252a;border-left:16px solid #6d28d9;border-radius:24px;padding:44px 50px;font:800 74px/1 BC;text-transform:uppercase;opacity:0;text-align:left;white-space:nowrap}
-#end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;opacity:0;background:#16181b}
-#ico{width:240px;height:240px;border-radius:50px}
-#en{font:800 100px BC;text-transform:uppercase}
-#el{font:800 100px/1 BC;text-transform:uppercase;text-align:center}
-#ep{background:#f2b705;color:#16181b;font:800 76px BC;padding:22px 70px;border-radius:999px;text-transform:uppercase}
+.chip{position:absolute;font:800 70px/1 BC;text-transform:uppercase;padding:20px 30px;border-radius:22px;opacity:0;white-space:nowrap;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.chip small{display:block;font:800 40px BC;opacity:.8;letter-spacing:2px}
+.pos{background:#5fd39a;color:#0b2a1b}.neg{background:#ff6b5e;color:#3a0b07}
+#so{top:540px;font:800 300px/.9 BC;color:#fff}
+#so2{top:900px;font:800 150px/1 BC;color:#fff}
+#d1{top:380px;font:800 230px/.9 BC}
+#d2{top:760px;font:800 330px/.9 BC;color:#f2b705}
+#d3{top:1130px;font:800 120px/1 BC}
+#e1{top:360px;font:800 190px/.92 BC}
+#e2{top:820px;font:800 220px/.92 BC;color:#f2b705}
+#e3{top:1180px;font:800 130px/1 BC}
+#end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px;opacity:0}
+#ico{width:260px;height:260px;border-radius:56px}
+#en{font:800 110px BC;text-transform:uppercase}
+#el{font:800 210px/.9 BC;text-transform:uppercase;text-align:center}
+#ep{background:#f2b705;color:#16181b;font:800 100px BC;padding:30px 80px;border-radius:999px;text-transform:uppercase;box-shadow:0 0 0 0 rgba(242,183,5,.6)}
+#arrow{font:800 130px BC;color:#f2b705}
+#subs{position:absolute;left:40px;right:40px;top:1560px;text-align:center;opacity:0}
+#subs span.box{display:inline-block;background:rgba(10,11,12,.82);border-radius:26px;padding:14px 34px 10px;font:800 112px/1.05 BC;text-transform:uppercase;max-width:1000px}
+#subs b{font-weight:800;display:inline-block;margin:0 9px;color:#fff}
+#subs b.k{color:#f2b705}
+#subs b.now{color:#16181b;background:#f2b705;border-radius:14px;padding:0 14px;transform:scale(1.08)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#bar{position:absolute;left:0;top:0;height:14px;background:#f2b705;width:0}
 #fade{position:absolute;inset:0;background:#000;opacity:0}
 </style></head><body>
-<div id="bg"></div>
-<div class="s big" id="h1" style="top:520px">Quer testar<br>o app?</div>
-<div class="s big" id="h2" style="top:520px"><span class="g">7 dias</span><br><span class="y">grátis</span></div>
-<div id="cal"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i></div>
-<div class="stamp" id="st1" style="top:420px">Sem cartão</div>
-<div class="stamp" id="st2" style="top:760px">Sem Pix</div>
-<div class="stamp" id="st3" style="top:1100px">Só o e-mail</div>
-<div id="ph"><div><img src="app.png"></div></div>
-<div class="s mid" id="c1" style="top:1500px">Frete, diesel, diária<br>e <span class="g">quanto sobrou</span></div>
-<div class="s mid" id="t4" style="top:330px">A <span class="p">IA</span> vem com<br>a <span class="y">assinatura</span></div>
-<div class="lock" id="l1" style="top:700px">🔒 Lançar falando</div>
-<div class="lock" id="l2" style="top:960px">🔒 Pergunte ao Diário</div>
-<div class="s mid" id="c2" style="top:1300px">No teste ela fica trancada.</div>
-<div class="s big" id="g1" style="top:480px">Gostou?<br><span class="y">R$ 19,90</span><br>por mês</div>
-<div class="s mid" id="g2" style="top:1200px"><span class="g">Não cobra sozinho.</span><br>Você decide.</div>
-<div id="end">
- <img id="ico" src="icon-512.png">
- <div id="en">Diário de Bordo</div>
- <div id="el"><span style="color:#5fd39a">Teste 7 dias</span><br><span class="y">grátis</span></div>
- <div id="ep">Toque no link</div>
-</div>
-<div id="fade"></div>
+<div id="stage"><div id="bg"></div><div id="bgx"></div>
+<div id="wrap">
+ <div class="c" id="atag"><span>CAMINHONEIRO!</span></div>
+ <div class="c k" id="a1">Para um<br>minuto!</div>
+ <div class="c" id="b1">Quanto <span class="y">sobrou</span><br>da sua última<br>viagem?</div>
+ <div class="c" id="bq">R$ ?</div>
+ <div class="c" id="c1">Agora você<br>descobre<br><span class="g">de graça</span></div>
+ <div class="c" id="c2">Teste de<br><span class="y">7 dias</span></div>
+ <div id="cal"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i></div>
+ <div class="c" id="cl">DIÁRIO DE BORDO</div>
+ <div class="stamp" id="st1" style="top:330px">Sem cartão</div>
+ <div class="stamp" id="st2" style="top:760px">Sem Pix</div>
+ <div class="stamp" id="st3" style="top:1190px">Só o e-mail</div>
+ <div id="ph"><div><img src="app.png"></div></div>
+ <div class="chip pos" id="k1" style="left:20px;top:360px"><small>FRETE</small>+ R$ 9.040</div>
+ <div class="chip neg" id="k2" style="right:20px;top:560px"><small>DIESEL</small>− R$ 4.738</div>
+ <div class="chip neg" id="k3" style="left:20px;top:760px"><small>PEDÁGIO</small>− R$ 224</div>
+ <div class="chip pos" id="k4" style="right:20px;top:960px"><small>DIÁRIA</small>+ R$ 500</div>
+ <div class="c" id="so">SOBROU</div><div class="c" id="so2">R$ 4.577,90</div>
+ <div class="c" id="d1">Gostou?</div><div class="c" id="d2">R$ 19,90</div><div class="c" id="d3">por mês</div>
+ <div class="c" id="e1">Não gostou?</div><div class="c" id="e2">Não paga<br>nada</div><div class="c" id="e3">App não cobra sozinho ✓</div>
+ <div id="end"><img id="ico" src="icon-512.png"><div id="en">Diário de Bordo</div>
+  <div id="el"><span class="g">Teste 7 dias</span><br><span class="y">grátis</span></div>
+  <div id="ep">Toque no link</div><div id="arrow">↑</div></div>
+ <div id="subs"><span class="box"></span></div>
+</div></div>
+<div id="flash"></div><div id="bar"></div><div id="fade"></div>
 <script>
-const TOT=24;
+const WORDS=[{"w": "Caminhoneiro,", "s": 0.25, "e": 1.01, "c": 0}, {"w": "para", "s": 1.15, "e": 1.38, "c": 1}, {"w": "um", "s": 1.38, "e": 1.518, "c": 1}, {"w": "minuto!", "s": 1.518, "e": 1.84, "c": 1}, {"w": "Você", "s": 2.28, "e": 2.56, "c": 2}, {"w": "sabe", "s": 2.56, "e": 2.84, "c": 2}, {"w": "quanto", "s": 2.84, "e": 3.232, "c": 2}, {"w": "sobrou", "s": 3.232, "e": 3.624, "c": 2}, {"w": "da", "s": 3.624, "e": 3.792, "c": 2}, {"w": "sua", "s": 3.792, "e": 4.016, "c": 2}, {"w": "última", "s": 4.016, "e": 4.408, "c": 2}, {"w": "viagem?", "s": 4.408, "e": 4.8, "c": 2}, {"w": "Agora", "s": 5.21, "e": 5.651, "c": 3}, {"w": "você", "s": 5.651, "e": 6.018, "c": 3}, {"w": "descobre", "s": 6.018, "e": 6.679, "c": 3}, {"w": "de", "s": 6.679, "e": 6.899, "c": 3}, {"w": "graça.", "s": 6.899, "e": 7.34, "c": 3}, {"w": "O", "s": 7.75, "e": 7.879, "c": 4}, {"w": "Diário", "s": 7.879, "e": 8.332, "c": 4}, {"w": "de", "s": 8.332, "e": 8.526, "c": 4}, {"w": "Bordo", "s": 8.526, "e": 8.913, "c": 4}, {"w": "tem", "s": 8.913, "e": 9.172, "c": 4}, {"w": "teste", "s": 9.172, "e": 9.56, "c": 4}, {"w": "de", "s": 9.56, "e": 9.754, "c": 4}, {"w": "sete", "s": 9.754, "e": 10.077, "c": 4}, {"w": "dias.", "s": 10.077, "e": 10.4, "c": 4}, {"w": "Sem", "s": 10.66, "e": 11.016, "c": 5}, {"w": "cartão.", "s": 11.016, "e": 11.638, "c": 5}, {"w": "Sem", "s": 11.638, "e": 11.994, "c": 5}, {"w": "Pix.", "s": 11.994, "e": 12.35, "c": 5}, {"w": "Só", "s": 12.45, "e": 12.662, "c": 6}, {"w": "o", "s": 12.662, "e": 12.803, "c": 6}, {"w": "seu", "s": 12.803, "e": 13.086, "c": 6}, {"w": "e-mail.", "s": 13.086, "e": 13.51, "c": 6}, {"w": "Você", "s": 13.97, "e": 14.294, "c": 7}, {"w": "lança", "s": 14.294, "e": 14.684, "c": 7}, {"w": "o", "s": 14.684, "e": 14.814, "c": 7}, {"w": "frete,", "s": 14.814, "e": 15.203, "c": 7}, {"w": "o", "s": 15.203, "e": 15.333, "c": 7}, {"w": "diesel,", "s": 15.333, "e": 15.787, "c": 7}, {"w": "o", "s": 15.787, "e": 15.917, "c": 7}, {"w": "pedágio", "s": 15.917, "e": 16.436, "c": 7}, {"w": "e", "s": 16.436, "e": 16.566, "c": 7}, {"w": "a", "s": 16.566, "e": 16.696, "c": 7}, {"w": "diária,", "s": 16.696, "e": 17.15, "c": 7}, {"w": "e", "s": 17.39, "e": 17.524, "c": 8}, {"w": "o", "s": 17.524, "e": 17.658, "c": 8}, {"w": "app", "s": 17.658, "e": 17.926, "c": 8}, {"w": "mostra", "s": 17.926, "e": 18.394, "c": 8}, {"w": "na", "s": 18.394, "e": 18.595, "c": 8}, {"w": "hora:", "s": 18.595, "e": 18.93, "c": 8}, {"w": "sobrou", "s": 19.06, "e": 19.63, "c": 9}, {"w": "ou", "s": 19.76, "e": 19.943, "c": 10}, {"w": "faltou.", "s": 19.943, "e": 20.37, "c": 10}, {"w": "Gostou?", "s": 20.79, "e": 21.25, "c": 11}, {"w": "Assina", "s": 21.53, "e": 21.961, "c": 12}, {"w": "por", "s": 21.961, "e": 22.207, "c": 12}, {"w": "dezenove", "s": 22.207, "e": 22.762, "c": 12}, {"w": "e", "s": 22.762, "e": 22.885, "c": 12}, {"w": "noventa", "s": 22.885, "e": 23.377, "c": 12}, {"w": "por", "s": 23.377, "e": 23.624, "c": 12}, {"w": "mês.", "s": 23.624, "e": 23.87, "c": 12}, {"w": "Não", "s": 24.16, "e": 24.396, "c": 13}, {"w": "gostou?", "s": 24.396, "e": 24.81, "c": 13}, {"w": "Não", "s": 25.0, "e": 25.303, "c": 14}, {"w": "paga", "s": 25.303, "e": 25.681, "c": 14}, {"w": "nada,", "s": 25.681, "e": 26.06, "c": 14}, {"w": "e", "s": 26.27, "e": 26.402, "c": 15}, {"w": "o", "s": 26.402, "e": 26.533, "c": 15}, {"w": "app", "s": 26.533, "e": 26.796, "c": 15}, {"w": "não", "s": 26.796, "e": 27.059, "c": 15}, {"w": "cobra", "s": 27.059, "e": 27.454, "c": 15}, {"w": "sozinho.", "s": 27.454, "e": 27.98, "c": 15}, {"w": "Toque", "s": 28.45, "e": 28.81, "c": 16}, {"w": "no", "s": 28.81, "e": 28.99, "c": 16}, {"w": "link", "s": 28.99, "e": 29.29, "c": 16}, {"w": "e", "s": 29.44, "e": 29.57, "c": 17}, {"w": "teste", "s": 29.57, "e": 29.96, "c": 17}, {"w": "agora.", "s": 29.96, "e": 30.35, "c": 17}];
+const TOT=32.6;
 const $=s=>document.querySelector(s);
 const cl=x=>Math.max(0,Math.min(1,x)), eo=x=>1-Math.pow(1-cl(x),3);
-const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
-// mostra elemento entre t0 e t1 com pop
-function show(sel,t,t0,t1,dy=50){const e=$(sel);const a=(t-t0)/0.35,b=(t-t1)/0.3;e.style.opacity=cl(a)*(1-cl(b));e.style.transform='translateY('+(dy*(1-eo(a)))+'px) scale('+(0.8+0.2*back(a))+')'}
-const END=19.6;
+const back=x=>{x=cl(x);const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const wt=(txt,from=0)=>{const i=WORDS.findIndex((w,k)=>k>=from&&w.w.toLowerCase().replace(/[^\wÀ-ÿ-]/g,'')===txt);return i<0?null:WORDS[i].s};
+// cenas: [inicio, fim, cor de fundo]
+const SC=[[0,2.25,'#f2b705'],[2.25,5.2,'#16181b'],[5.2,7.7,'#0f3d2a'],[7.7,10.65,'#16181b'],[10.65,13.95,'#f2b705'],[13.95,18.8,'#16181b'],[18.8,19.5,'#0e6b40'],[19.5,20.9,'#8f1d14'],[20.9,24.2,'#16181b'],[24.2,28.0,'#0f3d2a'],[28.0,99,'#16181b']];
+const HITS=[0.25,2.25,5.2,7.7,10.7,11.55,12.35,13.95,18.8,19.5,20.9,21.5,24.2,25.0,26.0,28.0];
+// pop de entrada com impacto
+function pop(sel,t,t0,t1,o={}){const e=$(sel);const a=(t-t0)/0.28,b=(t-t1)/0.18;const s0=o.s0||1.7;
+ e.style.opacity=cl(a*3)*(1-cl(b));const sc=s0-(s0-1)*back(a)+0*b;e.style.transform='translateY('+((o.dy||0)*(1-eo(a)))+'px) scale('+sc+') rotate('+((o.r||0)*(1-eo(a)))+'deg)'}
+function drop(sel,t,t0,t1,rot){const e=$(sel);const a=(t-t0)/0.22,b=(t-t1)/0.15;e.style.opacity=cl(a*4)*(1-cl(b));
+ e.style.transform='scale('+(2.4-1.4*eo(a)+0.0)+') rotate('+(rot*(0.4+0.6*eo(a)))+'deg)'}
+function shake(t){let x=0,y=0;HITS.forEach(h=>{const d=t-h;if(d>=0&&d<0.35){const k=Math.exp(-d*14)*26;x+=Math.sin(d*90)*k;y+=Math.cos(d*77)*k}});return [x,y]}
+const fmtMoney=n=>'R$ '+n.toLocaleString('pt-BR');
 window.render=function(t){
- show('#h1',t,0.1,2.6);
- show('#h2',t,2.7,6.4);
- // calendário preenche
- const cal=$('#cal');cal.style.opacity=cl((t-3.0)/0.3)*(1-cl((t-6.4)/0.3));
- [...cal.children].forEach((c,i)=>c.className=t>=3.4+i*0.4?'on':'');
- show('#st1',t,6.8,10.6,-40);show('#st2',t,7.9,10.6,-40);show('#st3',t,9.0,10.6,-40);
- // celular
- const pk=(t-10.8)/0.5;const p=$('#ph');p.style.opacity=cl(pk*2)*(1-cl((t-14.4)/0.3));
- p.style.transform='translateX('+(1100*(1-eo(pk)))+'px) rotate('+(4*(1-eo(pk)))+'deg)';
- p.querySelector('img').style.transform='translateY('+(-110*eo((t-11.5)/2.5))+'px)';
- show('#c1',t,11.3,14.4);
- // IA trancada
- show('#t4',t,14.7,17.6);show('#l1',t,15.2,17.6,60);show('#l2',t,15.7,17.6,60);show('#c2',t,16.3,17.6);
- // preço
- show('#g1',t,17.8,19.6);
- show('#g2',t,18.6,19.6);
- // final
- const e=$('#end');e.style.opacity=cl((t-END)/0.35);
- const pop=(id,t0,dy)=>{const q=$(id);const a=(t-t0)/0.45;q.style.opacity=cl(a*2);q.style.transform='translateY('+(dy*(1-eo(a)))+'px) scale('+(0.7+0.3*back(a))+')'};
- pop('#ico',END+0.2,0);pop('#en',END+0.5,60);pop('#el',END+1.0,60);pop('#ep',END+1.7,60);
- $('#fade').style.opacity=cl((t-(TOT-0.5))/0.5);
+ // fundo por cena + flash na troca
+ let sc=SC.find(s=>t>=s[0]&&t<s[1])||SC[SC.length-1];$('#bg').style.background=sc[2];
+ $('#bgx').style.opacity=(sc[2]=='#f2b705')?1:0;
+ let fl=0;SC.forEach(s=>{const d=t-s[0];if(d>=0&&d<0.12&&s[0]>0)fl=Math.max(fl,0.55*(1-d/0.12))});$('#flash').style.opacity=fl;
+ const [sx,sy]=shake(t);$('#wrap').style.transform='translate('+sx+'px,'+sy+'px)';
+ // A: gancho
+ pop('#atag',t,0.25,2.2,{s0:1.3});pop('#a1',t,0.35,2.2,{s0:2.2});
+ if(t>=0.35&&t<2.2){$('#a1').style.transform+=' rotate('+(Math.sin(t*40)*0.8)+'deg)'}
+ // B: pergunta + contador embaralhando
+ pop('#b1',t,2.3,5.15,{s0:1.5});
+ const bq=$('#bq');pop('#bq',t,3.2,5.15,{s0:1.8});
+ if(t<4.9){const f=Math.floor(t*22)%7;bq.textContent='R$ '+[ '?','4.5??','2.8??','7.1??','1.9??','3.6??','9.2??'][f]}else bq.textContent='R$ ?';
+ // C: grátis + calendário
+ pop('#c1',t,5.25,7.65,{s0:1.6});
+ pop('#c2',t,7.75,10.6,{s0:1.7});
+ const cal=$('#cal');cal.style.opacity=cl((t-8.0)/0.2)*(1-cl((t-10.6)/0.15));
+ const t0=8.3;[...cal.children].forEach((c,i)=>{const on=t>=t0+i*0.30;c.className=on?'on':'';c.style.transform='scale('+(on?1+0.25*Math.max(0,1-(t-t0-i*0.3)/0.2):1)+')'});
+ pop('#cl',t,9.1,10.6,{s0:1.2});
+ // D: carimbos
+ drop('#st1',t,10.7,13.9,-4);drop('#st2',t,11.55,13.9,3);drop('#st3',t,12.35,13.9,-2);
+ // E: app + itens
+ const ph=$('#ph');const pk=(t-14.0)/0.4;ph.style.opacity=cl(pk*3)*(1-cl((t-18.75)/0.1));
+ ph.style.transform='translateY('+(300*(1-eo(pk))+Math.sin(t*3)*8)+'px) rotate('+(3*Math.sin(t*1.5))+'deg)';
+ ph.querySelector('img').style.transform='translateY('+(-80*eo((t-14.3)/4))+'px)';
+ const kt=[wt('frete,')||14.2,wt('diesel,')||15.3,wt('pedágio')||16.0,wt('diária,')||16.7];
+ kt.forEach((k,i)=>{const e=$('#k'+(i+1));const a=(t-k)/0.28;e.style.opacity=cl(a*3)*(1-cl((t-18.75)/0.1));const side=(i%2==0)?-1:1;e.style.transform='translateX('+(side*500*(1-eo(a)))+'px) scale('+(1.3-0.3*back(a))+') rotate('+((i%2?3:-3))+'deg)'});
+ // sobrou / faltou
+ pop('#so',t,18.8,19.5,{s0:1.5});pop('#so2',t,19.0,19.5,{s0:1.4});
+ $('#so').textContent='SOBROU';
+ if(t>=19.5&&t<20.9){$('#so').textContent='FALTOU?';$('#so').style.opacity=1;$('#so').style.transform='scale('+(1+0.15*Math.max(0,1-(t-19.5)/0.3))+')';$('#so2').style.opacity=0}
+ if(t>=20.9)$('#so').style.opacity=0;
+ // F: gostou / preço
+ pop('#d1',t,20.95,24.1,{s0:1.6});
+ const tp=wt('dezenove')||21.6;pop('#d2',t,tp-0.1,24.1,{s0:2.0});pop('#d3',t,tp+0.9,24.1,{s0:1.3});
+ // G: não gostou
+ pop('#e1',t,24.25,25.9,{s0:1.5});pop('#e2',t,24.8,27.95,{s0:1.8});
+ pop('#e3',t,26.05,27.95,{s0:1.3});
+ // H: final
+ const e=$('#end');e.style.opacity=cl((t-28.0)/0.25);
+ const q=(id,t0,dy)=>{const a=(t-t0)/0.4;const z=$(id);z.style.opacity=cl(a*2);z.style.transform='translateY('+(dy*(1-eo(a)))+'px) scale('+(0.7+0.3*back(a))+')'};
+ q('#ico',28.15,0);q('#en',28.35,50);q('#el',28.6,70);q('#ep',29.0,70);
+ if(t>=29.0){const p=($('#ep'));const k=(t*2.2)%1;p.style.transform='scale('+(1+0.07*Math.sin(k*Math.PI))+')';p.style.boxShadow='0 0 '+(50*Math.sin(k*Math.PI))+'px '+(20*Math.sin(k*Math.PI))+'px rgba(242,183,5,.55)'}
+ $('#arrow').style.opacity=cl((t-29.3)/0.3);$('#arrow').style.transform='translateY('+(Math.sin(t*9)*14)+'px)';
+ // legenda palavra por palavra (blocos de até 3 palavras dentro da mesma frase)
+ const sb=$('#subs'),box=sb.querySelector('.box');
+ let cur=WORDS.findIndex(w=>t>=w.s&&t<w.e+0.12);
+ if(cur<0)cur=WORDS.findIndex(w=>w.s>t&&w.s-t<0.25);
+ if(cur>=0&&t<31.2){const c=WORDS[cur].c;let a=cur;while(a>0&&WORDS[a-1].c===c&&cur-a<2&&false)a--;
+  // bloco: agrupa a frase em pedaços de 3 palavras
+  const idxs=WORDS.map((w,i)=>i).filter(i=>WORDS[i].c===c);const pos=idxs.indexOf(cur);const g=Math.floor(pos/3);const blk=idxs.slice(g*3,g*3+3);
+  const KEY=['graça.','sobrou','faltou.','grátis','sete','nada,','sozinho.','cartão.','pix.','e-mail.','dezenove','noventa','link','agora.','minuto!','viagem?'];
+  box.innerHTML=blk.map(i=>{const w=WORDS[i];const k=KEY.includes(w.w.toLowerCase())?' k':'';return '<b class="'+(i===cur?'now':k.trim())+'">'+w.w+'</b>'}).join('');
+  sb.style.opacity=1;sb.style.transform='translateY('+(10*(1-eo((t-WORDS[cur].s)/0.1)))+'px)'}else sb.style.opacity=0;
+ // barra de progresso
+ $('#bar').style.width=(100*cl(t/30.4))+'%';
+ $('#fade').style.opacity=cl((t-(TOT-0.4))/0.4);
 };
 render(0);
 </script></body></html>
