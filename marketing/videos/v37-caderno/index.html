@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:B;src:url(fonts/barlow-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:B;src:url(fonts/barlow-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:BC;src:url(fonts/barlow-condensed-latin-800-normal.woff2);font-weight:800}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#16181b;font-family:B;color:#f4f3ee}
+#stage{position:absolute;inset:-40px;width:1160px;height:2000px}
+#bg{position:absolute;inset:0;background:#16181b}
+#paper{position:absolute;inset:0;opacity:0;background:
+ linear-gradient(90deg,transparent 150px,#e0584f 150px,#e0584f 154px,transparent 154px),
+ repeating-linear-gradient(180deg,transparent 0 78px,#9db7d6 78px 82px),#f3ecd8}
+#wrap{position:absolute;left:40px;top:40px;width:1080px;height:1920px;overflow:visible}
+.c{position:absolute;left:0;right:0;text-align:center;opacity:0;text-transform:uppercase;font-family:BC;font-weight:800;line-height:.92}
+.y{color:#f2b705}.g{color:#5fd39a}.r{color:#ff6b5e}.k{color:#16181b}.w{color:#fff}.bl{color:#2c4a8a}
+/* S1 divisão */
+#top{position:absolute;left:0;right:0;top:0;height:960px;background:#f3ecd8;opacity:0;overflow:hidden}
+#top:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 78px,#9db7d6 78px 82px)}
+#bot{position:absolute;left:0;right:0;top:960px;height:960px;background:#16181b;opacity:0}
+#tl{top:360px;font-size:210px;color:#16181b}
+#bl{top:1260px;font-size:240px;color:#5fd39a}
+#vs{position:absolute;left:390px;top:830px;width:300px;height:300px;border-radius:50%;background:#f2b705;color:#16181b;font:800 190px/300px BC;text-align:center;opacity:0;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+/* S2 */
+#t7a{top:300px;font-size:190px}
+#t7b{top:500px;font-size:340px;color:#f2b705}
+#cal{position:absolute;left:70px;right:70px;top:900px;display:flex;gap:12px;opacity:0}
+#cal i{flex:1;height:170px;border-radius:20px;background:#22252a;font:800 96px/170px BC;font-style:normal;text-align:center;color:#555a62}
+#cal i.on{background:#f2b705;color:#16181b}
+.stamp{position:absolute;left:150px;right:150px;border:18px solid #5fd39a;color:#5fd39a;border-radius:28px;text-align:center;font:800 170px/1 BC;padding:26px 0 16px;opacity:0;text-transform:uppercase;white-space:nowrap}
+/* S3 caderno */
+.nt{position:absolute;left:190px;right:60px;font:800 104px/82px BC;color:#2c4a8a;text-transform:uppercase;opacity:0;white-space:nowrap}
+#mol{top:330px;font-size:300px;color:#2b6cb0}
+#ras{top:700px;font-size:300px;color:#c0392b}
+#som{top:1070px;font-size:300px;color:#16181b}
+#drops{position:absolute;inset:0;opacity:0}
+#drops i{position:absolute;width:70px;height:100px;background:#4aa3e8;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;opacity:.8}
+#tear{position:absolute;left:0;right:0;top:880px;height:0;border-top:14px dashed #c0392b;opacity:0}
+/* S4 celular */
+#ph{position:absolute;left:290px;top:250px;width:500px;height:930px;border-radius:60px;background:#0c0d0e;padding:16px;box-shadow:0 40px 90px rgba(0,0,0,.6);opacity:0}
+#ph div{width:100%;height:100%;border-radius:46px;overflow:hidden}
+#ph img{width:100%;display:block}
+.chip{position:absolute;font:800 70px/1 BC;text-transform:uppercase;padding:20px 30px;border-radius:22px;opacity:0;white-space:nowrap;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.chip small{display:block;font:800 40px BC;opacity:.8;letter-spacing:2px}
+.pos{background:#5fd39a;color:#0b2a1b}.neg{background:#ff6b5e;color:#3a0b07}
+#sv{top:1230px;font-size:150px;color:#f2b705}
+#fe{top:1230px;font-size:160px;color:#5fd39a}
+#d1{top:330px;font-size:260px}
+#d2{top:700px;font-size:310px;color:#f2b705;white-space:nowrap}
+#d3{top:1100px;font-size:130px}
+#e1{top:360px;font-size:190px;white-space:nowrap}
+#e2{top:680px;font-size:260px;color:#f2b705}
+#e3{top:1120px;font-size:120px;color:#5fd39a}
+#end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px;opacity:0}
+#ico{width:260px;height:260px;border-radius:56px}
+#en{font:800 110px BC;text-transform:uppercase}
+#el{font:800 170px/.9 BC;text-transform:uppercase;text-align:center}
+#ep{background:#f2b705;color:#16181b;font:800 100px BC;padding:30px 80px;border-radius:999px;text-transform:uppercase}
+#arrow{font:800 130px BC;color:#f2b705}
+#subs{position:absolute;left:40px;right:40px;top:1560px;text-align:center;opacity:0}
+#subs span.box{display:inline-block;background:rgba(10,11,12,.86);border-radius:26px;padding:14px 34px 10px;font:800 112px/1.05 BC;text-transform:uppercase;max-width:1000px}
+#subs b{font-weight:800;display:inline-block;margin:0 9px;color:#fff}
+#subs b.k{color:#f2b705}
+#subs b.now{color:#16181b;background:#f2b705;border-radius:14px;padding:0 14px;transform:scale(1.08)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#bar{position:absolute;left:0;top:0;height:14px;background:#2b6cb0;width:0}
+#fade{position:absolute;inset:0;background:#000;opacity:0}
+</style></head><body>
+<div id="stage"><div id="bg"></div><div id="paper"></div>
+<div id="wrap">
+ <div id="top"></div><div id="bot"></div>
+ <div class="c" id="tl">Caderninho</div><div class="c" id="bl">Celular</div><div id="vs">OU</div>
+ <div class="c" id="t7a">Teste de</div><div class="c" id="t7b">7 dias</div>
+ <div id="cal"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i></div>
+ <div class="stamp" id="x1" style="top:1060px">Grátis</div>
+ <div class="stamp" id="x2" style="top:1300px;border-color:#f2b705;color:#f2b705;font-size:120px">Sem cartão</div>
+ <div class="c" id="mol">Molha</div><div class="c" id="ras">Rasga</div><div class="c" id="som">Some</div>
+ <div id="drops"></div><div id="tear"></div>
+ <div id="ph"><div><img src="app.png"></div></div>
+ <div class="chip pos" id="k1" style="left:20px;top:360px"><small>FRETE</small>+ R$ 9.040</div>
+ <div class="chip neg" id="k2" style="right:20px;top:560px"><small>DIESEL</small>− R$ 4.738</div>
+ <div class="chip neg" id="k3" style="left:20px;top:760px"><small>PEDÁGIO</small>− R$ 224</div>
+ <div class="chip pos" id="k4" style="right:20px;top:960px"><small>DIÁRIA</small>+ R$ 500</div>
+ <div class="c" id="sv">Cada gasto salvo na hora</div><div class="c" id="fe">A conta fecha sozinha ✓</div>
+ <div class="c" id="d1">Gostou?</div><div class="c" id="d2">R$ 19,90</div><div class="c" id="d3">por mês</div>
+ <div class="c" id="e1">Não gostou?</div><div class="c" id="e2">Não paga<br>nada</div><div class="c" id="e3">sem cobrança sozinha ✓</div>
+ <div id="end"><img id="ico" src="icon-512.png"><div id="en">Diário de Bordo</div>
+  <div id="el"><span class="g">Teste 7 dias</span><br><span class="y">grátis</span></div>
+  <div id="ep">Toque no link</div><div id="arrow">↑</div></div>
+ <div id="subs"><span class="box"></span></div>
+</div></div>
+<div id="flash"></div><div id="bar"></div><div id="fade"></div>
+<script>
+const WORDS=[{"w": "Caderninho", "s": 0.25, "e": 1.13, "c": 0}, {"w": "ou", "s": 1.13, "e": 1.37, "c": 0}, {"w": "celular?", "s": 1.37, "e": 2.01, "c": 0}, {"w": "Vamos", "s": 2.32, "e": 2.78, "c": 1}, {"w": "fazer", "s": 2.78, "e": 3.24, "c": 1}, {"w": "o", "s": 3.24, "e": 3.393, "c": 1}, {"w": "teste", "s": 3.393, "e": 3.853, "c": 1}, {"w": "de", "s": 3.853, "e": 4.083, "c": 1}, {"w": "sete", "s": 4.083, "e": 4.467, "c": 1}, {"w": "dias.", "s": 4.467, "e": 4.85, "c": 1}, {"w": "Grátis,", "s": 5.0, "e": 5.436, "c": 2}, {"w": "sem", "s": 5.436, "e": 5.684, "c": 2}, {"w": "cartão.", "s": 5.684, "e": 6.12, "c": 2}, {"w": "O", "s": 6.45, "e": 6.587, "c": 3}, {"w": "caderninho", "s": 6.587, "e": 7.339, "c": 3}, {"w": "molha,", "s": 7.339, "e": 7.75, "c": 3}, {"w": "rasga", "s": 7.85, "e": 8.418, "c": 4}, {"w": "e", "s": 8.418, "e": 8.607, "c": 4}, {"w": "some.", "s": 8.607, "e": 9.08, "c": 4}, {"w": "No", "s": 9.47, "e": 9.688, "c": 5}, {"w": "celular,", "s": 9.688, "e": 10.27, "c": 5}, {"w": "cada", "s": 10.27, "e": 10.633, "c": 5}, {"w": "gasto", "s": 10.633, "e": 11.069, "c": 5}, {"w": "fica", "s": 11.069, "e": 11.432, "c": 5}, {"w": "salvo", "s": 11.432, "e": 11.869, "c": 5}, {"w": "na", "s": 11.869, "e": 12.087, "c": 5}, {"w": "hora,", "s": 12.087, "e": 12.45, "c": 5}, {"w": "e", "s": 12.55, "e": 12.663, "c": 6}, {"w": "a", "s": 12.663, "e": 12.775, "c": 6}, {"w": "conta", "s": 12.775, "e": 13.113, "c": 6}, {"w": "fecha", "s": 13.113, "e": 13.45, "c": 6}, {"w": "sozinha.", "s": 13.45, "e": 13.9, "c": 6}, {"w": "Gostou?", "s": 14.28, "e": 14.78, "c": 7}, {"w": "Dezenove", "s": 15.04, "e": 15.65, "c": 8}, {"w": "e", "s": 15.65, "e": 15.786, "c": 8}, {"w": "noventa", "s": 15.786, "e": 16.328, "c": 8}, {"w": "por", "s": 16.328, "e": 16.599, "c": 8}, {"w": "mês.", "s": 16.599, "e": 16.87, "c": 8}, {"w": "Não", "s": 17.16, "e": 17.484, "c": 9}, {"w": "gostou?", "s": 17.484, "e": 18.05, "c": 9}, {"w": "Não", "s": 18.15, "e": 18.439, "c": 10}, {"w": "paga", "s": 18.439, "e": 18.799, "c": 10}, {"w": "nada.", "s": 18.799, "e": 19.16, "c": 10}, {"w": "Toque", "s": 19.56, "e": 19.942, "c": 11}, {"w": "no", "s": 19.942, "e": 20.133, "c": 11}, {"w": "link", "s": 20.133, "e": 20.451, "c": 11}, {"w": "e", "s": 20.451, "e": 20.578, "c": 11}, {"w": "teste.", "s": 20.578, "e": 20.96, "c": 11}];
+const TOT=23.0;
+const $=s=>document.querySelector(s);
+const cl=x=>Math.max(0,Math.min(1,x)), eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// cenas (tempo de vídeo = áudio + 0.25)
+const SC=[[0,2.32,'split'],[2.32,6.45,'#0f3d2a'],[6.45,9.5,'paper'],[9.5,14.2,'#16181b'],[14.2,17.0,'#16181b'],[17.0,19.5,'#2b6cb0'],[19.5,99,'#16181b']];
+const HITS=[0.25,2.32,6.45,7.85,8.7,9.5,14.28,15.04,17.16,18.2,19.56];
+function pop(sel,t,t0,t1,o={}){const e=$(sel);const a=(t-t0)/0.28,b=(t-t1)/0.18;const s0=o.s0||1.7;
+ e.style.opacity=cl(a*3)*(1-cl(b));e.style.transform='scale('+(s0-(s0-1)*back(a))+') rotate('+((o.r||0)*(1-eo(a)))+'deg)'}
+function drop(sel,t,t0,t1,rot){const e=$(sel);const a=(t-t0)/0.22,b=(t-t1)/0.15;e.style.opacity=cl(a*4)*(1-cl(b));
+ e.style.transform='scale('+(2.4-1.4*eo(a))+') rotate('+(rot*(0.4+0.6*eo(a)))+'deg)'}
+function shake(t){let x=0,y=0;HITS.forEach(h=>{const d=t-h;if(d>=0&&d<0.35){const k=Math.exp(-d*14)*24;x+=Math.sin(d*90)*k;y+=Math.cos(d*77)*k}});return [x,y]}
+// gotas
+const dr=$('#drops');for(let i=0;i<14;i++){const d=document.createElement('i');d.style.left=(160+i*62)%900+'px';d.dataset.x=i;dr.appendChild(d)}
+window.render=function(t){
+ let sc=SC.find(s=>t>=s[0]&&t<s[1])||SC[SC.length-1];
+ const split=sc[2]=='split',paper=sc[2]=='paper';
+ $('#bg').style.background=(split||paper)?'#16181b':sc[2];
+ $('#paper').style.opacity=paper?1:0;
+ $('#top').style.opacity=split?1:0;$('#bot').style.opacity=split?1:0;
+ let fl=0;SC.forEach(s=>{const d=t-s[0];if(d>=0&&d<0.12&&s[0]>0)fl=Math.max(fl,0.55*(1-d/0.12))});$('#flash').style.opacity=fl;
+ const [sx,sy]=shake(t);$('#wrap').style.transform='translate('+sx+'px,'+sy+'px)';
+ // S1
+ const a1=(t-0.25)/0.3;$('#top').style.transform='translateY('+(-960*(1-eo(a1)))+'px)';$('#bot').style.transform='translateY('+(960*(1-eo(a1)))+'px)';
+ pop('#tl',t,0.35,2.3,{s0:1.8});pop('#bl',t,0.9,2.3,{s0:1.8});pop('#vs',t,1.3,2.3,{s0:2.4,r:-20});
+ // S2
+ pop('#t7a',t,2.35,6.4,{s0:1.5});pop('#t7b',t,2.55,6.4,{s0:1.8});
+ const cal=$('#cal');cal.style.opacity=cl((t-2.9)/0.2)*(1-cl((t-6.4)/0.1));
+ [...cal.children].forEach((c,i)=>{const on=t>=3.0+i*0.28;c.className=on?'on':'';c.style.transform='scale('+(on?1+0.25*Math.max(0,1-(t-3.0-i*0.28)/0.2):1)+')'});
+ drop('#x1',t,5.0,6.4,-3);drop('#x2',t,5.5,6.4,2);
+ // S3 caderno
+ $('#mol').style.color='#2b6cb0';
+ pop('#mol',t,6.7,9.45,{s0:1.6});pop('#ras',t,7.85,9.45,{s0:1.6});
+ // "some": texto desaparece
+ const sm=$('#som');const as=(t-8.7)/0.2;sm.style.opacity=cl(as*3)*(1-cl((t-9.0)/0.45))*(1-cl((t-9.45)/0.05));sm.style.transform='scale('+(1.6-0.6*back(as))+')';
+ const dd=$('#drops');dd.style.opacity=cl((t-6.9)/0.15)*(1-cl((t-9.45)/0.05));
+ [...dd.children].forEach((d,i)=>{const k=cl((t-6.9-i*0.05)/0.9);d.style.top=(100+k*1100)+'px';d.style.opacity=0.8*(k>0&&k<1?1:0)});
+ const tr=$('#tear');tr.style.opacity=cl((t-8.0)/0.1)*(1-cl((t-9.45)/0.05));
+ // S4 celular
+ const ph=$('#ph');const pk=(t-9.55)/0.4;ph.style.opacity=cl(pk*3)*(1-cl((t-14.15)/0.1));
+ ph.style.transform='translateY('+(300*(1-eo(pk))+Math.sin(t*3)*8)+'px) rotate('+(3*Math.sin(t*1.5))+'deg)';
+ ph.querySelector('img').style.transform='translateY('+(-80*eo((t-9.8)/4))+'px)';
+ [10.2,11.1,11.9,12.7].forEach((k,i)=>{const e=$('#k'+(i+1));const a=(t-k)/0.28;e.style.opacity=cl(a*3)*(1-cl((t-14.15)/0.1));const side=(i%2==0)?-1:1;e.style.transform='translateX('+(side*500*(1-eo(a)))+'px) scale('+(1.3-0.3*back(a))+') rotate('+((i%2?3:-3))+'deg)'});
+ pop('#sv',t,10.0,12.45,{s0:1.3});pop('#fe',t,12.6,14.15,{s0:1.4});
+ // S5 preço
+ pop('#d1',t,14.3,17.0,{s0:1.6});pop('#d2',t,15.0,17.0,{s0:2.0});pop('#d3',t,15.9,17.0,{s0:1.3});
+ // S6 não paga nada
+ pop('#e1',t,17.18,19.45,{s0:1.5});pop('#e2',t,18.0,19.45,{s0:1.8});
+ // final
+ const e=$('#end');e.style.opacity=cl((t-19.5)/0.25);
+ const q=(id,t0,dy)=>{const a=(t-t0)/0.4;const z=$(id);z.style.opacity=cl(a*2);z.style.transform='translateY('+(dy*(1-eo(a)))+'px) scale('+(0.7+0.3*back(a))+')'};
+ q('#ico',19.6,0);q('#en',19.8,50);q('#el',20.0,70);q('#ep',20.3,70);
+ if(t>=20.3){const p=$('#ep');const k=(t*2.2)%1;p.style.transform='scale('+(1+0.07*Math.sin(k*Math.PI))+')';p.style.boxShadow='0 0 '+(50*Math.sin(k*Math.PI))+'px '+(20*Math.sin(k*Math.PI))+'px rgba(242,183,5,.55)'}
+ $('#arrow').style.opacity=cl((t-20.6)/0.3);$('#arrow').style.transform='translateY('+(Math.sin(t*9)*14)+'px)';
+ // legenda
+ const sb=$('#subs'),box=sb.querySelector('.box');
+ let cur=WORDS.findIndex(w=>t>=w.s&&t<w.e+0.12);
+ if(cur<0)cur=WORDS.findIndex(w=>w.s>t&&w.s-t<0.25);
+ if(cur>=0&&t<21.5){const c=WORDS[cur].c;
+  const idxs=WORDS.map((w,i)=>i).filter(i=>WORDS[i].c===c);const pos=idxs.indexOf(cur);const g=Math.floor(pos/3);const blk=idxs.slice(g*3,g*3+3);
+  const KEY=['caderninho','celular?','sete','grátis,','cartão.','molha,','rasga','some.','salvo','sozinha.','dezenove','noventa','nada.','link','teste.','gostou?'];
+  box.innerHTML=blk.map(i=>{const w=WORDS[i];const k=KEY.includes(w.w.toLowerCase())?' k':'';return '<b class="'+(i===cur?'now':k.trim())+'">'+w.w+'</b>'}).join('');
+  sb.style.opacity=1}else sb.style.opacity=0;
+ $('#bar').style.width=(100*cl(t/21.2))+'%';
+ $('#fade').style.opacity=cl((t-(TOT-0.4))/0.4);
+};
+render(0);
+</script></body></html>
