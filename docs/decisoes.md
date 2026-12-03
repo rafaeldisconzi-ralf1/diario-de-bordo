@@ -47,3 +47,4 @@ Regras para o Instagram (conta nova, ainda frágil):
 - 29/11: enviados 2 direct (d_felipe__ e davi.vidal01). O Davi **não segue** (enviado antes da regra). Dos outros que comentaram, nenhum segue.
 - 29/11 (tarde): direct para seguidores novos do ramo (sem curtida/comentário visível): claudiopereirados120 e motoradesenrolado. Os Reels recentes têm 1 curtida, então não dá para listar quem curtiu pela web.
 | 02/12/2026 | Mensal fica em R$ 19,90 de vez; tirado o quadro da Black Friday | decisão do Rafael: manter o preço, sem o selo de promoção |
+| 03/12/2026 | **Teste grátis de 7 dias** (sem cartão), IA só para quem paga | 28 inícios de compra e só ~1 em 10 pagava: a barreira é pagar antes de usar. A IA fica como motivo para assinar. Avaliar em 2 semanas pelo painel |

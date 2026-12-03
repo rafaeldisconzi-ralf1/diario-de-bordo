@@ -24,7 +24,7 @@
 - Tabelas: `perfis` (teste_ate, pago_ate, admin, visto_em), `registros` (viagens e lançamentos em JSON, apagado,
   atualizado_em), `pagamentos`, `push_inscricoes`, `config_privada` (chaves VAPID, só o servidor lê), `avisos_enviados`.
 - Admin: rafaeldisconzi@gmail.com → no app, Perfil → **Clientes** (liberar +30 dias) e **Mandar aviso para todos**.
-- Sem teste grátis: conta nova nasce vencida; o pagamento aprovado soma os dias (`aplicar_pagamentos`).
+- **Teste grátis de 7 dias desde 03/12/2026**: conta nova nasce com `teste_ate` = hoje (Brasília) + 7. O pagamento aprovado soma os dias a partir do maior entre `pago_ate`, `teste_ate` e hoje (quem assina no teste não perde dias). A IA só funciona com `pago_ate` em dia (ou admin). Detalhes: `marketing/briefings/2026-12-03-teste-gratis.md`. (Antes, de 09/11 a 02/12: sem teste, conta nascia vencida.)
 - Lembrete de vencimento: `pg_cron` todo dia 12:00 UTC (9h Brasília) chama a função `avisos` (3 dias antes, no dia, 1 dia depois).
 - Funções com "Verify JWT" **desligado** (elas checam o login no código). Deploy pelo editor do painel.
 - Segredos: `MP_ACCESS_TOKEN` e `SMTP_PASS` (senha do nao-responda@trilhanova.shop, usada pelo relatório por e-mail; SMTP smtp.hostinger.com:465). Ficam em Edge Functions → Secrets. Nunca no código.
@@ -132,3 +132,10 @@ Hostinger → site trilhanova.shop → Avançado → GIT, branch `main`, pasta `
 - Pendente: conferir com o cliente se o e-mail chegou (e se caiu no spam).
 
 - 29/11/2026: janela do e-mail "pagamento confirmado" ampliada de 24 h para 10 dias (`emails/index.ts`), para avisar a compra de 22/11 que não recebeu e-mail. Só pega linhas com `email_confirmacao=false`, então não reenvia as antigas.
+
+## Teste grátis (03/12/2026)
+- Migrações `20261203_teste_gratis.sql` e `20261203_evento_teste.sql` (aplicadas).
+- App: `pagante()`, `emTeste()`; faixa "🎁 Teste grátis: faltam X dias" no Início; botões da IA com "🔒 Assinantes" abrem `iaBloqueada()`; no 8º dia, tela "Seu teste grátis acabou" (`telaAssinar`).
+- Lembretes: push (`avisos`, 9h) e e-mail (`emails`, entre 9h e 20h) 2 dias antes, no último dia e no dia seguinte. Marcados em `avisos_enviados` para não repetir.
+- Painel 📊 Números do app: "Com acesso liberado" separa pagando / cortesia / no teste, e a linha "Teste grátis (desde 03/12): X de Y" mostra quantos pagaram.
+- Testado com Playwright (Pixel 5, servidor falso): teste no 1º dia, no último dia, acabado e pagante.
