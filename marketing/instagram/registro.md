@@ -71,3 +71,5 @@ Programados por Rafael (arquivo original) + Claude (legenda, hora, conferência)
 | Qui 03/12 (postado agora, FB+IG) | v35-teste-gratis (Reels 32 s COM voz Arnold-Br) | "Caminhoneiro, para um minuto!" · 7 dias grátis · R$ 19,90 depois |
 
 Obs.: o Business Suite mostra a hora 2 h à frente de Brasília (conta em outro fuso). Para 19:00 de Brasília, programar 21:00 no painel.
+
+- 03/12: Rafael trocou a bio do @appdiariodebordo para a versão do teste grátis (7 dias).
