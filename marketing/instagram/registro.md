@@ -63,3 +63,11 @@ Programados por Rafael (arquivo original) + Claude (legenda, hora, conferência)
 
 - 30/11/2026 16h: carrossel "Agora você pode falar com o seu diário" (post-02, 6 cards, nosso gerador, telas do v30 com dados inventados) sobre IA no app. Legenda em `post-02/legenda.txt`. Rafael posta pelo celular.
 - 01/12: post-02 (carrossel IA) agendado no Meta Business Suite para hoje 19:00 (Facebook + Instagram). Imagens copiadas em Desktop\Diário de Bordo\carrossel-ia.
+
+## Teste grátis (03/12/2026) — Facebook + Instagram
+| Data e hora | Post | Tema/gancho |
+|---|---|---|
+| Qui 03/12 21:00 (hora do Business Suite = 19:00 Brasília) | post-03 (carrossel 5) | "Teste o app 7 dias grátis" · sem cartão, sem Pix, só o e-mail · a IA vem com a assinatura |
+| Sex 04/12 (a programar) | v35-teste-gratis (Reels 32 s COM voz Arnold-Br) | "Caminhoneiro, para um minuto!" · 7 dias grátis · R$ 19,90 depois |
+
+Obs.: o Business Suite mostra a hora 2 h à frente de Brasília (conta em outro fuso). Para 19:00 de Brasília, programar 21:00 no painel.

@@ -230,3 +230,9 @@ Lido pela legenda (texto na tela + legenda do post). Não ouvi o áudio; li um q
 - Formato do vídeo: legenda grande no centro, animação simples (mascote pixel), cara falando embaixo, 40 s, e fecha com 3 passos ("salve, siga, comente CLIPS") e entrega por DM.
 - O que já fazemos: Reel de teste (1.000 seguidores), horário 18h–21h, ler resultado depois de 48 h.
 - O que dá para copiar de graça: (a) **repostar o Reel vencedor com gancho/legenda novos** depois de 2–3 semanas; (b) **placar simples** por post (views, salvamentos, envios) 48 h depois, na planilha/registro; (c) legenda diferente para Instagram e Facebook (hoje é a mesma); (d) fechar vídeo com "comente PALAVRA que eu mando X" (respeitando nosso limite de DMs).
+
+## 03/12/2026 — posts do teste grátis
+- Carrossel `marketing/instagram/post-03` (5 cards, legenda em `legenda.txt`) programado para 03/12 à noite; Reels V35 (`marketing/videos/v35-teste-gratis`) logo depois.
+- Business Suite usa fuso 2 h à frente de Brasília: 21:00 no painel = 19:00 de Brasília. Posts antigos programados "19:00" saíram às 17:00 de Brasília.
+- Arquivos sobem no Business Suite só pelo Rafael (janela de arquivos do Windows); a legenda eu digito antes.
+- Áudio da ElevenLabs: captureStream+MediaRecorder na página, copiar base64 por textarea+ctrl+c, colar no editor do GitHub (branch nova), `git fetch` e apagar a branch pela tela do GitHub (git push --delete não passa no proxy).
