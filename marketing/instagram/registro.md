@@ -68,6 +68,6 @@ Programados por Rafael (arquivo original) + Claude (legenda, hora, conferência)
 | Data e hora | Post | Tema/gancho |
 |---|---|---|
 | Qui 03/12 21:00 (hora do Business Suite = 19:00 Brasília) | post-03 (carrossel 5) | "Teste o app 7 dias grátis" · sem cartão, sem Pix, só o e-mail · a IA vem com a assinatura |
-| Sex 04/12 (a programar) | v35-teste-gratis (Reels 32 s COM voz Arnold-Br) | "Caminhoneiro, para um minuto!" · 7 dias grátis · R$ 19,90 depois |
+| Qui 03/12 (postado agora, FB+IG) | v35-teste-gratis (Reels 32 s COM voz Arnold-Br) | "Caminhoneiro, para um minuto!" · 7 dias grátis · R$ 19,90 depois |
 
 Obs.: o Business Suite mostra a hora 2 h à frente de Brasília (conta em outro fuso). Para 19:00 de Brasília, programar 21:00 no painel.
