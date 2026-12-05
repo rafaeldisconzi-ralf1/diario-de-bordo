@@ -75,3 +75,7 @@ Obs.: o Business Suite mostra a hora 2 h à frente de Brasília (conta em outro 
 - 03/12: Rafael trocou a bio do @appdiariodebordo para a versão do teste grátis (7 dias).
 
 - 03/12: V36 cronômetro programado para hoje 19:00 (FB+IG, hora do Meta). V37 caderninho x celular programado para 04/12 12:00 (FB+IG). Carrossel ficou em 21:00 na tela do Meta. Fuso do Meta não confirmado: a tela mostrou hora de Brasília nesta vez; antes parecia +2h. Conferir quando os posts saírem.
+
+## 05/12/2026 (sáb)
+- Views (Business Suite, 05/12 09h): V36 cronômetro IG 118; V35 139; V37 caderninho 13 (21 h depois); carrosséis 19–27. Zé com A ou B segue muito acima (1.700–2.100).
+- Preparados: V38 Zé pneu novo x recapado (12:00) e V39 Zé frete à vista x 30 dias (19:00), FB+IG. Legendas em `marketing/videos/v38-ze-dilemas/legenda-*.txt`. Rafael sobe os arquivos; Claude escreve a legenda e programa.
