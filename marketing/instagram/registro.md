@@ -79,3 +79,4 @@ Obs.: o Business Suite mostra a hora 2 h à frente de Brasília (conta em outro 
 ## 05/12/2026 (sáb)
 - Views (Business Suite, 05/12 09h): V36 cronômetro IG 118; V35 139; V37 caderninho 13 (21 h depois); carrosséis 19–27. Zé com A ou B segue muito acima (1.700–2.100).
 - Preparados: V38 Zé pneu novo x recapado (12:00) e V39 Zé frete à vista x 30 dias (19:00), FB+IG. Legendas em `marketing/videos/v38-ze-dilemas/legenda-*.txt`. Rafael sobe os arquivos; Claude escreve a legenda e programa.
+- 05/12 15:35: V38 pneu programado para hoje 17:00 (FB+IG, America/Sao_Paulo; o 12:00 já tinha passado). Legendas automáticas desligadas. Meta mostrou hora de Brasília (padrão agora+1h = 16:28 às 15:28). V39 prazo (19:00) falta o Rafael subir.
