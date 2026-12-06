@@ -1,0 +1,3 @@
+Montserrat (c) The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat).
+Distribuída sob a SIL Open Font License, Version 1.1: https://openfontlicense.org
+Pode ser usada, incluída e redistribuída livremente junto com programas; não pode ser vendida sozinha.

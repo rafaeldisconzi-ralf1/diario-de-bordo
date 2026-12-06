@@ -1,0 +1,219 @@
+{
+ "_leia": "Modelo de projeto. Copie pra pasta do projeto como projeto.json e ajuste. Os campos que começam com _ são só explicação.",
+ "idioma": "es",
+ "_idioma": "código do idioma da fala nova (pt, es, en...) - usado na transcrição",
+ "idioma_fala": "Latin American Spanish",
+ "palavras_por_segundo": 3.1,
+ "max_palavras_cena": 40,
+ "resolucao": "720p",
+ "modelo_video": "minimax",
+ "_modelo_video": "minimax (padrão, ~8 créditos/s) | grok (mais barato, ~4,5) | seedance (mais caro, ~41)",
+ "modelo_imagem": "gpt",
+ "_modelo_imagem": "gpt (padrão, GPT Image 2.6) | seedream (Seedream 5.5)",
+ "foto": "pessoa/pessoa2_0.png",
+ "_foto": "a foto escolhida no passo da pessoa (todas as cenas saem dela)",
+ "pessoa": {
+  "aparencia": "clearly Latino, like an ordinary man from Mexico City or Bogotá, around 30",
+  "genero": "man",
+  "idade": 30,
+  "roupa": "a plain black crew-neck t-shirt and a thin silver chain",
+  "opcoes": [
+   "a Latino man around 30 with short wavy black hair and a light stubble beard, olive skin",
+   "a man around 32 with short brown hair with a side part, a short full beard and light brown skin",
+   "a man around 28 with a short buzz cut, dark eyes, a thin moustache and goatee, tan skin"
+  ],
+  "acao2": "_opcional: a pose da cena especial do original, usada no --outro-cenario (ex.: reclining on a sofa with wired earphones, holding a phone)"
+ },
+ "cenario": "the same plain beige wall and the same brown curtain behind him, warm indoor lamp light",
+ "estilo": "like a dating coach on Instagram Reels, casual, confident and friendly",
+ "voz": "male voice, warm, a bit low and confident",
+ "roteiro": [
+  "En 60 segundos te voy a mostrar cómo dejar a una mujer con ganas de ti sin que tengas que tocarla ni con un dedo.",
+  "Haz una prueba conmigo ahora, hermano.",
+  {
+   "_gesto": "marcador opcional: muda o gesto (e/ou foto, cenario, voz) a partir daqui",
+   "acao": "talking close to the camera; on the word 'limón' he raises one index finger, then gestures with both hands"
+  },
+  "Imagina un limón.",
+  "Exacto, un limón.",
+  "Ahora imagina que lo cortas por la mitad, agarras una mitad del limón, te la llevas a la boca y muerdes ese limón con ganas.",
+  "Imagina todo ese jugo escurriendo en tu boca, así, llenándote la lengua.",
+  "Si te lo imaginaste, seguramente sentiste lo ácido del limón.",
+  "Tal vez hasta estás salivando ahora, ¿verdad?",
+  "Pues sí.",
+  "Eso pasa porque el cerebro humano no puede evitar sentir cosas cuando se dicen las palabras correctas.",
+  "Y tú puedes usar exactamente eso en una conversación con esa mujer.",
+  "Para hacer que ella imagine a ustedes dos solos, tu mano en su cintura,",
+  "que imagine tu beso, ustedes dos debajo de las sábanas,",
+  "y así, poco a poco, su cuerpo va reaccionando,",
+  "igual que tu boca reaccionó ahora cuando pensaste en el limón.",
+  "Ella se va acostumbrando a la idea que tú creaste,",
+  "empieza a desearlo y ni sabe explicar por qué.",
+  "Y todo eso sin usar frases de ligue, sin ser demasiado directo, sin que te rechacen delante de todos.",
+  "Así es como hombres comunes, sin dinero, sin un cuerpo de gimnasio, están conquistando a mujeres que antes ni los miraban.",
+  "Y si quieres ser uno de esos tipos, preparé una clase gratuita",
+  "enseñándote a usar este tipo de conversación en la práctica hoy mismo.",
+  "Pero en cualquier momento la clase va a empezar a ser de pago, ¿de acuerdo, hermano?",
+  "Va a costar 47 dólares.",
+  "Así que, para que veas la clase mientras todavía es gratis,",
+  "toca aquí abajo en Más información y mírala ahora."
+ ],
+ "brolls": [
+  {
+   "nome": "labios",
+   "gancho": true,
+   "original": {
+    "inicio": 0.0,
+    "ate": 5.85,
+    "metade_de_cima": true,
+    "borrar": [
+     [
+      390,
+      690,
+      300,
+      270
+     ]
+    ]
+   },
+   "gerar": {
+    "imagem": "Close-up portrait of a beautiful young woman with shoulder-length dark hair with lighter strands, looking up, slowly biting and licking her lower lip with a playful seductive expression, dark background, soft light",
+    "movimento": "she slowly licks her lips and smiles slightly, looking up, hair moving softly"
+   }
+  },
+  {
+   "nome": "vestido",
+   "de": {
+    "palavra": "usar",
+    "antes": 0.1
+   },
+   "ate": {
+    "palavra": "mujer",
+    "depois": 0.5
+   },
+   "original": {
+    "inicio": 37.1
+   },
+   "gerar": {
+    "imagem": "A young woman with long dark hair and glasses in a tight red dress standing on a rooftop at night with blurred city lights behind her, looking back over her shoulder at the camera",
+    "movimento": "she turns slowly and looks back over her shoulder at the camera, the city lights twinkle"
+   }
+  },
+  {
+   "nome": "pensativa",
+   "de": {
+    "palavra": "acostumbrando",
+    "antes": 0.4
+   },
+   "ate": {
+    "palavra": "qué",
+    "depois": 0.4
+   },
+   "original": {
+    "inicio": 54.85
+   },
+   "gerar": {
+    "imagem": "A young woman with light brown hair tied back, wearing a dark blue t-shirt and a thin necklace, sitting in a dim classroom, daydreaming with a slight smile, looking to the side",
+    "movimento": "she daydreams, smiles softly, glances to the side, subtle movement"
+   }
+  }
+ ],
+ "borrar_original": [
+  [
+   0,
+   985,
+   1080,
+   170
+  ],
+  [
+   760,
+   0,
+   320,
+   380
+  ]
+ ],
+ "_borrar_original": "áreas [x, y, largura, altura] (no quadro 1080x1920) com legenda/cronômetro gravados nos b-rolls do original",
+ "montagem": {
+  "pausa_max": 0.25,
+  "zoom_alternado": [
+   1.0,
+   1.1
+  ],
+  "granulado": 5,
+  "gancho": {
+   "ate": {
+    "palavra": "dedo",
+    "depois": 0.15
+   },
+   "rosto_y": 0.12
+  },
+  "cronometro": {
+   "de": 60
+  },
+  "legenda": {
+   "cor": [
+    255,
+    222,
+    0
+   ],
+   "tamanho": 48,
+   "palavras": 3,
+   "minuscula": true,
+   "contorno": 4,
+   "y": 1090,
+   "ate": {
+    "palavra": "47",
+    "antes": 0.05
+   }
+  },
+  "imagens": [
+   {
+    "arquivos": [
+     "prints/print1.png",
+     "prints/print2.png",
+     "prints/print3.png"
+    ],
+    "de": {
+     "palavra": "comunes",
+     "antes": 0.6
+    },
+    "ate": {
+     "palavra": "miraban",
+     "depois": 0.3
+    }
+   }
+  ],
+  "textos": [
+   {
+    "texto": "US$ 47",
+    "de": {
+     "palavra": "47",
+     "antes": 0.05
+    },
+    "dur": 1.8,
+    "y": 880,
+    "tamanho": 150
+   }
+  ],
+  "cta": {
+   "linhas": [
+    [
+     "TOCA EN",
+     "white"
+    ],
+    [
+     "MÁS INFORMACIÓN",
+     [
+      60,
+      220,
+      90
+     ]
+    ]
+   ],
+   "de": {
+    "palavra": "toca"
+   },
+   "y": 830,
+   "seta": true
+  }
+ }
+}

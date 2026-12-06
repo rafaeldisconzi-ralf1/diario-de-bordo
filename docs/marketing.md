@@ -145,3 +145,12 @@ Criado em 10/11/2026, perfil vazio. Arquivos em `marketing/instagram/` (`perfil.
 
 - 05/12/2026: Rafael pediu 2 vídeos novos com voz. Olhei os números no Business Suite: vídeos de propaganda do teste grátis ficaram entre 13 e 139 views; Zé com dilema de dinheiro e A ou B já fez 1.700 a 2.100. Por isso V38 e V39 são dilemas do Zé (sem legenda palavra a palavra, só cards); o teste grátis vai na legenda. Respostas (a conta no app, com "Comenta APP") ficam para 06/12. Gerador em `marketing/videos/v38-ze-dilemas/` (gerar.py, mix.py, render.py; `python3 gerar.py && python3 render.py pneu && python3 mix.py pneu`).
 - Voz pela ElevenLabs: o `<audio>` é blob e o fetch/XHR é bloqueado; gravar com `captureStream` + `MediaRecorder` (toca em tempo real) e passar pelo GitHub em 2 branches temporárias (uma por arquivo, ~600 KB de base64 cada, colou bem).
+
+## Ferramenta: bressan-modelar (06/12/2026)
+Pacote que o Rafael mandou. Fica em `marketing/ferramentas/bressan-modelar/` (SKILL.md + scripts). Recria um anúncio que já funciona com uma pessoa nova de IA falando o mesmo roteiro, com a mesma edição.
+- **Não está ativa.** Gasta crédito da KIE (~US$ 4–5 por 90 s; Grok ~US$ 2,30; Seedance ~US$ 20) e precisa da chave da KIE (só o Rafael cola, no arquivo `config/config.env`, nunca no chat). Nada roda sem o ok dele.
+- O servidor do Claude **não alcança** `api.kie.ai` nem o Hugging Face (modelo de transcrição). Para rodar de verdade: no computador do Rafael (app do Claude, aba Code) ou liberando esses endereços.
+- Revisão de segurança: scripts só falam com KIE e ElevenLabs; chave só local. Sem nada suspeito.
+- O que aproveitar já (sem pagar): checar a fala contra o roteiro; cortar pausas pela onda do som; deixar folga de 0,08 s antes e 0,14 s depois da palavra; conferir mudança de fundo e de tom de voz entre cenas; foto a partir de quadro real; mandar o fundo/cenário travado no prompt; legenda por palavra.
+- Regras deles que já são nossas: pessoa nova (nunca parecida com famoso), prova social só com prints reais, conferir antes de entregar.
+
