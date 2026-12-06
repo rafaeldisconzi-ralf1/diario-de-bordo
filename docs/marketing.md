@@ -154,3 +154,15 @@ Pacote que o Rafael mandou. Fica em `marketing/ferramentas/bressan-modelar/` (SK
 - O que aproveitar já (sem pagar): checar a fala contra o roteiro; cortar pausas pela onda do som; deixar folga de 0,08 s antes e 0,14 s depois da palavra; conferir mudança de fundo e de tom de voz entre cenas; foto a partir de quadro real; mandar o fundo/cenário travado no prompt; legenda por palavra.
 - Regras deles que já são nossas: pessoa nova (nunca parecida com famoso), prova social só com prints reais, conferir antes de entregar.
 
+
+## Anúncios V40–V43 (06/12/2026) — estudados e decididos com o Muse
+Pasta `marketing/videos/v40-anuncios/` (roteiros, `gerar.py`, vozes, `out/*.mp4`, legendas). Voz Arnold-Br, só cards, "Números de exemplo".
+| Vídeo | Gancho | Final |
+|---|---|---|
+| V40 | Antes de aceitar esse frete, vê se compensa (R$ 6.000, 1.000 km, diesel R$ 2.480, sobra R$ 3.520) | Teste 7 dias grátis · Comenta APP |
+| V41 | Ficou parado? Isso é dinheiro (diária de 2 dias) | idem |
+| V42 | Qual posto sai mais barato? (R$ 300 em 1.000 litros) | idem |
+| V43 | Caderninho ou celular? | idem |
+- Muse pesquisou 15 anúncios do nicho; a Biblioteca de Anúncios da Meta deu 403, então tempo rodando NÃO foi verificado. Padrão que se repete: pergunta com número nos 3 primeiros segundos, veredito antes de aceitar, conta fechando na tela, teste e preço só no fim.
+- Ficaram guardados: "Mão suja de graxa" (voz só na assinatura) e "Dois fretes" (já postado).
+- Skill `bressan-modelar` segue desligada (gasta crédito da KIE). Muse não manda DM para quem nunca escreveu (regra da Meta); só responde quem fala com a gente, com texto aprovado.
