@@ -163,6 +163,9 @@ Pasta `marketing/videos/v40-anuncios/` (roteiros, `gerar.py`, vozes, `out/*.mp4`
 | V41 | Ficou parado? Isso é dinheiro (diária de 2 dias) | idem |
 | V42 | Qual posto sai mais barato? (R$ 300 em 1.000 litros) | idem |
 | V43 | Caderninho ou celular? | idem |
+| V44 UGC cozinha (06/12; pasta v44-ugc-cozinha; 26,8 s) | Pessoa do Grok na cozinha, voz do ElevenLabs: "Antes de aceitar esse frete, vê se compensa" (1.000 km, diesel R$ 2.480, sobra R$ 3.520) | Teste 7 dias grátis · Comenta APP · Sem cartão · R$ 19,90 por mês |
 - Muse pesquisou 15 anúncios do nicho; a Biblioteca de Anúncios da Meta deu 403, então tempo rodando NÃO foi verificado. Padrão que se repete: pergunta com número nos 3 primeiros segundos, veredito antes de aceitar, conta fechando na tela, teste e preço só no fim.
 - Ficaram guardados: "Mão suja de graxa" (voz só na assinatura) e "Dois fretes" (já postado).
 - Skill `bressan-modelar` segue desligada (gasta crédito da KIE). Muse não manda DM para quem nunca escreveu (regra da Meta); só responde quem fala com a gente, com texto aprovado.
+
+- UGC com voz do ElevenLabs (06/12): cabine de caminhão no Grok saiu errada (vidro traseiro, cara de carro) e o Rafael reprovou; usar cenário simples (cadeira, cozinha). Voz: áudio do clipe → ElevenLabs Voice Changer (Arnold - Br, Multilingual v2) → "Download with original name" → Downloads (pasta liberada pelo Rafael). Detalhes e `montar.py` em `marketing/videos/v44-ugc-cozinha/`.
