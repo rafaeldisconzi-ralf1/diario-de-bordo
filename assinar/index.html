@@ -255,6 +255,11 @@ footer{padding-block:28px 40px;color:var(--apagado);font-size:17px;border-top:2p
 .chips span{background:var(--asfalto2);border:2px solid var(--linha);border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px}
 .oferta{margin:10px 0 0;font-size:15px;color:var(--apagado)}
 .oferta b{color:var(--placa)}
+.comece{text-align:center;font-size:20px;margin:0 0 14px}
+.btn2{margin:0 auto 22px;background:transparent;color:var(--placa);border:3px solid var(--placa);box-shadow:none;min-height:60px;font-size:24px}
+.btn2::after{display:none}
+.so-assina{text-align:center;font-size:18px;margin:-6px 0 18px;color:var(--apagado)}
+.so-assina b{color:var(--placa)}
 </style>
 <!-- Meta Pixel (Diario de Bordo - Site). ID publico, nao e segredo. Admin (bordo-admin=1) nao conta. -->
 <script>
@@ -277,8 +282,8 @@ fbq('init','2259208501675823');fbq('track','PageView');})();
       <span>Frete</span><span>− Diesel</span><span>− Gastos</span><span class="tot verde">= O que sobrou</span>
     </div>
     <p class="chips"><span>🎤 Fale e o app anota</span><span>🤖 A IA diz se o frete compensa</span></p>
-    <a class="btn" id="btn-topo" href="#preco">Quero o meu</a>
-    <p class="oferta" id="oferta-topo"><b>R$ 19,90 por mês</b> · 7 dias de garantia · Pix ou cartão</p>
+    <a class="btn" id="btn-topo" href="/nuvem/" data-teste="1">Testar 7 dias grátis</a>
+    <p class="oferta" id="oferta-topo"><b>Sem cartão · Sem Pix · Só o seu e-mail</b><br>Gostou? Depois são R$ 19,90 por mês.</p>
   </div>
 
   <div class="celular" aria-hidden="true"><div class="tela">
@@ -318,6 +323,7 @@ fbq('init','2259208501675823');fbq('track','PageView');})();
 <section class="faixa bloco" id="ia"><div class="miolo">
   <span class="novo">Novidade</span>
   <h2>Agora o app <span class="amarelo">escuta</span> e <span class="amarelo">responde</span></h2>
+  <p class="so-assina"><b>A IA vem com a assinatura</b> (não faz parte do teste grátis).</p>
   <div class="ia-cards">
     <div class="ia-card surge">
       <h3><span class="ic roxo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4"/></svg></span>Lançar falando</h3>
@@ -368,6 +374,8 @@ fbq('init','2259208501675823');fbq('track','PageView');})();
 
 <section class="faixa bloco" id="preco"><div class="miolo">
   <h2>Menos de <span class="amarelo">1 real</span> por dia</h2>
+  <p class="comece"><b>Comece com 7 dias grátis.</b> Gostou? Escolha um plano.</p>
+  <a class="btn btn2" href="/nuvem/" data-teste="1">Testar grátis primeiro</a>
   <div class="planos">
     <div class="plano surge">
       <span class="nome">Mensal</span>
@@ -396,18 +404,21 @@ fbq('init','2259208501675823');fbq('track','PageView');})();
 <section class="faixa bloco"><div class="miolo">
   <h2>Dúvidas</h2>
   <div class="duvidas">
+    <details><summary>Tem teste grátis?</summary><p>Sim, 7 dias. Entre com seu e-mail, sem cartão e sem Pix. A IA é liberada quando você assina.</p></details>
+    <details><summary>Depois do teste cobra sozinho?</summary><p>Não. No 8º dia o app pede a assinatura. Se você não assinar, seus lançamentos ficam guardados.</p></details>
     <details><summary>Precisa baixar na Play Store?</summary><p>Não. Você abre o link e toca em "Adicionar à tela inicial". O ícone fica junto dos outros apps.</p></details>
     <details><summary>E sem internet?</summary><p>Funciona do mesmo jeito. Quando o sinal voltar, ele guarda tudo sozinho.</p></details>
     <details><summary>Tem senha?</summary><p>Não. Você coloca seu e-mail e recebe um número de 6 dígitos. Só isso.</p></details>
     <details><summary>Sou motorista, não sou o dono. Serve?</summary><p>Serve. Coloque a comissão que você combinou. O app mostra quanto você tem pra receber.</p></details>
-    <details><summary>Como funciona a IA?</summary><p>No botão roxo "Lançar falando", você fala o abastecimento, o gasto ou a diária e o app já abre preenchido para você conferir. No "Pergunte ao Diário", você pergunta sobre suas viagens, fretes, diesel e manutenção. Ela só fala de caminhão e estrada. Precisa de internet e já vem na assinatura.</p></details>
+    <details><summary>Como funciona a IA?</summary><p>No botão roxo "Lançar falando", você fala o abastecimento, o gasto ou a diária e o app já abre preenchido para você conferir. No "Pergunte ao Diário", você pergunta sobre suas viagens, fretes, diesel e manutenção. Ela só fala de caminhão e estrada. Precisa de internet e vem só com a assinatura (não está no teste grátis).</p></details>
     <details><summary>Como eu pago?</summary><p>Por Pix ou cartão de crédito. No anual dá para parcelar em até 12 vezes no cartão. Pagou, o app libera.</p></details>
   </div>
 </div></section>
 
 <section class="faixa bloco fim"><div class="miolo">
   <h2>Saiba quanto sobrou da próxima viagem</h2>
-  <a class="btn" href="#preco">Quero o meu</a>
+  <a class="btn" href="/nuvem/" data-teste="1">Testar 7 dias grátis</a>
+  <p class="oferta">Sem cartão · Sem Pix · Só o seu e-mail</p>
 </div></section>
 </main>
 
@@ -415,7 +426,7 @@ fbq('init','2259208501675823');fbq('track','PageView');})();
 <div class="fundo" id="pix" hidden role="dialog" aria-modal="true" aria-labelledby="pix-titulo">
  <div class="janela" id="pix-janela"></div>
 </div>
-<div class="barra" id="barra" aria-hidden="true"><span class="preco" id="barra-preco">R$ 19,90<small>por mês</small></span><a class="btn" href="#preco" tabindex="-1">Quero o meu</a></div>
+<div class="barra" id="barra" aria-hidden="true"><span class="preco" id="barra-preco">R$ 19,90<small>por mês</small></span><a class="btn" href="/nuvem/" data-teste="1" tabindex="-1">Testar grátis</a></div>
 
 <footer class="faixa" style="padding-bottom:110px">Diário de Bordo · <a href="/nuvem/" style="color:inherit">Já sou cliente</a></footer>
 
@@ -475,6 +486,7 @@ if(!new URLSearchParams(location.search).has('pago'))evento('visita');
   if(pr&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){evento('preco');try{window.fbq&&fbq('track','ViewContent',{currency:'BRL',value:VALORES.mensal})}catch(_){}io.disconnect()}},{threshold:.35});io.observe(pr)}
   let meio=false;addEventListener('scroll',()=>{if(meio)return;const t=document.documentElement.scrollHeight-innerHeight;if(t>0&&scrollY/t>=.5){meio=true;evento('meio')}},{passive:true});
   document.querySelectorAll('a.btn[href="#preco"]').forEach(a=>a.addEventListener('click',()=>evento('topo')));
+  document.querySelectorAll('a[data-teste]').forEach(a=>a.addEventListener('click',()=>{evento('teste');try{window.fbq&&fbq('track','StartTrial')}catch(_){}}));
 })();
 
 // ===== Pix =====
