@@ -17,6 +17,7 @@ Público: motoristas e donos de caminhão com pouca familiaridade com tecnologia
 - `docs/financas.md` — preços, taxas, como acompanhar vendas, pendências (MEI, marca)
 - `docs/decisoes.md` — decisões já tomadas e por quê (não reabrir sem o Rafael pedir)
 - `docs/rotinas.md` — o que fazer toda semana / todo mês
+- `docs/musica.md` — produto novo "Canção da Estrada": música personalizada com IA em /musica (estrutura do Heartnote)
 - Conversas do Project: uma por assunto. Finanças e Mercado Pago têm conversa própria (ver `docs/financas.md`).
 - Documento vivo "Diário de Bordo: onde paramos": https://claude.ai/artifact/8AwH8QNM59JcqFtv26xUGq
 
@@ -39,4 +40,5 @@ Público: motoristas e donos de caminhão com pouca familiaridade com tecnologia
 - IA no app (Pergunte ao Diário + Lançar falando) **no ar desde 26/11/2026** (Groq, plano grátis). Ver `docs/app.md`.
 - **Teste grátis de 7 dias desde 03/12/2026** (sem cartão; a IA é só para quem paga). Instruções para página de vendas,
   Instagram/Facebook e anúncios: `marketing/briefings/2026-12-03-teste-gratis.md`.
+- **Música com IA (/musica, "Canção da Estrada")** feita em 08/12/2026 no branch `musica`, ainda fora do ar. Ver `docs/musica.md`.
 - Falta: compra de teste com cartão, testar notificações num celular, liberar a conta do pai, vídeo real com o pai. Depoimentos (4 prints) já na página de vendas.

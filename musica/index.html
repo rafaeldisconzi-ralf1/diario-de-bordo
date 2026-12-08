@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Canção da Estrada | Uma música feita com a sua história</title>
+<meta name="description" content="Conte a história do caminhoneiro e da família. A inteligência artificial faz uma música só de vocês. Ouça a prévia grátis e só pague se gostar.">
+<meta name="theme-color" content="#16181b">
+<meta property="og:title" content="Canção da Estrada: uma música feita com a sua história">
+<meta property="og:description" content="Para a esposa, os filhos, o pai caminhoneiro. Ouça a prévia grátis em poucos minutos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='52'%3E%F0%9F%8E%B5%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="estilo.css?v=1">
+</head>
+<body>
+<div class="faixa topo-aviso">PRÉVIA GRÁTIS · SÓ PAGA SE GOSTAR</div>
+<header class="faixa cabeca"><a class="logo" href="./"><span class="nota">♪</span> Canção <em>da Estrada</em></a></header>
+
+<main class="faixa">
+  <section class="miolo heroi">
+    <h1>Uma música feita com a <mark>história da sua estrada</mark></h1>
+    <p class="sub">Para a esposa, os filhos, o pai caminhoneiro, ou para você mesmo. Responda 8 perguntas e ouça a prévia em poucos minutos.</p>
+  </section>
+
+  <form class="miolo cartao" id="quiz" novalidate>
+    <div class="cartao-topo"><span id="passo">Passo 1 de 8</span><span>2 min · prévia grátis</span></div>
+    <div class="barra"><i id="barra" style="width:12.5%"></i></div>
+
+    <div class="etapa on" data-auto>
+      <h2>Para quem é a música?</h2>
+      <p class="dica">A letra é escrita pensando em quem vai ouvir.</p>
+      <div class="opcoes">
+        <label><input type="radio" name="para" value="esposa"><span class="ic">💛</span><span>Minha esposa</span></label>
+        <label><input type="radio" name="para" value="filhos"><span class="ic">👧</span><span>Meus filhos</span></label>
+        <label><input type="radio" name="para" value="mae"><span class="ic">👩</span><span>Minha mãe</span></label>
+        <label><input type="radio" name="para" value="pai_caminhoneiro"><span class="ic">🚚</span><span>Meu pai caminhoneiro</span></label>
+        <label><input type="radio" name="para" value="marido_caminhoneiro"><span class="ic">💍</span><span>Meu marido caminhoneiro</span></label>
+        <label><input type="radio" name="para" value="amigo"><span class="ic">🤝</span><span>Um amigo caminhoneiro</span></label>
+        <label><input type="radio" name="para" value="eu"><span class="ic">🛣️</span><span>Para mim: a minha história</span></label>
+      </div>
+    </div>
+
+    <div class="etapa" data-auto>
+      <h2>Qual é a ocasião?</h2>
+      <p class="dica">Muda o tom e as palavras da música.</p>
+      <div class="opcoes">
+        <label><input type="radio" name="ocasiao" value="saudade"><span class="ic">🌙</span><span>Saudade da estrada</span></label>
+        <label><input type="radio" name="ocasiao" value="natal"><span class="ic">🎄</span><span>Natal e Ano Novo</span></label>
+        <label><input type="radio" name="ocasiao" value="aniversario"><span class="ic">🎂</span><span>Aniversário</span></label>
+        <label><input type="radio" name="ocasiao" value="volta"><span class="ic">🏠</span><span>Volta pra casa</span></label>
+        <label><input type="radio" name="ocasiao" value="dia_dos_pais"><span class="ic">👨‍👧</span><span>Dia dos Pais</span></label>
+        <label><input type="radio" name="ocasiao" value="homenagem"><span class="ic">🙏</span><span>Homenagem, agradecer</span></label>
+        <label><input type="radio" name="ocasiao" value="so_porque"><span class="ic">❤️</span><span>Só porque sim</span></label>
+      </div>
+    </div>
+
+    <div class="etapa" data-auto>
+      <h2>Qual estilo?</h2>
+      <p class="dica">O ritmo que combina com essa história.</p>
+      <div class="opcoes">
+        <label><input type="radio" name="estilo" value="modao"><span class="ic">🤠</span><span>Modão, sertanejo raiz</span></label>
+        <label><input type="radio" name="estilo" value="sertanejo"><span class="ic">🎸</span><span>Sertanejo romântico</span></label>
+        <label><input type="radio" name="estilo" value="gospel"><span class="ic">🙌</span><span>Gospel</span></label>
+        <label><input type="radio" name="estilo" value="forro"><span class="ic">🪗</span><span>Forró</span></label>
+        <label><input type="radio" name="estilo" value="pagode"><span class="ic">🥁</span><span>Pagode</span></label>
+        <label><input type="radio" name="estilo" value="rock"><span class="ic">🤘</span><span>Rock de estrada</span></label>
+      </div>
+    </div>
+
+    <div class="etapa" data-auto>
+      <h2>Quem canta?</h2>
+      <p class="dica">Escolha a voz da música.</p>
+      <div class="opcoes duas">
+        <label><input type="radio" name="voz" value="masculina"><span class="ic">👨‍🎤</span><span>Voz de homem</span></label>
+        <label><input type="radio" name="voz" value="feminina"><span class="ic">👩‍🎤</span><span>Voz de mulher</span></label>
+      </div>
+    </div>
+
+    <div class="etapa" data-auto>
+      <h2>Qual o sentimento?</h2>
+      <p class="dica">O que a música vai passar.</p>
+      <div class="opcoes">
+        <label><input type="radio" name="clima" value="emocionante"><span class="ic">🥹</span><span>Emocionante, de chorar</span></label>
+        <label><input type="radio" name="clima" value="saudade"><span class="ic">🌅</span><span>Saudade boa</span></label>
+        <label><input type="radio" name="clima" value="alegre"><span class="ic">😄</span><span>Alegre, pra cima</span></label>
+      </div>
+    </div>
+
+    <div class="etapa">
+      <h2 id="nome-titulo">Qual o nome de quem vai receber?</h2>
+      <p class="dica">É assim que a música vai chamar. Pode ser apelido.</p>
+      <input type="text" name="nome" maxlength="40" placeholder="Ex.: Carlos" autocomplete="off" autocapitalize="words">
+    </div>
+
+    <div class="etapa">
+      <h2>Conte a história</h2>
+      <p class="dica">É aqui que a música fica única. Escreva como se estivesse falando. Coisas de verdade emocionam mais.</p>
+      <textarea name="historia" maxlength="1200" placeholder="Ex.: Carlos roda há 20 anos de Scania. Fica 15 dias fora e liga todo dia às 9 da noite para dar boa noite para a Ana e o Pedro…"></textarea>
+      <div class="ideias"><span>Toque numa ideia para começar:</span></div>
+      <div class="contador"><div class="cbarra"><i></i></div><p id="contador"></p></div>
+    </div>
+
+    <div class="etapa">
+      <h2>Para onde mandamos a prévia?</h2>
+      <p class="dica">A prévia toca aqui mesmo em uns 3 minutos. Também mandamos uma cópia no seu e-mail. Sem cartão.</p>
+      <input type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="seuemail@gmail.com">
+    </div>
+
+    <div class="erro" id="erro"></div>
+    <div class="nav">
+      <button type="button" class="voltar" id="voltar" hidden>Voltar</button>
+      <button type="button" class="btn" id="seguir">Continuar</button>
+    </div>
+    <div class="selos"><span>✔ Sem cartão para começar</span><span>✔ Ouve antes de pagar</span><span>✔ Pagamento único</span></div>
+  </form>
+
+  <section class="miolo como">
+    <h2>Como funciona</h2>
+    <ol>
+      <li><b>Você conta a história.</b> O caminhão, a rota, a saudade, quem espera em casa.</li>
+      <li><b>A gente faz a música.</b> Letra e voz feitas com inteligência artificial, só com o que você contou.</li>
+      <li><b>Você ouve a prévia grátis.</b> Gostou? Paga com Pix ou cartão e a música completa chega no seu e-mail.</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="faixa rodape"><div class="miolo">
+  <p>As músicas são feitas com inteligência artificial a partir das respostas que você dá. Cada música é única.</p>
+  <p><a href="termos.html">Termos</a> · <a href="privacidade.html">Privacidade</a></p>
+</div></footer>
+
+<script src="musica.js?v=1"></script>
+</body>
+</html>

@@ -1,11 +1,13 @@
 // Faz o app abrir sem sinal na estrada. Os dados do motorista ficam no celular (localStorage), não aqui.
-const CACHE='bordo-v4';
+const CACHE='bordo-v5';
 const BASE=['/','/index.html','/manifest.json','/icon-32.png','/icon-180.png','/icon-192.png','/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(BASE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
   const u=new URL(r.url);
+  // Página de música (/musica) é outro produto: não guarda nem mistura com o app.
+  if(u.origin===location.origin&&u.pathname.startsWith('/musica'))return;
   // Página do app: tenta a versão nova primeiro; sem sinal, usa a guardada.
   if(r.mode==='navigate'){
     // cada endereço guarda a própria página (/ e /nuvem/ não se misturam)

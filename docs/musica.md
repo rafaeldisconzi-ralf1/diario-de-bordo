@@ -1,0 +1,61 @@
+# Canção da Estrada — música personalizada com IA (página /musica)
+
+Produto novo, separado do app. Mesma estrutura do funil Heartnote do Rafael (quiz → prévia grátis → paga → música completa por e-mail),
+feito para caminhoneiro e família. Começou em 08/12/2026. **Ainda não está no ar** (branch `musica`, ver "Para ligar").
+
+## Decisões (08/12/2026)
+- Quem compra e para quem: o quiz pergunta (esposa, filhos, mãe, pai caminhoneiro, marido caminhoneiro, amigo, "para mim").
+- Endereço, pagamento e servidor: o Rafael não respondeu; o Claude assumiu (dá para mudar):
+  - endereço **frete.trilhanova.shop/musica** (pasta `musica/` deste repositório);
+  - pagamento **Mercado Pago** (Pix e cartão até 3x), igual ao app, pagamento único;
+  - servidor: **função nova `musica`** no Supabase do Diário de Bordo. O Heartnote não foi mexido.
+- Nome "Canção da Estrada" e preço **R$ 49,90** (o mesmo do Heartnote em PT) são provisórios.
+
+## Arquivos
+| Arquivo | O que é |
+|---|---|
+| `musica/index.html` | página + quiz de 8 passos (para quem, ocasião, estilo, voz, sentimento, nome, história, e-mail) |
+| `musica/musica.js` | quiz, janela de espera, prévia de 60 s, Pix (QR + copia e cola), cartão, volta do cartão, link do e-mail (`?id=`) |
+| `musica/estilo.css` | visual do app (asfalto + amarelo de placa, letra grande) |
+| `musica/termos.html`, `musica/privacidade.html` | falta o **e-mail de contato** (marcado `<!-- CONTATO -->`) |
+| `supabase/functions/musica/index.ts` | servidor: letra (Claude), música (fal.ai), corte da prévia, Pix/cartão, entrega por e-mail |
+| `supabase/migrations/20261208_musica.sql` | tabela `musicas` + bucket `musicas` (não mexe nas tabelas do app) |
+| `sw.js` | 1 linha: o modo sem sinal do app ignora `/musica` (CACHE `bordo-v5`) |
+
+## Como funciona
+1. Quiz → `POST musica/quiz` grava a linha em `musicas` e, em segundo plano, o Claude escreve a letra e o fal.ai (MiniMax; se falhar, ACE-Step) grava a música.
+2. A tela pergunta `status` a cada 2–4 s. Quando o fal.ai avisa (`falhook`), a função baixa o áudio, guarda a **completa** com nome aleatório
+   e uma **prévia de 60 s** cortada no servidor (a completa nunca vai para o navegador antes de pagar). Manda e-mail com o link da prévia.
+3. Prévia toca na própria janela. Pix ou cartão (`pagar`). `external_reference = musica|<id>`; aviso do MP em `musica/mp`.
+4. Pagamento aprovado (aviso do MP ou a tela conferindo, o que chegar primeiro; trava para entregar **uma vez só**):
+   e-mail com o link da música completa + letra para o cliente, e aviso "VENDA" para o Rafael.
+5. Se algo falha (letra, música, limite do dia), o pedido vai para a **fila**: o cliente vê "mandamos por e-mail" e o Rafael recebe um aviso.
+
+## Gasto (nada é gerado sem as chaves que o Rafael põe)
+- Cada prévia gasta 1 letra no Claude + 1 música no fal.ai, **mesmo que a pessoa não compre**.
+- Travas: no máximo **20 músicas automáticas por dia** (`MUSICA_LIMITE_DIA`), 3 por e-mail por dia, 5 quizzes por IP por hora.
+  Passou disso → fila + aviso.
+- Supabase grátis: 1 GB de arquivos (~200 a 300 músicas). Olhar de vez em quando.
+
+## Para ligar (falta o Rafael)
+1. Aprovar o branch `musica` (vira `main` → Hostinger publica /musica).
+2. Supabase → SQL Editor: rodar `20261208_musica.sql`.
+3. Supabase → Edge Functions: criar `musica` com o código de `supabase/functions/musica/index.ts`, **Verify JWT desligado**.
+4. Secrets novos (o Rafael cola, nunca no chat): `ANTHROPIC_API_KEY` e `FAL_KEY` (os mesmos do Heartnote servem).
+   `MP_ACCESS_TOKEN` e `SMTP_PASS` já existem. Opcionais: `MUSICA_PRECO`, `MUSICA_LIMITE_DIA`, `MUSICA_AVISO`.
+5. Pôr o e-mail de contato em termos e privacidade.
+6. Fazer 1 música de teste e 1 compra real por Pix.
+
+## Testes (08/12/2026)
+- Servidor rodado no Deno com Supabase, Claude, fal.ai, Mercado Pago e e-mail falsos: 37 conferências ok
+  (prévia cortada, link da completa não vaza, entrega uma vez só, pagamento de outro pedido não libera, valor menor não libera,
+  limite do dia manda para a fila, pagamento do app é ignorado).
+- Telas no Playwright (celular 390 px e computador): quiz, correção de e-mail, espera, prévia, Pix, aprovado, volta do cartão, cartão recusado. Sem erros no console.
+- **Não testado de verdade:** geração real (Claude/fal.ai), Pix real, e-mail real.
+
+## Pendências / ideias
+- Nome definitivo e preço. Promoção de Natal?
+- E-mail de contato para suporte e reembolso.
+- Painel para refazer pedido da fila (hoje: pedir ao Claude).
+- Ler os termos de uso comercial do fal.ai (pendente desde o Heartnote).
+- Anúncio/vídeo: música de exemplo (com dados inventados) para a página.
