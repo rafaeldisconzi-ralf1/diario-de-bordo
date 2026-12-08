@@ -14,6 +14,14 @@ Ele pode usar o navegador do Rafael (ChatGPT, Grok, ElevenLabs com ok, Meta Ads 
 Prévia grátis de 60 s em ~3 min, sem cartão · R$ 14,90 pagamento único · Pix ou cartão · música completa na hora (baixar + e-mail) ·
 para esposa, filhos, mãe, pai caminhoneiro, marido caminhoneiro, amigo, ou a própria história.
 
+## Músicas aprovadas para anúncio
+Regra do Rafael (08/12/2026): música de anúncio sem nada que a IA pronuncie errado (números, siglas, "boleia", "churrasco", palavras difíceis).
+Só entra aqui o que ele ouviu e aprovou.
+
+| Música | Estilo | Link da prévia | Aprovada em |
+|---|---|---|---|
+| — | — | — | nenhuma ainda (M01–M03 usam música provisória) |
+
 ## Registro de criativos
 | Id | Data | Gancho | Imagem | Música de fundo | Status |
 |---|---|---|---|---|---|

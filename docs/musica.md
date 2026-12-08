@@ -84,6 +84,9 @@ O Rafael notou palavras mal pronunciadas. A IA de música lê o texto ao pé da 
   para comparar. Comparação MiniMax x ACE: pendente (bateu na trava de 5 pedidos por hora por IP).
 - Ideia em aberto: testar o ACE-Step (`MUSICA_PROVEDOR=ace`, recebe `vocal_language: pt`) contra o MiniMax em português.
 
+- 08/12 (3ª rodada): `PROIBIDAS` (boleia, churrasco…) e `riscosDaLetra()`: se a letra vier com número, sigla ou palavra proibida,
+  o servidor pede de novo à IA (até 3 vezes). O pedido à IA não sugere mais "boleia" nem "BR".
+
 ## Pendências / ideias
 - Nome definitivo e preço. Promoção de Natal?
 - E-mail de contato para suporte e reembolso.

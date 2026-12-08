@@ -26,9 +26,12 @@ Fale com ele em português simples, frases curtas. Ele usa muito o celular: entr
 3. **Pessoas de IA novas**: nunca parecidas com famosos, nunca dados reais (placa, nome do pai do Rafael etc.). Use nomes inventados
    (Carlos, Ana, Zé da Boleia; placa ABC 1D23). Sem logotipo de marca de caminhão em destaque.
 4. Sem domínio escrito no criativo (o link vai no anúncio). Sem "clique aqui" agressivo; não mande sair da página.
-5. Música de fundo: **só músicas feitas pelo nosso próprio funil** (prévias em `musicas/previa/` no Supabase do Diário de Bordo) ou
-   uma demo gerada pelo nosso funil com dados inventados. Nunca música de terceiros. Termos comerciais do fal.ai ainda não lidos: avise o Rafael
-   antes de impulsionar em escala.
+5. **Música de fundo: só as aprovadas pelo Rafael**, listadas em `docs/marketing-musica.md` → "Músicas aprovadas para anúncio".
+   Regra dele (08/12/2026): a música do anúncio **não pode ter nada que a IA pronuncie errado** — nada de número, sigla,
+   "boleia", "churrasco", palavra estrangeira ou difícil — senão quem vê acha que a IA não faz música direito.
+   Nunca música de terceiros. Precisa de música nova? Gere pelo nosso funil com história inventada, confira a letra
+   (sem números/siglas/palavras proibidas) e peça ao Rafael para ouvir e aprovar antes de usar.
+   Termos comerciais do fal.ai ainda não lidos: avise o Rafael antes de impulsionar em escala.
 6. Não fechar as abas do navegador do Rafael ao terminar.
 7. Senha, chave ou token: nunca em código, chat ou documento. Se um site pedir login, peça para o Rafael entrar.
 

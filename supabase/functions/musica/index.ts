@@ -117,11 +117,33 @@ const CLIMA: Record<string, string> = {
 };
 
 // ---------- letra (Claude) ----------
+// Palavras que a IA de música já pronunciou errado (Rafael ouviu em 08/12/2026). A letra não pode ter nenhuma delas.
+const PROIBIDAS = ["boleia", "boleias", "churrasco", "churrascos", "churrasquinho"];
+// O que pode sair errado no canto: algarismos, siglas/letras soltas, palavras proibidas.
+export function riscosDaLetra(letra: string): string[] {
+  const r: string[] = [];
+  const texto = letra.split("\n").filter((l) => !/^\s*\[[^\]]*\]\s*$/.test(l)).join("\n");
+  if (/\d/.test(texto)) r.push("números");
+  const siglas = texto.match(/\b[A-Z]{2,5}\b/g);
+  if (siglas) r.push("siglas " + [...new Set(siglas)].join(" "));
+  for (const w of PROIBIDAS) if (new RegExp("\\b" + w + "\\b", "i").test(texto)) r.push(w);
+  return r;
+}
 async function escreverLetra(q: any): Promise<{ titulo: string; letra: string }> {
+  let ultimo: { titulo: string; letra: string } | null = null, riscos: string[] = [];
+  for (let tentativa = 0; tentativa < 3; tentativa++) {
+    ultimo = await escreverLetraUmaVez(q, riscos);
+    riscos = riscosDaLetra(ultimo.letra);
+    if (!riscos.length) return ultimo;
+    console.log("letra com riscos, refazendo:", riscos.join(", "));
+  }
+  return ultimo!; // ainda com risco: a versão cantada passa pelo paraCantar
+}
+async function escreverLetraUmaVez(q: any, riscosAntes: string[]): Promise<{ titulo: string; letra: string }> {
   const key = Deno.env.get("ANTHROPIC_API_KEY");
   if (!key) throw new Error("ANTHROPIC_API_KEY não configurado");
   const prompt = `Write original song lyrics in Brazilian Portuguese (natural, colloquial Brazilian, the way people talk in the interior of Brazil; not European Portuguese).
-This is for a Brazilian truck driver (caminhoneiro) and his family. Use road life imagery only where it fits naturally (estrada, boleia, caminhão, BR, rodovia, posto, saudade de casa, voltar pra casa, a família esperando), without clichés piled up and without inventing facts.
+This is for a Brazilian truck driver (caminhoneiro) and his family. Use road life imagery only where it fits naturally (estrada, caminhão, cabine, volante, rodovia, posto, saudade de casa, voltar pra casa, a família esperando), without clichés piled up and without inventing facts.
 First line "TITLE: ...", then the lyrics with section tags in square brackets on their own line, in this order: [Verse], [Chorus], [Verse], [Chorus], [Bridge], [Chorus].
 Keep the whole text, including tags, between 900 and 1500 characters, with short singable lines that rhyme naturally.
 The song is for: ${PARA[q.para] || PARA.outro}. Name to use: ${q.nome}. Occasion: ${OCASIAO[q.ocasiao] || q.ocasiao}. Style: ${ESTILO[q.estilo] || q.estilo}. Mood: ${CLIMA[q.clima] || q.clima}. Sung by a ${q.voz === "feminina" ? "female" : "male"} voice.
@@ -131,7 +153,8 @@ SINGABILITY (very important: the singing AI mispronounces numbers and codes, and
 - No abbreviations, acronyms or single letters. Truck brands are fine written normally (Scania, Volvo, Mercedes), but never with a model number.
 - No English or foreign words, no emojis, no symbols (&, %, /, +).
 - Prefer common, everyday words that are easy to sing; avoid rare words and tongue twisters. Keep correct accents (você, coração, saudade).
-Plain text only, no commentary.`;
+- NEVER use these words, the singing AI mispronounces them: ${PROIBIDAS.join(", ")}. Use other words (cabine, volante, almoço de domingo, a festa em casa).
+Plain text only, no commentary.${riscosAntes.length ? `\nYOUR PREVIOUS DRAFT WAS REJECTED because it had: ${riscosAntes.join(", ")}. Rewrite it without any of that.` : ""}`;
   const r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     signal: AbortSignal.timeout(60000),
