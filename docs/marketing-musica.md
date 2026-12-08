@@ -27,9 +27,9 @@ Só entra aqui o que ele ouviu e aprovou.
 ## Registro de criativos
 | Id | Data | Gancho | Imagem | Música de fundo | Status |
 |---|---|---|---|---|---|
-| M01 | 08/12/2026 | "Sua história na estrada virou música" (esposa/família) | casal abraçado ao lado de caminhão vermelho, pôr do sol | "Boa Noite às Nove" (modão), 25–40 s — **música provisória** | pronto, não subido |
-| M02 | 08/12/2026 | "Ele roda o Brasil. Mande uma música para ele" (filhos → pai) | filhos correndo para o pai, caminhão azul, casa do interior | "Pedrinha pra Luísa" (sertanejo), 25,5–40,5 s — **música provisória** | pronto, não subido |
-| M03 | 08/12/2026 | "Para quem espera em casa e para quem está na estrada" (homenagem) | caminhoneiro grisalho ouvindo no celular, emocionado, posto ao entardecer | "Obrigada, Seu Antônio" (gospel), 28–43 s — **música provisória** | pronto, não subido |
+| M01 | 08/12/2026 | "Sua história na estrada virou música" (esposa/família) | casal abraçado ao lado de caminhão vermelho, pôr do sol | "Boa Noite às Nove" (modão), 25–40 s — **música provisória** | rascunho no Meta sem vídeo (08/12) |
+| M02 | 08/12/2026 | "Ele roda o Brasil. Mande uma música para ele" (filhos → pai) | filhos correndo para o pai, caminhão azul, casa do interior | "Pedrinha pra Luísa" (sertanejo), 25,5–40,5 s — **música provisória** | rascunho no Meta sem vídeo (08/12) |
+| M03 | 08/12/2026 | "Para quem espera em casa e para quem está na estrada" (homenagem) | caminhoneiro grisalho ouvindo no celular, emocionado, posto ao entardecer | "Obrigada, Seu Antônio" (gospel), 28–43 s — **música provisória** | rascunho no Meta sem vídeo (08/12) |
 
 Arquivos: `marketing/musica/criativos/2026-12-08/` — `M0x.png` (1080x1920), `M0x.mp4` (15 s, H.264/AAC, 25 fps),
 `M0x-texto.md` (texto principal, título, descrição, link com UTM), `fundos/M0x-fundo.png` (imagem sem texto do ChatGPT).
@@ -45,3 +45,74 @@ Arquivos: `marketing/musica/criativos/2026-12-08/` — `M0x.png` (1080x1920), `M
 - Montados **no Chrome do Rafael** (canvas + MediaRecorder, MP4 H.264) e salvos na pasta Downloads dele como
   `Cancao-da-Estrada-M01.mp4` etc. (o servidor do Claude não alcança o Supabase para baixar o áudio).
 - Imagens e textos iguais ao lote 1 (`marketing/musica/criativos/2026-12-08/`).
+
+## Campanha Meta (rascunho) 08/12/2026
+**Nada publicado, nada gasto.** Tudo em rascunho no Gerenciador (conta 1143873108021402, portfólio 1887043969139469).
+
+| Nível | Nome | ID | Como ficou |
+|---|---|---|---|
+| Campanha | Música - Teste Canção da Estrada - dez/26 | 120251819601460235 | Vendas, Advantage+ (orçamento da campanha) **R$ 20/dia**; "aumentar orçamento" automático NÃO ligado |
+| Conjunto | Família de caminhoneiro 25-60 | 120251819601470235 | Site; pixel "Diario de Bordo - Site" (2259208501675823); evento **Iniciar finalização da compra**; qua 09/12 07:00 → sáb 12/12 23:59; Brasil; idade mínima 25 (controle) e sugestão 25–60; todos os gêneros; posicionamentos Advantage+ |
+| Anúncio | M01 - Sua história na estrada virou música (esposa) | 120251819601480235 | link + UTM ok, **sem vídeo e sem texto** |
+| Anúncio | M02 - Ele roda o Brasil (filhos para o pai) | 120251819680940235 | link + UTM ok, **sem vídeo e sem texto** |
+| Anúncio | M03 - Música personalizada para caminhoneiro (homenagem) | 120251819684800235 | link + UTM ok, **sem vídeo e sem texto** |
+
+- Identidade: Página "Diário de Bordo Caminhoneiro" + Instagram @appdiariodebordo (a mesma dos anúncios do app).
+- Link: `https://frete.trilhanova.shop/musica/`; Parâmetros de URL: `utm_source=meta&utm_medium=pago&utm_campaign=musica_dez&utm_content=M01` (M02, M03).
+- Destinos personalizados (otimizar destino, loja, navegação, complementos) desativados. Links de site desativados. Botão: Saiba mais (escolher de novo ao pôr o vídeo).
+- Interesses (só sugestão Advantage+): empregador "caminhoneiro" e "motorista de caminhao", Trucks (vehicles)/Caminhões, Scania, Transporte rodoviário, Volvo Trucks.
+- **Por que sem vídeo:** os vídeos v2 estão só na pasta Downloads do PC do Rafael e o Claude não tem acesso a ela (nenhuma pasta conectada). O lote 1 do workspace tem música provisória (reprovada), então não foi usado.
+- **Por que sem texto:** o editor da Meta só guarda texto depois de escolher a mídia. Textos prontos abaixo para colar.
+
+### Falta (Rafael, pelo PC)
+1. Abrir cada anúncio → Configurar criativo → Anúncio em vídeo → Carregar → `Cancao-da-Estrada-M0x.mp4` da pasta Downloads.
+2. Colar texto principal, título e descrição abaixo; botão "Saiba mais".
+3. Em Aprimoramentos: deixar tudo desligado (principalmente **música** e "adicionar sobreposições/geração de vídeo"). Se aparecer rótulo "Conteúdo gerado por IA", marcar.
+4. Conferir datas (09/12 07:00 → 12/12 23:59), colocar saldo e publicar **a campanha inteira** (o "Publicar" do editor pode publicar só o item aberto: conferir os 3).
+5. Aviso: as campanhas antigas estão com "Erro no pagamento" (saldo pré-pago zerado). Sem saldo, nada roda.
+
+### Textos para colar
+**M01** — Título: `Sua história na estrada virou música` · Descrição: `Prévia grátis. Só paga se gostar: R$ 14,90.`
+```
+Ele passa a semana na estrada. Quem ama espera em casa. 🚛❤️
+
+Agora essa história pode virar uma música só de vocês.
+Conte como é a vida na estrada, a saudade, o reencontro… e a gente transforma em canção, com o nome de vocês.
+
+🎧 Ouça uma prévia grátis em uns 3 minutos, sem cartão.
+💛 Gostou? A música completa sai por R$ 14,90 (Pix ou cartão) e chega na hora.
+
+Modão, sertanejo, gospel, forró, pagode ou rock de estrada. Você escolhe.
+
+Música e imagens criadas com IA — exemplo.
+```
+**M02** — Título: `Ele roda o Brasil. Mande uma música para ele` · Descrição: `Ouça a prévia grátis antes de pagar.`
+```
+Ele roda o Brasil para colocar comida na mesa. 🚛
+Que tal mandar uma música feita só para ele?
+
+Conte para a gente quem ele é, as viagens, a saudade das crianças, o dia que ele chega em casa… e a gente transforma tudo em canção, com o nome dele.
+
+🎧 Prévia grátis em uns 3 minutos, sem cartão.
+💛 A música completa sai por R$ 14,90 (Pix ou cartão) e chega na hora para baixar e mandar no WhatsApp.
+
+Música e imagens criadas com IA — exemplo.
+```
+**M03** — Título: `Música personalizada para caminhoneiro` · Descrição: `Prévia grátis. R$ 14,90 a completa.`
+```
+Tem homem que passou a vida inteira na estrada. 🛣️
+Já pensou ver ele ouvindo uma música que conta a história dele?
+
+Pra presentear quem vive na estrada: responda umas perguntas sobre ele (o caminhão, as viagens, a família) e a gente faz a canção com o nome dele.
+
+🎧 Ouça uma prévia grátis em uns 3 minutos, sem cartão.
+💛 Gostou? A completa sai por R$ 14,90, pagamento único no Pix ou cartão, e chega na hora.
+
+Música e imagens criadas com IA — exemplo.
+```
+
+### Conselho do Muse 08/12 (IA da Meta, aceito pelo coordenador)
+1. **Evento Lead** em vez de InitiateCheckout (pixel sem histórico + R$ 20/dia). **Não deu:** no objetivo Vendas o editor diz que "Lead" só existe com objetivo de Leads. Ficou InitiateCheckout. Se quiser Lead, tem que ser campanha nova com objetivo Leads.
+2. Linha "Música e imagens criadas com IA — exemplo." no fim de cada texto: **feito** nos textos acima. Rótulo de IA no editor: só aparece depois da mídia (passo Aprimoramentos) — conferir ao subir o vídeo.
+3. Nada de falar do atributo da pessoa: M01 trocou "Você espera em casa" por "Quem ama espera em casa"; M03 trocou "Música personalizada para caminhoneiro: você responde…" por "Pra presentear quem vive na estrada: responda…". M02 já estava ok.
+4. Público aberto: 25–60, Brasil, todos os gêneros, interesses só como sugestão Advantage+: **feito**.
