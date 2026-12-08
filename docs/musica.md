@@ -64,7 +64,11 @@ O Rafael notou palavras mal pronunciadas. A IA de música lê o texto ao pé da 
 - o prompt da letra pede números por extenso, nada de siglas/letras soltas, marcas escritas como se fala ("Scânia"), sem palavras estrangeiras ou símbolos, palavras comuns;
 - `paraCantar()` converte antes de mandar ao fal.ai: números → por extenso, `km` → quilômetros, siglas → letras faladas (BR → bê-érre, R → érre). A letra do e-mail continua a original;
 - estilo pede "native Brazilian singer, Brazilian accent, clear diction".
-- Se uma palavra específica continuar errada, acrescentar em `SIGLA_PALAVRA` (como escrever para soar certo).
+- Se uma palavra específica continuar errada, acrescentar em `PRONUNCIA` (como escrever para soar certo) e publicar a função.
+- 08/12 (2ª rodada, Rafael ouviu): letra mostrava números por extenso e a IA ainda cantava número errado; falou "bolêia" e "churasco".
+  Mudança: a letra **não usa número nenhum** nem código/sigla (fica natural para o cliente ler); dicionário `PRONUNCIA` só na versão cantada
+  (boleia→boléia, ideia→idéia, churrasco→churrásco, Scania→Scânia…). Pedido de teste pode forçar o modelo (`teste_provedor`: minimax|ace)
+  para comparar. Comparação MiniMax x ACE: pendente (bateu na trava de 5 pedidos por hora por IP).
 - Ideia em aberto: testar o ACE-Step (`MUSICA_PROVEDOR=ace`, recebe `vocal_language: pt`) contra o MiniMax em português.
 
 ## Pendências / ideias
