@@ -119,12 +119,11 @@ First line "TITLE: ...", then the lyrics with section tags in square brackets on
 Keep the whole text, including tags, between 900 and 1500 characters, with short singable lines that rhyme naturally.
 The song is for: ${PARA[q.para] || PARA.outro}. Name to use: ${q.nome}. Occasion: ${OCASIAO[q.ocasiao] || q.ocasiao}. Style: ${ESTILO[q.estilo] || q.estilo}. Mood: ${CLIMA[q.clima] || q.clima}. Sung by a ${q.voz === "feminina" ? "female" : "male"} voice.
 Use these real details naturally and do not invent other facts (keep names, places and truck models as written): """${q.historia}"""
-PRONUNCIATION (very important: the singing AI reads the text literally and mispronounces anything unusual):
-- Write every number in words, never digits ("vinte anos", "quatrocentos e cinquenta", "nove da noite").
-- No abbreviations, acronyms or single letters: write them as spoken ("bê-erre" or "a rodovia" instead of BR; "erre" instead of R) or leave them out.
-- Brand and model names written the way Brazilians say them (Scania -> "Scânia", Volvo, Mercedes); if it sounds awkward, use "caminhão" instead.
-- No English or foreign words, no emojis, no symbols (&, %, /, +), no hyphenated nicknames that are hard to read.
-- Prefer common, everyday words; avoid rare words, tongue twisters and long words that are easy to mispronounce. Keep accents correct (você, coração, saudade).
+SINGABILITY (very important: the singing AI mispronounces numbers and codes, and the customer reads these lyrics):
+- Do NOT use numbers or quantities at all (no ages, years, hours, kilometers, model numbers, highway numbers, "35 anos", "nove da noite", "BR 116"). Say it another way: "tantos anos de estrada", "toda noite", "a rodovia", "o meu Scania".
+- No abbreviations, acronyms or single letters. Truck brands are fine written normally (Scania, Volvo, Mercedes), but never with a model number.
+- No English or foreign words, no emojis, no symbols (&, %, /, +).
+- Prefer common, everyday words that are easy to sing; avoid rare words and tongue twisters. Keep correct accents (você, coração, saudade).
 Plain text only, no commentary.`;
   const r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
@@ -171,6 +170,20 @@ export function porExtenso(n: number): string {
 }
 const LETRA_PT: Record<string, string> = { A: "á", B: "bê", C: "cê", D: "dê", E: "é", F: "éfe", G: "gê", H: "agá", I: "i", J: "jota", K: "cá", L: "éle", M: "ême", N: "ene", O: "ó", P: "pê", Q: "quê", R: "érre", S: "ésse", T: "tê", U: "u", V: "vê", W: "dáblio", X: "xis", Y: "ípsilon", Z: "zê" };
 const SIGLA_PALAVRA: Record<string, string> = { BR: "bê-érre", GPS: "gê-pê-ésse", CB: "cê-bê", DAF: "dáfe", VW: "vê-dáblio" };
+// Palavras que a IA de música pronuncia errado: como escrever para soar certo (só na versão cantada; o cliente vê a letra normal).
+// Para corrigir uma palavra nova: acrescente aqui (minúsculas) e publique a função de novo.
+const PRONUNCIA: Record<string, string> = {
+  boleia: "boléia", boleias: "boléias", ideia: "idéia", ideias: "idéias", geleia: "geléia", plateia: "platéia", estreia: "estréia",
+  scania: "Scânia", volvo: "Vólvo", mercedes: "Mercêdes",
+  churrasco: "churrásco", churrascos: "churráscos", churrasquinho: "churrasquínho",
+};
+function pronuncia(linha: string): string {
+  return linha.replace(/[A-Za-zÀ-ÿ]+/g, (w) => {
+    const t = PRONUNCIA[w.toLowerCase()];
+    if (!t) return w;
+    return w[0] === w[0].toUpperCase() ? t[0].toUpperCase() + t.slice(1) : t;
+  });
+}
 export function paraCantar(letra: string): string {
   return letra.split("\n").map((linha) => {
     if (/^\s*\[[^\]]*\]\s*$/.test(linha)) return linha; // [Verse], [Chorus]…
@@ -180,7 +193,8 @@ export function paraCantar(letra: string): string {
       .replace(/\bkm\b/gi, "quilômetros")
       .replace(/%/g, " por cento").replace(/&/g, " e ").replace(/\s\+\s/g, " mais ")
       .replace(/\b[A-Z]{1,4}\b/g, (w) => SIGLA_PALAVRA[w] || (w.length === 1 && (w === "E" || w === "O" || w === "A" || w === "À") ? w : w.split("").map((c) => LETRA_PT[c] || c).join("-")))
-      .replace(/\s{2,}/g, " ");
+      .replace(/\s{2,}/g, " ")
+      .replace(/^.*$/, (l) => pronuncia(l));
   }).join("\n");
 }
 async function senhaAviso(id: string) {
@@ -358,7 +372,7 @@ async function gerar(id: string, q: any) {
   }
   const bloqueio = await podeGerar(q);
   if (bloqueio) { await salvar(id, { titulo, letra }); await praFila(id, q, bloqueio); return; }
-  const primeiro: Provedor = Deno.env.get("MUSICA_PROVEDOR") === "ace" ? "ace" : "minimax";
+  const primeiro: Provedor = (q.provedor || Deno.env.get("MUSICA_PROVEDOR")) === "ace" ? "ace" : "minimax";
   const ordem: Provedor[] = primeiro === "minimax" ? ["minimax", "ace"] : ["ace", "minimax"];
   for (const p of ordem) {
     try {
@@ -439,6 +453,7 @@ Deno.serve(async (req) => {
       q.estilo = Object.hasOwn(ESTILO, String(d.estilo)) ? String(d.estilo) : "sertanejo";
       q.clima = Object.hasOwn(CLIMA, String(d.clima)) ? String(d.clima) : "emocionante";
       q.voz = d.voz === "feminina" ? "feminina" : "masculina";
+      if (d.teste_provedor === "ace" || d.teste_provedor === "minimax") q.provedor = d.teste_provedor; // só para testes comparativos
       q.nome = limpa(d.nome, 40);
       q.historia = limpa(d.historia, 1500);
       q.email = limpa(d.email, 120).toLowerCase();
