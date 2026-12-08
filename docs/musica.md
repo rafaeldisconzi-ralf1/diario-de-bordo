@@ -91,6 +91,13 @@ O Rafael notou palavras mal pronunciadas. A IA de música lê o texto ao pé da 
 - 08/12: os 4 exemplos antigos tinham palavras erradas (BR 116, bolêia…) → **tirados da página**. `EXEMPLOS` em `musica.js` fica vazio
   (seção e botão "Ouvir exemplos" escondidos) até o Rafael aprovar músicas novas de ouvido (`musica/ouvir-testes.html`).
 
+## "Ouvido" da IA (08/12/2026, pedido do Rafael: "pesquise algo para você poder OUVIR")
+- Sem skill pronta; os sites dos modelos (Hugging Face, OpenAI) são bloqueados no servidor do Claude.
+- Solução: a função `musica` manda a prévia para o **Whisper large-v3 da Groq** (plano grátis, mesma `GROQ_API_KEY` do app),
+  **sem** a letra como dica, e compara o que ouviu com a letra (`compararLetra`): nota 0–100 e lista de palavras que não deu para entender.
+- Roda sozinho quando a música fica pronta (guarda em `meta.ouvido`). Rota `POST musica/ouvir-ia {id, refazer?}`.
+- Atenção: com instrumento por baixo, o Whisper erra um pouco até quando a voz está boa. Serve para **comparar** versões e achar palavras-problema.
+
 ## Pendências / ideias
 - Nome definitivo e preço. Promoção de Natal?
 - E-mail de contato para suporte e reembolso.

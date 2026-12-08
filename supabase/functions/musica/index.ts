@@ -309,6 +309,51 @@ function cortaPrevia(buf: Uint8Array, ext: string, secs: number): Uint8Array {
   return out;
 }
 
+// ---------- "ouvido": a IA escuta a prévia e confere a pronúncia (Whisper na Groq, plano grátis, mesma chave do app) ----------
+const semAcento = (t: string) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const palavrasDe = (t: string) => (semAcento(t).match(/[a-z]+/g) || []);
+// Compara a letra com o que a IA ouviu: alinha as duas listas (maior sequência em comum) e vê quais palavras da parte cantada não apareceram.
+export function compararLetra(letra: string, ouvido: string) {
+  const esp = palavrasDe(letra.split("\n").filter((l) => !/^\s*\[[^\]]*\]\s*$/.test(l)).join(" "));
+  const ouv = palavrasDe(ouvido);
+  const n = esp.length, m = ouv.length;
+  const dp: number[][] = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  const igual = (a: string, b: string) => a === b || (a.length >= 5 && b.length >= 5 && a.slice(0, a.length - 1) === b.slice(0, b.length - 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = igual(esp[i], ouv[j]) ? 1 + dp[i + 1][j + 1] : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const achou = new Array(n).fill(false);
+  let i = 0, j = 0, ultimo = -1;
+  while (i < n && j < m) {
+    if (igual(esp[i], ouv[j])) { achou[i] = true; ultimo = i; i++; j++; }
+    else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++;
+  }
+  const parte = esp.slice(0, ultimo + 1);
+  const faltando: string[] = [];
+  parte.forEach((w, k) => { if (!achou[k] && w.length >= 3 && !faltando.includes(w)) faltando.push(w); });
+  const conta = parte.filter((w) => w.length >= 3).length || 1;
+  const nota = Math.round((1 - faltando.length / conta) * 100);
+  return { nota, faltando, palavras_cantadas: parte.length };
+}
+async function ouvirComIA(id: string, forcar = false) {
+  const { data: row } = await sb.from("musicas").select("letra,previa_url,meta,status").eq("id", id).maybeSingle();
+  if (!row || row.status !== "pronta" || !row.previa_url) return null;
+  if (row.meta?.ouvido && !forcar) return row.meta.ouvido;
+  const key = Deno.env.get("GROQ_API_KEY");
+  if (!key) throw new Error("GROQ_API_KEY não configurado");
+  const audio = new Uint8Array(await (await fetch(row.previa_url, { signal: AbortSignal.timeout(30000) })).arrayBuffer());
+  const fd = new FormData();
+  fd.append("file", new Blob([audio], { type: "audio/mpeg" }), "previa.mp3");
+  fd.append("model", "whisper-large-v3");
+  fd.append("language", "pt");
+  fd.append("temperature", "0");
+  fd.append("response_format", "json"); // sem a letra como dica: senão ela "adivinha" as palavras certas
+  const r = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", { method: "POST", headers: { Authorization: `Bearer ${key}` }, body: fd, signal: AbortSignal.timeout(60000) });
+  if (!r.ok) throw new Error(`whisper ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  const texto = String((await r.json()).text || "").trim();
+  const ouvido = { texto, ...compararLetra(row.letra || "", texto), em: new Date().toISOString() };
+  await addMeta(id, { ouvido });
+  return ouvido;
+}
+
 async function praFila(id: string, q: any, motivo: string) {
   await salvar(id, { status: "fila", progresso: 45, etapa: NA_FILA, erro: motivo.slice(0, 400) });
   await avisar(`não gerou sozinha (${q.nome})`, `Pedido ${id} foi para a fila. O cliente viu "mandamos por e-mail quando ficar pronta".\nMotivo: ${motivo}\n\nPeça ao Claude para refazer este pedido.`);
@@ -361,6 +406,7 @@ async function falConferir(id: string): Promise<string> {
         await mandar(q.email, `Sua música para ${q.nome} está pronta para ouvir`,
           `Olá!\n\nA prévia grátis da música que fizemos para ${q.nome} está pronta. Ouça aqui:\n${SITE}?id=${id}\n\nSe gostar, você libera a música completa nessa mesma página, com Pix ou cartão.\n\n${MARCA}`);
       } catch (e) { console.error("e-mail prévia", id, e); }
+      bg(ouvirComIA(id).catch((e) => console.error("ouvido", id, e)));
       return "pronta";
     } catch (e) {
       const tentativas = (meta.fin_tentativas || 0) + 1;
@@ -576,6 +622,14 @@ Deno.serve(async (req) => {
       return json({ status: r.id === id ? r.status : "pending" });
     }
 
+    if (req.method === "POST" && rota === "ouvir-ia") {
+      const b: any = await req.json().catch(() => ({}));
+      const id = String(b.id || "");
+      if (!ID_RE.test(id)) return json({ erro: "Pedido inválido." }, 400);
+      if (!(await liberado(req, "musica_ouvido", 30, 10))) return json({ erro: MUITO }, 429);
+      const o = await ouvirComIA(id, !!b.refazer);
+      return o ? json(o) : json({ erro: "ainda não está pronta" }, 404);
+    }
     if (rota === "oferta") {
       return json(emPromo() ? { promo: true, nome: PROMO_NOME(), ate: new Date(PROMO_ATE()).toISOString(), preco: PRECO_PROMO(), depois: PRECO_DEPOIS() } : { promo: false, preco: PRECO() });
     }
