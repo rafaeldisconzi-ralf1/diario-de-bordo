@@ -97,6 +97,9 @@ O Rafael notou palavras mal pronunciadas. A IA de música lê o texto ao pé da 
   **sem** a letra como dica, e compara o que ouviu com a letra (`compararLetra`): nota 0–100 e lista de palavras que não deu para entender.
 - Roda sozinho quando a música fica pronta (guarda em `meta.ouvido`). Rota `POST musica/ouvir-ia {id, refazer?}`.
 - Atenção: com instrumento por baixo, o Whisper erra um pouco até quando a voz está boa. Serve para **comparar** versões e achar palavras-problema.
+- Primeira rodada (08/12): o ouvido **confirmou o que o Rafael ouviu** nas antigas ("Boa Noite às Nove" 66, errou boleia/números;
+  "Pedrinha pra Luísa" 92, errou "érre cento e dezesseis"). Novas: A1 97, A2 59, B1 89 (1º verso embolado; Rafael achou ruim),
+  B2 73, C1 100, C2 86. **Versão 1 = MiniMax ganhou nas três** → MiniMax continua o padrão.
 
 ## Pendências / ideias
 - Nome definitivo e preço. Promoção de Natal?
