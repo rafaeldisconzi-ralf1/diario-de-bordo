@@ -83,6 +83,7 @@ textarea{min-height:190px;resize:vertical}
 .player .g{flex:1}.player .t{display:flex;justify-content:space-between;font-size:15px;color:var(--apagado);margin-top:6px}
 .selo-previa{font-size:13px;font-weight:700;color:var(--ok)}
 .letra{background:var(--asfalto);border:2px solid var(--linha);border-radius:14px;padding:12px 14px;font-size:18px;white-space:pre-line;max-height:170px;overflow:hidden;position:relative;text-align:left;color:var(--apagado)}
+.janela details .letra:after{display:none}
 .letra:after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,var(--asfalto))}
 .oferta{border:2px solid var(--placa);border-radius:16px;padding:16px;margin-top:14px;background:#221f12}
 .preco{font-family:var(--display);font-size:52px;font-weight:800;color:var(--placa);margin:2px 0}

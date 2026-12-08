@@ -53,6 +53,12 @@ feito para caminhoneiro e família. **No ar desde 08/12/2026** em frete.trilhano
   pedido de teste (Carlos/Ana, modão) ficou pronto em 2 min 40 s, título "Boa Noite às Nove", prévia de 60 s;
   Pix real de R$ 14,90 gerado (não pago). Falta: pagar um Pix de verdade para testar a entrega por e-mail.
 
+## Download na página (08/12/2026)
+Ideia do Rafael (ele pagou um Pix real com e-mail inventado e a música foi para o e-mail errado): depois de pago, a própria página
+mostra a música completa com **Baixar a música**, **Mandar no WhatsApp** (link da página) e a letra. `ouvir` só devolve o link da
+completa quando `pago_em` está preenchido. O e-mail da completa também leva o link da página.
+Primeira venda real (teste do Rafael): 08/12/2026, R$ 14,90, entregue 2 s após o Pix.
+
 ## Pronúncia (08/12/2026)
 O Rafael notou palavras mal pronunciadas. A IA de música lê o texto ao pé da letra. Ajustes:
 - o prompt da letra pede números por extenso, nada de siglas/letras soltas, marcas escritas como se fala ("Scânia"), sem palavras estrangeiras ou símbolos, palavras comuns;

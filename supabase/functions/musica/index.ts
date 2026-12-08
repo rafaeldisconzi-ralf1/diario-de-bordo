@@ -410,7 +410,7 @@ async function entregar(id: string, emailPagador: string) {
   if (!row.completa_url) { await avisar(`PAGO sem música completa (${q.nome})`, `Pedido ${id}, e-mail ${para}. Mande a música à mão.`); return; }
   try {
     await mandar(para, `Sua música completa para ${q.nome} chegou`,
-      `Olá!\n\nPagamento confirmado. Obrigado!\nAqui está a música completa que fizemos para ${q.nome} ("${row.titulo || "sua música"}"):\n${row.completa_url}\n\nAbra o link para ouvir. Para guardar no celular: toque nos três pontinhos do player e em "Baixar". Guarde num lugar seguro e mande para quem você quiser.\n\nLetra completa:\n\n${row.letra || ""}\n\nEsta música foi feita com inteligência artificial a partir das respostas que você deu.\n\n${MARCA}`);
+      `Olá!\n\nPagamento confirmado. Obrigado!\nAqui está a música completa que fizemos para ${q.nome} ("${row.titulo || "sua música"}"):\n${row.completa_url}\n\nAbra o link para ouvir. Para baixar e mandar no WhatsApp, use esta página (guarde o link):\n${SITE}?id=${id}\n\nLetra completa:\n\n${row.letra || ""}\n\nEsta música foi feita com inteligência artificial a partir das respostas que você deu.\n\n${MARCA}`);
     await salvar(id, { entregue_em: new Date().toISOString() });
     await avisar(`VENDA ${brl(Number(row.valor || PRECO()))} (${q.nome})`, `Pedido ${id}, e-mail ${para}. Música completa enviada sozinha.`);
   } catch (e) {
@@ -528,7 +528,7 @@ Deno.serve(async (req) => {
 
     const id = u.searchParams.get("id") || "";
     if (!ID_RE.test(id)) return json({ erro: "Pedido inválido." }, 400);
-    const { data: j } = await sb.from("musicas").select("id,status,progresso,etapa,criado_em,quiz,titulo,letra,previa_url,pago_em,valor").eq("id", id).maybeSingle();
+    const { data: j } = await sb.from("musicas").select("id,status,progresso,etapa,criado_em,quiz,titulo,letra,previa_url,completa_url,pago_em,valor").eq("id", id).maybeSingle();
     if (!j) return json({ status: "desconhecida", progresso: 0, etapa: "" }, 404);
 
     if (rota === "status") {
@@ -547,7 +547,16 @@ Deno.serve(async (req) => {
     if (rota === "ouvir") {
       if (j.status !== "pronta") return json({ erro: "ainda não está pronta" }, 404);
       const trecho = String(j.letra || "").split("\n").slice(0, 8).join("\n") + "\n…";
-      return json({ nome: j.quiz?.nome, para: j.quiz?.para, estilo: j.quiz?.estilo, titulo: j.titulo, trecho, previa: j.previa_url, preco: Number(j.valor || PRECO()), pago: !!j.pago_em });
+      const r: Record<string, unknown> = { nome: j.quiz?.nome, para: j.quiz?.para, estilo: j.quiz?.estilo, titulo: j.titulo, trecho, previa: j.previa_url, preco: Number(j.valor || PRECO()), pago: !!j.pago_em };
+      // Depois de pago, a própria página entrega a música (se a pessoa errou o e-mail, não perde)
+      if (j.pago_em && j.completa_url) {
+        const arquivo = (String(j.titulo || "musica").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9 ]+/g, "").trim().replace(/\s+/g, "-") || "musica") + ".mp3";
+        r.completa = j.completa_url;
+        r.baixar = j.completa_url + "?download=" + encodeURIComponent(arquivo);
+        r.letra = j.letra;
+        r.email = j.quiz?.email;
+      }
+      return json(r);
     }
     return json({ erro: "não encontrado" }, 404);
   } catch (e) {

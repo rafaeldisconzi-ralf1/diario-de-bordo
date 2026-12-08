@@ -234,12 +234,29 @@
   }
   function telaAprovado(agora) {
     clearInterval(tique); clearInterval(espera); pronta = true;
+    if (audio) audio.pause();
     if (agora) { try { if (!sessionStorage.getItem('musica-compra-' + id)) { sessionStorage.setItem('musica-compra-' + id, '1'); px('Purchase', { currency: 'BRL', value: preco }); } } catch (e) {} }
-    var mail = ''; try { mail = (JSON.parse(localStorage.getItem('musica-quiz') || '{}').email) || ''; } catch (e) {}
     jan.innerHTML = '<div class="aprovado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>' +
-      '<h2>Pagamento aprovado!</h2><p>A música completa' + (nome ? ' para <b>' + esc(nome) + '</b>' : '') + ' está indo para o seu e-mail' + (mail ? ':<br><b>' + esc(mail) + '</b>' : '.') + '</p>' +
-      '<p class="fino">Chega em poucos minutos. Se não aparecer, olhe a caixa de spam.</p><button class="btn" id="jok">Fechar</button></div>';
-    $('#jok', jan).onclick = function () { fundo.hidden = true; document.body.style.overflow = ''; };
+      '<h2>Pagamento aprovado!</h2><div class="esperando"><i></i>Preparando a sua música…</div></div>';
+    var tentativas2 = 0;
+    (function carrega() {
+      get('ouvir', id).then(function (j) {
+        if (!j.baixar) { if (++tentativas2 < 10) return setTimeout(carrega, 3000); throw new Error('sem link'); }
+        nome = j.nome || nome;
+        var pagina = location.origin + location.pathname + '?id=' + id;
+        var zap = 'https://wa.me/?text=' + encodeURIComponent('Fiz uma música para você' + (j.nome ? ', ' + j.nome : '') + ' ❤️ Ouça aqui: ' + pagina);
+        jan.innerHTML = '<div class="aprovado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>' +
+          '<h2>Sua música está pronta!</h2><p class="fino">Para <b>' + esc(j.nome) + '</b> · ' + esc(j.titulo) + '</p>' +
+          '<audio controls preload="none" src="' + esc(j.completa) + '" style="width:100%;margin:12px 0"></audio>' +
+          '<a class="btn" href="' + esc(j.baixar) + '" download>Baixar a música</a>' +
+          '<a class="btn claro" style="margin-top:14px" href="' + esc(zap) + '" target="_blank" rel="noopener">Mandar no WhatsApp</a>' +
+          '<p class="fino" style="margin-top:14px">Também mandamos para o e-mail <b>' + esc(j.email || '') + '</b>. Guarde o link desta página: a música fica aqui.</p>' +
+          (j.letra ? '<details style="text-align:left;margin-top:10px"><summary style="cursor:pointer;font-weight:700">Ver a letra completa</summary><div class="letra" style="max-height:none;color:var(--texto)">' + esc(j.letra) + '</div></details>' : '') +
+          '</div>';
+      }).catch(function () {
+        jan.innerHTML = '<div class="aprovado"><h2>Pagamento aprovado!</h2><p>A música completa foi para o seu e-mail. Se não chegar, atualize esta página em alguns minutos.</p></div>';
+      });
+    })();
   }
   function comecar(novoId, n) {
     id = novoId; nome = n || ''; tentativas = 0; devagar = false; pronta = false; mostrado = 0; alvo = 4;
