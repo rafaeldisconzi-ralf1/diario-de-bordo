@@ -1,7 +1,7 @@
 # Canção da Estrada — música personalizada com IA (página /musica)
 
 Produto novo, separado do app. Mesma estrutura do funil Heartnote do Rafael (quiz → prévia grátis → paga → música completa por e-mail),
-feito para caminhoneiro e família. Começou em 08/12/2026. **Ainda não está no ar** (branch `musica`, ver "Para ligar").
+feito para caminhoneiro e família. **No ar desde 08/12/2026** em frete.trilhanova.shop/musica.
 
 ## Decisões (08/12/2026)
 - Quem compra e para quem: o quiz pergunta (esposa, filhos, mãe, pai caminhoneiro, marido caminhoneiro, amigo, "para mim").
