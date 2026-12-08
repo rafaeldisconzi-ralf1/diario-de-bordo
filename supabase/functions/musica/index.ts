@@ -119,6 +119,12 @@ First line "TITLE: ...", then the lyrics with section tags in square brackets on
 Keep the whole text, including tags, between 900 and 1500 characters, with short singable lines that rhyme naturally.
 The song is for: ${PARA[q.para] || PARA.outro}. Name to use: ${q.nome}. Occasion: ${OCASIAO[q.ocasiao] || q.ocasiao}. Style: ${ESTILO[q.estilo] || q.estilo}. Mood: ${CLIMA[q.clima] || q.clima}. Sung by a ${q.voz === "feminina" ? "female" : "male"} voice.
 Use these real details naturally and do not invent other facts (keep names, places and truck models as written): """${q.historia}"""
+PRONUNCIATION (very important: the singing AI reads the text literally and mispronounces anything unusual):
+- Write every number in words, never digits ("vinte anos", "quatrocentos e cinquenta", "nove da noite").
+- No abbreviations, acronyms or single letters: write them as spoken ("bê-erre" or "a rodovia" instead of BR; "erre" instead of R) or leave them out.
+- Brand and model names written the way Brazilians say them (Scania -> "Scânia", Volvo, Mercedes); if it sounds awkward, use "caminhão" instead.
+- No English or foreign words, no emojis, no symbols (&, %, /, +), no hyphenated nicknames that are hard to read.
+- Prefer common, everyday words; avoid rare words, tongue twisters and long words that are easy to mispronounce. Keep accents correct (você, coração, saudade).
 Plain text only, no commentary.`;
   const r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
@@ -142,7 +148,40 @@ type Provedor = "minimax" | "ace";
 const ENDPOINT: Record<Provedor, string> = { minimax: "fal-ai/minimax-music/v2", ace: "fal-ai/ace-step-1.5" };
 const provedorDe = (u: string): Provedor => (String(u).includes("ace-step") ? "ace" : "minimax");
 function estilo(q: any) {
-  return [ESTILO[q.estilo] || q.estilo, CLIMA[q.clima] || q.clima, q.voz === "feminina" ? "female lead vocal" : "male lead vocal", "sung in Brazilian Portuguese", "clear expressive vocals"].filter(Boolean).join(", ");
+  return [ESTILO[q.estilo] || q.estilo, CLIMA[q.clima] || q.clima, q.voz === "feminina" ? "female lead vocal" : "male lead vocal", "sung in Brazilian Portuguese", "native Brazilian singer, Brazilian accent, clear diction, every word intelligible"].filter(Boolean).join(", ");
+}
+
+// ---------- texto para cantar: números e siglas viram palavras (a IA de música lê ao pé da letra) ----------
+const UN = ["zero", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze", "treze", "quatorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove"];
+const DEZ = ["", "", "vinte", "trinta", "quarenta", "cinquenta", "sessenta", "setenta", "oitenta", "noventa"];
+const CEM = ["", "cento", "duzentos", "trezentos", "quatrocentos", "quinhentos", "seiscentos", "setecentos", "oitocentos", "novecentos"];
+function ate999(n: number): string {
+  if (n < 20) return UN[n];
+  if (n < 100) return DEZ[Math.floor(n / 10)] + (n % 10 ? " e " + UN[n % 10] : "");
+  if (n === 100) return "cem";
+  return CEM[Math.floor(n / 100)] + (n % 100 ? " e " + ate999(n % 100) : "");
+}
+export function porExtenso(n: number): string {
+  if (!Number.isFinite(n) || n < 0 || n > 999999) return String(n);
+  if (n < 1000) return ate999(n);
+  const mil = Math.floor(n / 1000), r = n % 1000;
+  const m = mil === 1 ? "mil" : ate999(mil) + " mil";
+  if (!r) return m;
+  return m + (r < 100 || r % 100 === 0 ? " e " : " ") + ate999(r);
+}
+const LETRA_PT: Record<string, string> = { A: "á", B: "bê", C: "cê", D: "dê", E: "é", F: "éfe", G: "gê", H: "agá", I: "i", J: "jota", K: "cá", L: "éle", M: "ême", N: "ene", O: "ó", P: "pê", Q: "quê", R: "érre", S: "ésse", T: "tê", U: "u", V: "vê", W: "dáblio", X: "xis", Y: "ípsilon", Z: "zê" };
+const SIGLA_PALAVRA: Record<string, string> = { BR: "bê-érre", GPS: "gê-pê-ésse", CB: "cê-bê", DAF: "dáfe", VW: "vê-dáblio" };
+export function paraCantar(letra: string): string {
+  return letra.split("\n").map((linha) => {
+    if (/^\s*\[[^\]]*\]\s*$/.test(linha)) return linha; // [Verse], [Chorus]…
+    return linha
+      .replace(/(\d+)[.](\d{3})(?!\d)/g, "$1$2") // 1.500 -> 1500
+      .replace(/\d+/g, (d) => porExtenso(Number(d)))
+      .replace(/\bkm\b/gi, "quilômetros")
+      .replace(/%/g, " por cento").replace(/&/g, " e ").replace(/\s\+\s/g, " mais ")
+      .replace(/\b[A-Z]{1,4}\b/g, (w) => SIGLA_PALAVRA[w] || (w.length === 1 && (w === "E" || w === "O" || w === "A" || w === "À") ? w : w.split("").map((c) => LETRA_PT[c] || c).join("-")))
+      .replace(/\s{2,}/g, " ");
+  }).join("\n");
 }
 async function senhaAviso(id: string) {
   const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(Deno.env.get("FAL_KEY") || "x"), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
@@ -155,10 +194,10 @@ async function falEnviar(id: string, q: any, letra: string, p: Provedor) {
   let body: Record<string, unknown>;
   if (p === "minimax") {
     // MiniMax entende [Intro] [Verse] [Chorus] [Bridge] [Outro]
-    const ly = letra.replace(/\[(?:pre-?chorus)[^\]]*\]/gi, "[Verse]").replace(/\[(?:final |last )?chorus[^\]]*\]/gi, "[Chorus]").replace(/\[verse[^\]]*\]/gi, "[Verse]").replace(/\[bridge[^\]]*\]/gi, "[Bridge]").slice(0, 2900);
+    const ly = paraCantar(letra).replace(/\[(?:pre-?chorus)[^\]]*\]/gi, "[Verse]").replace(/\[(?:final |last )?chorus[^\]]*\]/gi, "[Chorus]").replace(/\[verse[^\]]*\]/gi, "[Verse]").replace(/\[bridge[^\]]*\]/gi, "[Bridge]").slice(0, 2900);
     body = { prompt: estilo(q).slice(0, 300), lyrics_prompt: ly };
   } else {
-    body = { prompt: estilo(q).slice(0, 500), lyrics: letra.slice(0, 4000), duration: 150, thinking: false, vocal_language: "pt", num_outputs: 1 };
+    body = { prompt: estilo(q).slice(0, 500), lyrics: paraCantar(letra).slice(0, 4000), duration: 150, thinking: false, vocal_language: "pt", num_outputs: 1 };
   }
   const hook = `${SB_URL}/functions/v1/musica/falhook?id=${id}&t=${await senhaAviso(id)}`;
   const r = await fetch(`https://queue.fal.run/${ENDPOINT[p]}?fal_webhook=${encodeURIComponent(hook)}`, {

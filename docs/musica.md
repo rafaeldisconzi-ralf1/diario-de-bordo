@@ -53,6 +53,14 @@ feito para caminhoneiro e família. **No ar desde 08/12/2026** em frete.trilhano
   pedido de teste (Carlos/Ana, modão) ficou pronto em 2 min 40 s, título "Boa Noite às Nove", prévia de 60 s;
   Pix real de R$ 14,90 gerado (não pago). Falta: pagar um Pix de verdade para testar a entrega por e-mail.
 
+## Pronúncia (08/12/2026)
+O Rafael notou palavras mal pronunciadas. A IA de música lê o texto ao pé da letra. Ajustes:
+- o prompt da letra pede números por extenso, nada de siglas/letras soltas, marcas escritas como se fala ("Scânia"), sem palavras estrangeiras ou símbolos, palavras comuns;
+- `paraCantar()` converte antes de mandar ao fal.ai: números → por extenso, `km` → quilômetros, siglas → letras faladas (BR → bê-érre, R → érre). A letra do e-mail continua a original;
+- estilo pede "native Brazilian singer, Brazilian accent, clear diction".
+- Se uma palavra específica continuar errada, acrescentar em `SIGLA_PALAVRA` (como escrever para soar certo).
+- Ideia em aberto: testar o ACE-Step (`MUSICA_PROVEDOR=ace`, recebe `vocal_language: pt`) contra o MiniMax em português.
+
 ## Pendências / ideias
 - Nome definitivo e preço. Promoção de Natal?
 - E-mail de contato para suporte e reembolso.
