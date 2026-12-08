@@ -100,3 +100,26 @@ textarea{min-height:190px;resize:vertical}
 .pilula{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;font-family:var(--display);font-weight:800;font-size:20px;text-transform:uppercase;background:var(--placa);color:var(--placa-tinta);border:0;border-radius:999px;padding:14px 22px;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer;white-space:nowrap}
 .pilula[hidden]{display:none}
 @media (min-width:600px){h1{font-size:52px}}
+
+/* faixa da oferta, exemplos, atividade recente, dúvidas */
+.topo-aviso b{background:var(--placa-tinta);color:var(--placa);border-radius:6px;padding:1px 6px;margin-left:4px;font-variant-numeric:tabular-nums}
+.cabeca{position:relative}
+.meu-pedido{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-30%);font-size:14px;font-weight:700;color:var(--texto);border:1.5px solid var(--linha);border-radius:999px;padding:5px 10px;text-decoration:none}
+.ouvir-ex{display:inline-block;margin-top:12px;font-weight:700;color:var(--placa);border:2px solid var(--placa);border-radius:999px;padding:8px 18px;text-decoration:none}
+.exemplos{padding:30px 0 4px}
+.ex-lista{display:grid;gap:12px}
+.ex{display:flex;align-items:center;gap:14px;background:var(--asfalto2);border:2px solid var(--linha);border-radius:16px;padding:12px}
+.ex.tocando{border-color:var(--placa)}
+.ex .capa{flex:0 0 auto;width:64px;height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:32px;background:linear-gradient(135deg,#3a2f12,#16181b)}
+.ex .info{flex:1;min-width:0}
+.ex .info b{display:block;font-size:19px;line-height:1.2}
+.ex .info span{font-size:15px;color:var(--apagado)}
+.ex .pb{height:4px;background:var(--linha);border-radius:4px;margin-top:6px;overflow:hidden}.ex .pb i{display:block;height:100%;width:0;background:var(--placa)}
+.ex button{flex:0 0 auto;width:52px;height:52px;border-radius:50%;border:0;background:var(--placa);color:var(--placa-tinta);font-size:20px;cursor:pointer}
+.duvidas{padding:26px 0 0}
+.duvidas details{border-bottom:1px solid var(--linha);padding:12px 0}
+.duvidas summary{cursor:pointer;font-weight:700}
+.duvidas p{color:var(--apagado);margin:8px 0 0}
+.recente{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;max-width:300px;background:var(--asfalto2);border:2px solid var(--linha);border-radius:14px;padding:10px 14px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .4s}
+.recente.on{transform:none}
+.recente small{display:block;color:var(--apagado);font-size:12px;font-weight:700;letter-spacing:.05em}

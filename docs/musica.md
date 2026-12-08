@@ -53,6 +53,18 @@ feito para caminhoneiro e família. **No ar desde 08/12/2026** em frete.trilhano
   pedido de teste (Carlos/Ana, modão) ficou pronto em 2 min 40 s, título "Boa Noite às Nove", prévia de 60 s;
   Pix real de R$ 14,90 gerado (não pago). Falta: pagar um Pix de verdade para testar a entrega por e-mail.
 
+## Ideias do imperialmelody.com (08/12/2026, pedido do Rafael)
+Site de outro funil de música que o Rafael também criou. Aproveitado, em versão verdadeira:
+- **Faixa de oferta com contagem regressiva**: "Oferta de Natal R$ 14,90 (depois R$ 24,90), termina em…". A data é real:
+  `MUSICA_PROMO_ATE` (padrão 24/12 23:59 Brasília). Depois disso o servidor cobra `MUSICA_PRECO_DEPOIS` (padrão 24,90) sozinho;
+  quem fez o quiz antes mantém o preço gravado no pedido. Rota `oferta`. "Somente hoje" todo dia **não** (propaganda enganosa / regra da Meta).
+- **Exemplos para ouvir** (seção #exemplos + botão "Ouvir exemplos" no topo): lista `EXEMPLOS` em `musica.js`. Hoje usa as 4 prévias de teste
+  de 08/12 (feitas antes do ajuste de pronúncia) — **trocar** pelas novas quando o Rafael aprovar.
+- **Atividade recente** (canto da tela): rota `recentes`, só pedidos reais prontos nas últimas 48 h, sem nome/e-mail (para quem + estilo + há quanto tempo).
+  Pedidos com `utm_source` começando por "teste" não aparecem. Sem número inventado de "+10.000 clientes".
+- **Ver meu pedido** no topo (pedido salvo no celular) e **Dúvidas** (FAQ).
+- Não copiado: depoimentos (não temos reais ainda), contador de clientes, nomes inventados.
+
 ## Download na página (08/12/2026)
 Ideia do Rafael (ele pagou um Pix real com e-mail inventado e a música foi para o e-mail errado): depois de pago, a própria página
 mostra a música completa com **Baixar a música**, **Mandar no WhatsApp** (link da página) e a letra. `ouvir` só devolve o link da

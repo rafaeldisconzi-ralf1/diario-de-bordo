@@ -14,7 +14,7 @@
 // Segredos (Supabase -> Edge Functions -> Secrets; nunca no código):
 //   já existem: MP_ACCESS_TOKEN, SMTP_PASS
 //   novos:      ANTHROPIC_API_KEY (letra), FAL_KEY (música)
-// Opcionais: MUSICA_PRECO (padrão 14.90), MUSICA_LIMITE_DIA (padrão 20 músicas automáticas por dia),
+// Opcionais: MUSICA_PRECO (oferta, padrão 14.90), MUSICA_PRECO_DEPOIS (padrão 24.90), MUSICA_PROMO_ATE (padrão 24/12 23:59 Brasília), MUSICA_PROMO_NOME, MUSICA_LIMITE_DIA (padrão 20 músicas automáticas por dia),
 //            MUSICA_PROVEDOR (minimax|ace, padrão minimax), LYRICS_MODEL, MUSICA_AVISO (e-mail que recebe avisos)
 // "Verify JWT" desligado (igual às outras funções).
 import { createClient } from "jsr:@supabase/supabase-js@2";
@@ -26,7 +26,14 @@ const SITE = "https://frete.trilhanova.shop/musica/";
 const MARCA = "Canção da Estrada";
 const DE = "nao-responda@trilhanova.shop";
 const AVISO = () => Deno.env.get("MUSICA_AVISO") || "rafaeldisconzi@gmail.com";
-const PRECO = () => Math.max(5, Number(Deno.env.get("MUSICA_PRECO") || "14.90") || 14.9);
+// Oferta com data de fim de verdade: até MUSICA_PROMO_ATE vale MUSICA_PRECO; depois, MUSICA_PRECO_DEPOIS (o preço sobe sozinho).
+// Quem fez o quiz durante a oferta mantém o preço da oferta (o valor fica gravado no pedido).
+const PROMO_ATE = () => Date.parse(Deno.env.get("MUSICA_PROMO_ATE") || "2026-12-25T02:59:59Z"); // 24/12 23:59 Brasília
+const PROMO_NOME = () => Deno.env.get("MUSICA_PROMO_NOME") || "Oferta de Natal";
+const emPromo = () => Date.now() < PROMO_ATE();
+const PRECO_PROMO = () => Math.max(5, Number(Deno.env.get("MUSICA_PRECO") || "14.90") || 14.9);
+const PRECO_DEPOIS = () => Math.max(5, Number(Deno.env.get("MUSICA_PRECO_DEPOIS") || "24.90") || 24.9);
+const PRECO = () => (emPromo() ? PRECO_PROMO() : PRECO_DEPOIS());
 const LIMITE_DIA = () => Number(Deno.env.get("MUSICA_LIMITE_DIA") || "20") || 20;
 
 const CORS = {
@@ -541,6 +548,17 @@ Deno.serve(async (req) => {
       return json({ status: r.id === id ? r.status : "pending" });
     }
 
+    if (rota === "oferta") {
+      return json(emPromo() ? { promo: true, nome: PROMO_NOME(), ate: new Date(PROMO_ATE()).toISOString(), preco: PRECO_PROMO(), depois: PRECO_DEPOIS() } : { promo: false, preco: PRECO() });
+    }
+    if (rota === "recentes") {
+      // Atividade recente de verdade, sem nome nem e-mail: só para quem, estilo e há quantos minutos ficou pronta.
+      const desde = new Date(Date.now() - 48 * 3600000).toISOString();
+      const { data } = await sb.from("musicas").select("quiz,meta,criado_em").eq("status", "pronta").gte("criado_em", desde).order("criado_em", { ascending: false }).limit(30);
+      const lista = (data || []).filter((r: any) => !String(r.quiz?.utm_source || "").startsWith("teste")).slice(0, 10)
+        .map((r: any) => ({ para: r.quiz?.para, estilo: r.quiz?.estilo, minutos: Math.max(1, Math.round((Date.now() - Number(r.meta?.pronta_em || Date.parse(r.criado_em))) / 60000)) }));
+      return new Response(JSON.stringify({ lista }), { headers: { ...CORS, "Content-Type": "application/json", "Cache-Control": "public, max-age=60" } });
+    }
     const id = u.searchParams.get("id") || "";
     if (!ID_RE.test(id)) return json({ erro: "Pedido inválido." }, 400);
     const { data: j } = await sb.from("musicas").select("id,status,progresso,etapa,criado_em,quiz,titulo,letra,previa_url,completa_url,pago_em,valor").eq("id", id).maybeSingle();

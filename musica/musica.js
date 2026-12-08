@@ -292,4 +292,68 @@
     } catch (e) {}
   }
   monta(); retoma();
+
+  // ================= OFERTA (data de fim real, vem do servidor) =================
+  get('oferta', '').then(function (o) {
+    if (!o || !o.promo) return;
+    var el = $('#oferta'), fim = Date.parse(o.ate);
+    var tique2 = function () {
+      var r = Math.max(0, fim - Date.now()), d = Math.floor(r / 864e5), h = Math.floor(r / 36e5) % 24, m = Math.floor(r / 6e4) % 60, s = Math.floor(r / 1e3) % 60;
+      var dois = function (n) { return ('0' + n).slice(-2); };
+      el.innerHTML = '🎄 ' + esc(o.nome).toUpperCase() + ': ' + brl(o.preco) + ' (depois ' + brl(o.depois) + ') · termina em <b>' + (d ? d + 'd ' : '') + dois(h) + ':' + dois(m) + ':' + dois(s) + '</b>';
+      if (r <= 0) { clearInterval(t2); el.textContent = 'PRÉVIA GRÁTIS · SÓ PAGA SE GOSTAR'; }
+    };
+    var t2 = setInterval(tique2, 1000); tique2();
+  }).catch(function () {});
+
+  // ================= VER MEU PEDIDO =================
+  try {
+    var ped = JSON.parse(localStorage.getItem('musica-pedido') || 'null'), bp = $('#meu-pedido');
+    if (ped && ped.id && !q.get('id')) { bp.hidden = false; bp.href = './?id=' + ped.id; }
+  } catch (e) {}
+
+  // ================= EXEMPLOS =================
+  var ST = 'https://kmaldmypdvapihsxpfmz.supabase.co/storage/v1/object/public/musicas/previa/';
+  var EXEMPLOS = [
+    { ic: '🤠', titulo: 'Boa Noite às Nove', sub: 'Modão · do caminhoneiro para a esposa', mp3: ST + '5a1978b8-d462-4fbd-9da3-9e74fe5218e0.mp3' },
+    { ic: '🎄', titulo: 'Pedrinha pra Luísa', sub: 'Sertanejo · do pai para os filhos, no Natal', mp3: ST + 'c1a6631d-74c1-4117-9851-b30b2efa38d4.mp3' },
+    { ic: '🙌', titulo: 'Obrigada, Seu Antônio', sub: 'Gospel · da filha para o pai caminhoneiro', mp3: ST + 'e848bf1d-56c5-4288-9b2d-1c97ec10818a.mp3' },
+    { ic: '🤘', titulo: 'Zé da Boleia Chegou', sub: 'Rock de estrada · a história do próprio motorista', mp3: ST + '06f22014-1120-484b-8924-1cc54aac3a24.mp3' }
+  ];
+  var exAudio = null, exAtual = null;
+  var lista = $('#ex-lista');
+  EXEMPLOS.forEach(function (e, i) {
+    var d = document.createElement('div'); d.className = 'ex';
+    d.innerHTML = '<div class="capa">' + e.ic + '</div><div class="info"><b>' + esc(e.titulo) + '</b><span>' + esc(e.sub) + '</span><div class="pb"><i></i></div></div><button aria-label="Tocar">▶</button>';
+    var bt = d.querySelector('button');
+    bt.onclick = function () {
+      if (exAtual === d && exAudio && !exAudio.paused) { exAudio.pause(); return; }
+      if (exAudio) { exAudio.pause(); }
+      if (exAtual) { exAtual.classList.remove('tocando'); exAtual.querySelector('button').textContent = '▶'; }
+      if (audio) audio.pause();
+      exAudio = new Audio(e.mp3); exAtual = d; d.classList.add('tocando');
+      exAudio.addEventListener('timeupdate', function () { d.querySelector('.pb i').style.width = Math.min(100, exAudio.currentTime / 60 * 100) + '%'; });
+      exAudio.addEventListener('play', function () { bt.textContent = '❚❚'; });
+      exAudio.addEventListener('pause', function () { bt.textContent = '▶'; });
+      exAudio.play().catch(function () {});
+      try { if (window.fbq) fbq('trackCustom', 'OuviuExemplo', { exemplo: i + 1 }); } catch (x) {}
+    };
+    lista.appendChild(d);
+  });
+
+  // ================= ATIVIDADE RECENTE (pedidos reais, sem nome) =================
+  var PARA_TXT = { esposa: 'a esposa', filhos: 'os filhos', mae: 'a mãe', pai_caminhoneiro: 'o pai caminhoneiro', marido_caminhoneiro: 'o marido caminhoneiro', amigo: 'um amigo caminhoneiro', eu: 'a própria história', outro: 'alguém especial' };
+  var EST_TXT = { modao: 'modão', sertanejo: 'sertanejo', gospel: 'gospel', forro: 'forró', pagode: 'pagode', rock: 'rock de estrada' };
+  fetch(API + '/recentes').then(function (r) { return r.json(); }).then(function (j) {
+    var l = (j && j.lista) || []; if (!l.length) return;
+    var box = document.createElement('div'); box.className = 'recente'; document.body.appendChild(box);
+    var k = 0;
+    var mostraUm = function () {
+      var pl = $('#pilula'); if ((fundo && !fundo.hidden) || (pl && !pl.hidden)) return;
+      var r = l[k++ % l.length], t = r.minutos < 60 ? 'há ' + r.minutos + ' min' : r.minutos < 1440 ? 'há ' + Math.round(r.minutos / 60) + ' h' : 'ontem';
+      box.innerHTML = '<small>ATIVIDADE RECENTE</small>🎵 Uma música para <b>' + esc(PARA_TXT[r.para] || 'alguém especial') + '</b> (' + esc(EST_TXT[r.estilo] || 'música') + ') ficou pronta ' + t + '.';
+      box.classList.add('on'); setTimeout(function () { box.classList.remove('on'); }, 6000);
+    };
+    setTimeout(function () { mostraUm(); setInterval(mostraUm, 25000); }, 8000);
+  }).catch(function () {});
 })();

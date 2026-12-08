@@ -11,16 +11,17 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='52'%3E%F0%9F%8E%B5%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="estilo.css?v=2">
+<link rel="stylesheet" href="estilo.css?v=3">
 </head>
 <body>
-<div class="faixa topo-aviso">PRÉVIA GRÁTIS · SÓ PAGA SE GOSTAR</div>
-<header class="faixa cabeca"><a class="logo" href="./"><span class="nota">♪</span> Canção <em>da Estrada</em></a></header>
+<div class="faixa topo-aviso" id="oferta">PRÉVIA GRÁTIS · SÓ PAGA SE GOSTAR</div>
+<header class="faixa cabeca"><a class="logo" href="./"><span class="nota">♪</span> Canção <em>da Estrada</em></a><a class="meu-pedido" id="meu-pedido" href="#" hidden>Ver meu pedido</a></header>
 
 <main class="faixa">
   <section class="miolo heroi">
     <h1>Uma música feita com a <mark>história da sua estrada</mark></h1>
     <p class="sub">Para a esposa, os filhos, o pai caminhoneiro, ou para você mesmo. Responda 8 perguntas e ouça a prévia em poucos minutos.</p>
+    <a class="ouvir-ex" href="#exemplos">▶ Ouvir exemplos</a>
   </section>
 
   <form class="miolo cartao" id="quiz" novalidate>
@@ -115,6 +116,13 @@
     <div class="selos"><span>✔ Sem cartão para começar</span><span>✔ Ouve antes de pagar</span><span>✔ Pagamento único</span></div>
   </form>
 
+  <section class="miolo exemplos" id="exemplos">
+    <h2>Ouça músicas que já fizemos</h2>
+    <p class="dica">Cada uma foi feita com uma história diferente. A sua sai do jeito que você contar.</p>
+    <div class="ex-lista" id="ex-lista"></div>
+    <a class="btn" href="#quiz" style="margin-top:16px">Fazer a minha</a>
+  </section>
+
   <section class="miolo como">
     <h2>Como funciona</h2>
     <ol>
@@ -123,6 +131,16 @@
       <li><b>Você ouve a prévia grátis.</b> Gostou? Paga com Pix ou cartão e a música completa chega no seu e-mail.</li>
     </ol>
   </section>
+  <section class="miolo duvidas">
+    <h2>Dúvidas</h2>
+    <details><summary>Quanto tempo demora?</summary><p>A prévia fica pronta em uns 3 minutos e toca aqui mesmo. Pagou, a música completa aparece na hora para baixar e também vai para o seu e-mail.</p></details>
+    <details><summary>Preciso pagar para ouvir?</summary><p>Não. A prévia de 60 segundos é grátis e sem cartão. Só paga se gostar.</p></details>
+    <details><summary>Posso escolher o estilo e a voz?</summary><p>Sim: modão, sertanejo romântico, gospel, forró, pagode ou rock de estrada, com voz de homem ou de mulher.</p></details>
+    <details><summary>E se eu não gostar da prévia?</summary><p>Toque em "Refazer o quiz", mude as respostas e faça outra versão.</p></details>
+    <details><summary>Errei meu e-mail. Perdi a música?</summary><p>Não. Depois de pago, a música fica nesta mesma página para baixar. Use o botão "Ver meu pedido" no topo, no mesmo celular.</p></details>
+    <details><summary>Posso mandar no WhatsApp e postar?</summary><p>Pode. A música é sua para dar de presente e compartilhar.</p></details>
+    <details><summary>Como pago?</summary><p>Pix ou cartão, pelo Mercado Pago. Pagamento único, sem assinatura.</p></details>
+  </section>
 </main>
 
 <footer class="faixa rodape"><div class="miolo">
@@ -130,6 +148,6 @@
   <p><a href="termos.html">Termos</a> · <a href="privacidade.html">Privacidade</a></p>
 </div></footer>
 
-<script src="musica.js?v=2"></script>
+<script src="musica.js?v=3"></script>
 </body>
 </html>
