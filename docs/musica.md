@@ -39,9 +39,7 @@ feito para caminhoneiro e família. Começou em 08/12/2026. **Ainda não está n
 
 ## Para ligar (falta o Rafael)
 1. Aprovar o branch `musica` (vira `main` → Hostinger publica /musica).
-2. Supabase → SQL Editor: rodar `20261208_musica.sql`.
-3. Supabase → Edge Functions: criar `musica` com o código de `supabase/functions/musica/index.ts`, **Verify JWT desligado**.
-4. Secrets novos (o Rafael cola, nunca no chat): `ANTHROPIC_API_KEY` e `FAL_KEY` (os mesmos do Heartnote servem).
+2. ~~SQL, função `musica` e chaves~~ (feito em 08/12/2026). Ao mudar o código da função, publicar de novo pelo editor do painel.
    `MP_ACCESS_TOKEN` e `SMTP_PASS` já existem. Opcionais: `MUSICA_PRECO`, `MUSICA_LIMITE_DIA`, `MUSICA_AVISO`.
 5. Pôr o e-mail de contato em termos e privacidade.
 6. Fazer 1 música de teste e 1 compra real por Pix.
@@ -51,7 +49,9 @@ feito para caminhoneiro e família. Começou em 08/12/2026. **Ainda não está n
   (prévia cortada, link da completa não vaza, entrega uma vez só, pagamento de outro pedido não libera, valor menor não libera,
   limite do dia manda para a fila, pagamento do app é ignorado).
 - Telas no Playwright (celular 390 px e computador): quiz, correção de e-mail, espera, prévia, Pix, aprovado, volta do cartão, cartão recusado. Sem erros no console.
-- **Não testado de verdade:** geração real (Claude/fal.ai), Pix real, e-mail real.
+- **Teste real 08/12/2026** (função `musica` no ar no Supabase, Verify JWT desligado; tabela e bucket criados; chaves coladas pelo Rafael):
+  pedido de teste (Carlos/Ana, modão) ficou pronto em 2 min 40 s, título "Boa Noite às Nove", prévia de 60 s;
+  Pix real de R$ 14,90 gerado (não pago). Falta: pagar um Pix de verdade para testar a entrega por e-mail.
 
 ## Pendências / ideias
 - Nome definitivo e preço. Promoção de Natal?
