@@ -18,6 +18,7 @@ Público: motoristas e donos de caminhão com pouca familiaridade com tecnologia
 - `docs/decisoes.md` — decisões já tomadas e por quê (não reabrir sem o Rafael pedir)
 - `docs/rotinas.md` — o que fazer toda semana / todo mês
 - `docs/musica.md` — produto novo "Canção da Estrada": música personalizada com IA em /musica (estrutura do Heartnote)
+- `docs/marketing-musica.md` — marketing e anúncios da música. Agente responsável: `.claude/agents/marketing-musica.md`
 - Conversas do Project: uma por assunto. Finanças e Mercado Pago têm conversa própria (ver `docs/financas.md`).
 - Documento vivo "Diário de Bordo: onde paramos": https://claude.ai/artifact/8AwH8QNM59JcqFtv26xUGq
 
