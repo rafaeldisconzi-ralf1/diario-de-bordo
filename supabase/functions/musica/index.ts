@@ -314,8 +314,9 @@ const semAcento = (t: string) => t.toLowerCase().normalize("NFD").replace(/[\u03
 const palavrasDe = (t: string) => (semAcento(t).match(/[a-z]+/g) || []);
 // Compara a letra com o que a IA ouviu: alinha as duas listas (maior sequência em comum) e vê quais palavras da parte cantada não apareceram.
 export function compararLetra(letra: string, ouvido: string) {
-  const esp = palavrasDe(letra.split("\n").filter((l) => !/^\s*\[[^\]]*\]\s*$/.test(l)).join(" "));
   const ouv = palavrasDe(ouvido);
+  // a prévia tem só o começo da música: compara só o trecho da letra do tamanho do que foi ouvido (+10%)
+  const esp = palavrasDe(letra.split("\n").filter((l) => !/^\s*\[[^\]]*\]\s*$/.test(l)).join(" ")).slice(0, Math.round(ouv.length * 1.1) + 2);
   const n = esp.length, m = ouv.length;
   const dp: number[][] = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
   const igual = (a: string, b: string) => a === b || (a.length >= 5 && b.length >= 5 && a.slice(0, a.length - 1) === b.slice(0, b.length - 1));
@@ -326,7 +327,7 @@ export function compararLetra(letra: string, ouvido: string) {
     if (igual(esp[i], ouv[j])) { achou[i] = true; ultimo = i; i++; j++; }
     else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++;
   }
-  const parte = esp.slice(0, ultimo + 1);
+  const parte = esp.slice(0, Math.max(ultimo + 1, Math.min(esp.length, ouv.length)));
   const faltando: string[] = [];
   parte.forEach((w, k) => { if (!achou[k] && w.length >= 3 && !faltando.includes(w)) faltando.push(w); });
   const conta = parte.filter((w) => w.length >= 3).length || 1;
