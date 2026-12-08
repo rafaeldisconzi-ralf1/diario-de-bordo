@@ -33,7 +33,8 @@ feito para caminhoneiro e família. **No ar desde 08/12/2026** em frete.trilhano
 
 ## Gasto (nada é gerado sem as chaves que o Rafael põe)
 - Cada prévia gasta 1 letra no Claude + 1 música no fal.ai, **mesmo que a pessoa não compre**.
-- Travas: no máximo **20 músicas automáticas por dia** (`MUSICA_LIMITE_DIA`), 3 por e-mail por dia, 5 quizzes por IP por hora.
+- Travas: no máximo **20 músicas automáticas por dia** (`MUSICA_LIMITE_DIA`), 3 por e-mail por dia, **20 quizzes por IP por hora**
+  (era 5; em 08/12 bloqueou a esposa do Rafael no mesmo Wi-Fi depois dos testes — casa e 4G dividem o mesmo IP).
   Passou disso → fila + aviso.
 - Supabase grátis: 1 GB de arquivos (~200 a 300 músicas). Olhar de vez em quando.
 

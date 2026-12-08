@@ -49,7 +49,7 @@ const bg = (p: Promise<unknown>) => EdgeRuntime.waitUntil(p.catch((e) => console
 const limpa = (s: unknown, n = 1500) => String(s ?? "").slice(0, n).replace(/[<>]/g, "").trim();
 const errMsg = (e: unknown) => String((e as Error)?.message || e).slice(0, 400);
 const brl = (v: number) => "R$ " + v.toFixed(2).replace(".", ",");
-const MUITO = "Muitas tentativas. Espere alguns minutos e tente de novo.";
+const MUITO = "Muitos pedidos saindo desta internet agora. Espere uns minutos e tente de novo, ou use os dados móveis.";
 
 // ---------- e-mail ----------
 async function mandar(to: string, assunto: string, texto: string) {
@@ -466,7 +466,7 @@ Deno.serve(async (req) => {
       q.email = limpa(d.email, 120).toLowerCase();
       for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "fbclid", "gclid"]) if (d[k]) q[k] = limpa(d[k], 200);
       if (!q.nome || q.historia.length < 20 || !EMAIL_RE.test(q.email)) return json({ erro: "Confira o nome, a história e o e-mail." }, 400);
-      if (!(await liberado(req, "musica", 5, 60))) return json({ erro: MUITO }, 429);
+      if (!(await liberado(req, "musica", 20, 60))) return json({ erro: MUITO }, 429);
       const { data, error } = await sb.from("musicas").insert({ quiz: q, etapa: ETAPAS[0], valor: PRECO() }).select("id").single();
       if (error) return json({ erro: "Não deu para salvar agora. Tente de novo." }, 500);
       bg(gerar(data.id, q).then(varrer));
