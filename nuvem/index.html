@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2b2e33">
-<meta name="app-version" content="nuvem-2026-12-03.2">
+<meta name="app-version" content="nuvem-2026-12-07.1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Diário de Bordo">
@@ -997,17 +997,22 @@ function avisoAcesso(){
 function atualizarSelo(){const el=document.getElementById('selo');if(!el)return;const n=pendentes();
   el.textContent=!SESS?'':!navigator.onLine?(n?`Sem internet · ${n} para enviar`:'Sem internet'):n?'Enviando…':'Tudo salvo na nuvem';
   el.className='selo '+(!navigator.onLine||n?'pend':'ok')}
+// veio do "Testar 7 dias grátis" da página de vendas: tela de começar, não de "Entrar"
+const NOVO=new URLSearchParams(location.search).has('novo');
 function telaLogin(){
   return loginEtapa==='email'?`<div class="login card">
-    <h2 style="margin:0">Entrar</h2>
-    <p class="muted" style="margin:0">Seus lançamentos ficam guardados na nuvem e não se perdem se trocar de celular.</p>
+    ${NOVO?`<h2 style="margin:0">Comece seu teste grátis</h2>
+    <p style="margin:0;font-size:19px">7 dias para usar o app, <b>sem cartão e sem Pix</b>. Digite seu e-mail: vamos mandar um código de 6 dígitos para ele.</p>`
+    :`<h2 style="margin:0">Entrar</h2>
+    <p class="muted" style="margin:0">Seus lançamentos ficam guardados na nuvem e não se perdem se trocar de celular.</p>`}
     <label class="f">Seu e-mail<input id="le" type="email" inputmode="email" autocomplete="email" autocapitalize="off" value="${esc(loginEmail)}" placeholder="voce@gmail.com"></label>
     <div class="err" id="lerr"></div>
-    <button class="btn full start" id="lok" style="min-height:72px;font-size:24px">Receber código</button>
+    <button class="btn full start" id="lok" style="min-height:72px;font-size:24px">${NOVO?'Começar meu teste':'Receber código'}</button>
+    ${NOVO?`<p class="muted" style="margin:0">Já tem conta? É só digitar o mesmo e-mail.</p>`:''}
     ${navigator.onLine?'':`<p class="muted" style="margin:0">Você está sem internet. Para entrar precisa de sinal só desta vez.</p>`}
   </div>`:`<div class="login card">
     <h2 style="margin:0">Confira seu e-mail</h2>
-    <p style="margin:0">Mandamos uma mensagem para <b>${esc(loginEmail)}</b>. Digite o código que veio nela, ou toque no link do e-mail.</p>
+    <p style="margin:0">Mandamos uma mensagem para <b>${esc(loginEmail)}</b>. Abra seu e-mail, copie o código de 6 dígitos e digite aqui. Ou toque no link do e-mail.</p>
     <label class="f">Código<input id="lc" inputmode="numeric" autocomplete="one-time-code" maxlength="8" style="font-size:30px;letter-spacing:.3em;text-align:center"></label>
     <div class="err" id="lerr"></div>
     <button class="btn full start" id="lok" style="min-height:72px;font-size:24px">Entrar</button>

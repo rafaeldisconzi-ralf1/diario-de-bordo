@@ -168,7 +168,7 @@ footer{padding-block:28px 40px;color:var(--apagado);font-size:17px;border-top:2p
 .garantia svg{animation:escudo 2.6s ease-in-out infinite}
 @keyframes escudo{50%{transform:scale(1.12)}}
 /* barra fixa embaixo no celular */
-.barra{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(22,24,27,.96);border-top:2px solid var(--linha);
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#16181b;border-top:2px solid var(--linha);
   padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
   display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .3s ease-out}
 .barra.mostra{transform:none}
@@ -251,6 +251,15 @@ footer{padding-block:28px 40px;color:var(--apagado);font-size:17px;border-top:2p
 .ia-nota{margin:14px 0 0;font-size:16px;color:var(--apagado)}
 .novo{display:inline-block;width:fit-content;align-self:flex-start;background:var(--placa);color:var(--placa-tinta);font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;border-radius:99px;margin-bottom:10px}
 @media (max-width:760px){.ia-cards{grid-template-columns:1fr}}
+.vermelho{color:#ff6b5a}
+.frete-ruim{background:var(--asfalto2);border:2px solid var(--linha);border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;gap:12px;max-width:560px}
+.fr-oferta{margin:0;font-size:21px}
+.fr-lin{display:flex;justify-content:space-between;gap:12px;font-size:19px;border-bottom:1px dashed var(--linha);padding-bottom:10px}
+.fr-lin b{white-space:nowrap}
+.fr-tot{border:0;padding:6px 0 0;font-family:var(--display);font-size:28px;font-weight:800}
+.fr-tot b{color:#ff6b5a}
+.fr-nota{margin:0;font-size:15px;color:var(--apagado)}
+.fr-fecho{margin:0;font-size:21px;max-width:560px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
 .chips span{background:var(--asfalto2);border:2px solid var(--linha);border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px}
 .oferta{margin:10px 0 0;font-size:15px;color:var(--apagado)}
@@ -281,8 +290,8 @@ fbq('init','2259208501675823');fbq('track','PageView');})();
     <div class="conta" aria-label="Frete, menos diesel, menos gastos, igual ao que sobrou">
       <span>Frete</span><span>− Diesel</span><span>− Gastos</span><span class="tot verde">= O que sobrou</span>
     </div>
-    <p class="chips"><span>🎤 Fale e o app anota</span><span>🤖 A IA diz se o frete compensa</span></p>
-    <a class="btn" id="btn-topo" href="/nuvem/" data-teste="1">Testar 7 dias grátis</a>
+    <p class="chips"><span>✋ Botões grandes</span><span>📶 Funciona sem internet</span><span>🎤 Fala e IA na assinatura</span></p>
+    <a class="btn" id="btn-topo" href="/nuvem/?novo=1" data-teste="1">Testar 7 dias grátis</a>
     <p class="oferta" id="oferta-topo"><b>Sem cartão · Sem Pix · Só o seu e-mail</b><br>Gostou? Depois são R$ 19,90 por mês.</p>
   </div>
 
@@ -305,6 +314,19 @@ fbq('init','2259208501675823');fbq('track','PageView');})();
 
 <div class="estrada" aria-hidden="true"><svg class="cam" viewBox="0 0 64 30" fill="currentColor"><rect x="0" y="2" width="38" height="20" rx="2" fill="#f2b705"/><path d="M40 8h12l8 8v6H40z"/><rect x="45" y="10" width="7" height="5" fill="#0e0f11"/><circle cx="10" cy="25" r="4.5" fill="#f4f3ee"/><circle cx="30" cy="25" r="4.5" fill="#f4f3ee"/><circle cx="52" cy="25" r="4.5" fill="#f4f3ee"/></svg></div>
 
+<section class="faixa bloco" id="conta-frete"><div class="miolo">
+  <h2>Frete bonito pode dar <span class="vermelho">prejuízo</span></h2>
+  <div class="frete-ruim surge">
+    <p class="fr-oferta">Ofereceram <b>R$ 6.000</b> por <b>1.000 km</b>. Parece bom.</p>
+    <div class="fr-lin"><span>Mas a volta é vazia</span><b>2.000 km rodados</b></div>
+    <div class="fr-lin"><span>Diesel, pedágio, pneu e o resto</span><b>R$ 3,53 por km</b></div>
+    <div class="fr-lin"><span>Custo da viagem</span><b>R$ 7.060</b></div>
+    <div class="fr-lin fr-tot"><span>Sobrou</span><b>−R$ 1.060</b></div>
+    <p class="fr-nota">Números de exemplo.</p>
+  </div>
+  <p class="fr-fecho">Um frete desses custa mais que <b>4 anos de app</b>. Com o Diário de Bordo você vê a conta <b>antes</b> de aceitar.</p>
+</div></section>
+
 <section class="faixa bloco" id="video" hidden><div class="miolo">
   <h2>Veja funcionando</h2>
   <div class="video" id="video-box"></div>
@@ -321,7 +343,7 @@ fbq('init','2259208501675823');fbq('track','PageView');})();
 </div></section>
 
 <section class="faixa bloco" id="ia"><div class="miolo">
-  <span class="novo">Novidade</span>
+  <span class="novo">Vem na assinatura</span>
   <h2>Agora o app <span class="amarelo">escuta</span> e <span class="amarelo">responde</span></h2>
   <p class="so-assina"><b>A IA vem com a assinatura</b> (não faz parte do teste grátis).</p>
   <div class="ia-cards">
@@ -375,7 +397,7 @@ fbq('init','2259208501675823');fbq('track','PageView');})();
 <section class="faixa bloco" id="preco"><div class="miolo">
   <h2>Menos de <span class="amarelo">1 real</span> por dia</h2>
   <p class="comece"><b>Comece com 7 dias grátis.</b> Gostou? Escolha um plano.</p>
-  <a class="btn btn2" href="/nuvem/" data-teste="1">Testar grátis primeiro</a>
+  <a class="btn btn2" href="/nuvem/?novo=1" data-teste="1">Testar grátis primeiro</a>
   <div class="planos">
     <div class="plano surge">
       <span class="nome">Mensal</span>
@@ -417,7 +439,7 @@ fbq('init','2259208501675823');fbq('track','PageView');})();
 
 <section class="faixa bloco fim"><div class="miolo">
   <h2>Saiba quanto sobrou da próxima viagem</h2>
-  <a class="btn" href="/nuvem/" data-teste="1">Testar 7 dias grátis</a>
+  <a class="btn" href="/nuvem/?novo=1" data-teste="1">Testar 7 dias grátis</a>
   <p class="oferta">Sem cartão · Sem Pix · Só o seu e-mail</p>
 </div></section>
 </main>
@@ -426,7 +448,7 @@ fbq('init','2259208501675823');fbq('track','PageView');})();
 <div class="fundo" id="pix" hidden role="dialog" aria-modal="true" aria-labelledby="pix-titulo">
  <div class="janela" id="pix-janela"></div>
 </div>
-<div class="barra" id="barra" aria-hidden="true"><span class="preco" id="barra-preco">R$ 19,90<small>por mês</small></span><a class="btn" href="/nuvem/" data-teste="1" tabindex="-1">Testar grátis</a></div>
+<div class="barra" id="barra" aria-hidden="true"><span class="preco" id="barra-preco">R$ 19,90<small>por mês</small></span><a class="btn" href="/nuvem/?novo=1" data-teste="1" tabindex="-1">Testar grátis</a></div>
 
 <footer class="faixa" style="padding-bottom:110px">Diário de Bordo · <a href="/nuvem/" style="color:inherit">Já sou cliente</a></footer>
 

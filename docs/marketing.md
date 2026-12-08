@@ -181,4 +181,6 @@ Pasta `marketing/videos/v40-anuncios/` (roteiros, `gerar.py`, vozes, `out/*.mp4`
 - Documento: https://claude.ai/artifact/8utC45mU11trxSDJNTwfkQ · prompt para repetir: `marketing/prompts/analise-pagina-vendas.md`.
 - Notas: página 7,3 · estrutura 7,1 · oferta 7,0 · Meta Ads 7,0 · geral 7,1. Sem vídeo de vendas.
 - Funil 10/11–07/12: 636 visitas (583 de anúncio) → 60 viram o preço (9%) → 41 tocaram em Assinar → 11 tentaram pagar → 3 pagaram. Teste grátis ainda sem tráfego (3 visitas desde 03/12).
-- 3 mudanças sugeridas (esperando ok do Rafael): tela "Comece seu teste grátis" no lugar de "Entrar" (`/nuvem/?novo=1`); topo sem prometer a IA no teste; bloco com a conta do frete ruim (−R$ 1.060) contra R$ 19,90.
+- 3 mudanças FEITAS em 07/12 (ok do Rafael): tela "Comece seu teste grátis" no lugar de "Entrar" (`/nuvem/?novo=1`); topo sem prometer a IA no teste; bloco com a conta do frete ruim (−R$ 1.060) contra R$ 19,90.
+- Feito em 07/12: botões "Testar" levam a `/nuvem/?novo=1` (tela "Comece seu teste grátis" / "Começar meu teste"); selos do topo agora "Botões grandes", "Funciona sem internet", "Fala e IA na assinatura"; etiqueta da seção da IA "Vem na assinatura"; bloco novo "Frete bonito pode dar prejuízo" (R$ 6.000 / 1.000 km, volta vazia, R$ 3,53/km → −R$ 1.060, "Números de exemplo") logo depois do topo; barra de baixo sem transparência.
+- Medir: tocaram em Testar (painel) x contas novas. O painel ainda não mostra "Testar" separado; ver `eventos` tipo `teste`.
