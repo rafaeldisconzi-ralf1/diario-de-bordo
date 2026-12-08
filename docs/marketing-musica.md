@@ -116,3 +116,13 @@ Música e imagens criadas com IA — exemplo.
 2. Linha "Música e imagens criadas com IA — exemplo." no fim de cada texto: **feito** nos textos acima. Rótulo de IA no editor: só aparece depois da mídia (passo Aprimoramentos) — conferir ao subir o vídeo.
 3. Nada de falar do atributo da pessoa: M01 trocou "Você espera em casa" por "Quem ama espera em casa"; M03 trocou "Música personalizada para caminhoneiro: você responde…" por "Pra presentear quem vive na estrada: responda…". M02 já estava ok.
 4. Público aberto: 25–60, Brasil, todos os gêneros, interesses só como sugestão Advantage+: **feito**.
+
+## Anúncios no ar (08/12/2026, 18h48)
+- Campanha "Música - Teste Canção da Estrada - dez/26" (Vendas, R$ 20/dia), conjunto "Família de caminhoneiro 25-60". Publicada pelo Rafael em 08/12; 8 anúncios em análise da Meta.
+- **M01, M02, M03:** imagens/vídeos de exemplo (textos acima).
+- **R1 a R5:** as 5 reações que o Rafael gravou e editou (cortadas em ~45 s + 4 s de tela final, 1080x1920). Arquivos em Downloads\anuncios\ (Reacao-1..5-final.mp4) e `Textos-dos-anuncios.txt`.
+- Texto das reações: "Ele ouviu a música feita com a história dele. Olha a reação. / Responda 8 perguntas, ouça a prévia grátis e só pague se gostar. / R$ 14,90 só até 24/12. Depois R$ 24,90. / Reação a uma música personalizada feita com IA." Título "Uma música feita com a história dele"; descrição "Prévia grátis. Pix ou cartão."; botão "Saiba mais"; aprimoramentos da Meta desligados.
+- **Regra:** nas reações, sempre dizer "reação a uma música personalizada feita com IA". Nunca dizer que são clientes da Canção da Estrada.
+- Os vídeos mostram a marca antiga "Músicas Personalizada / Melodya" (empresa antiga do Rafael, ok para ele).
+- Saldo: a tela de cobrança mostrava R$ 0,00 às 18h45; o Rafael disse que colocou saldo. Conferir se entrou.
+- **Próximo passo:** em 1–2 dias ver vendas, custo por compra e se algum anúncio foi recusado. Preço sobe para R$ 24,90 em 24/12 (trocar o texto dos anúncios).

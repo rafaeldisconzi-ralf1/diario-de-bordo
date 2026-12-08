@@ -42,4 +42,5 @@ Público: motoristas e donos de caminhão com pouca familiaridade com tecnologia
 - **Teste grátis de 7 dias desde 03/12/2026** (sem cartão; a IA é só para quem paga). Instruções para página de vendas,
   Instagram/Facebook e anúncios: `marketing/briefings/2026-12-03-teste-gratis.md`.
 - **Música com IA (/musica, "Canção da Estrada")** **no ar desde 08/12/2026** (frete.trilhanova.shop/musica, R$ 14,90). Compra real por Pix testada em 08/12 (entregue em 2 s). Marketing: agente `marketing-musica`. Ver `docs/musica.md`.
+- **Anúncios da música publicados em 08/12/2026** (8 anúncios: M01–M03 + 5 reações, R$ 20/dia, em análise da Meta). Ver `docs/marketing-musica.md`.
 - Falta: compra de teste com cartão, testar notificações num celular, liberar a conta do pai, vídeo real com o pai. Depoimentos (4 prints) já na página de vendas.
