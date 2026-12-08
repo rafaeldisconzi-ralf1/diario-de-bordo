@@ -106,7 +106,7 @@
     try { localStorage.setItem('musica-quiz', JSON.stringify(d)); } catch (e) {}
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'fbclid', 'gclid'].forEach(function (k) { if (q.get(k)) d[k] = q.get(k); });
     post('quiz', d).then(function (j) {
-      px('Lead');
+      px('Lead', { content_name: 'quiz musica' });
       comecar(j.id, d.nome);
     }).catch(function (e) {
       erro.textContent = e.message && e.message !== 'erro' ? e.message : 'Algo deu errado. Tente de novo.';
@@ -316,7 +316,10 @@
   var ST = 'https://kmaldmypdvapihsxpfmz.supabase.co/storage/v1/object/public/musicas/previa/';
   // Exemplos: só músicas que o Rafael ouviu e aprovou (sem palavra mal pronunciada). Vazio = seção escondida.
   var EXEMPLOS = [
-];
+    { ic: '💛', titulo: 'O Caminho de Volta', sub: 'Sertanejo · do caminhoneiro para a esposa', mp3: ST + '2333bf70-f070-411b-8c57-888fb28f8897.mp3' },
+    { ic: '🏠', titulo: 'Pai chegando em casa', sub: 'Sertanejo · do pai para os filhos', mp3: ST + 'c0c2d9ea-a62e-40d1-875f-86d18811a995.mp3' },
+    { ic: '🙌', titulo: 'Obrigado, Pai', sub: 'Gospel · da filha para o pai caminhoneiro', mp3: ST + '27f96d04-a93d-4130-8f4f-f1af3517be18.mp3' }
+  ];
   var exAudio = null, exAtual = null;
   if (!EXEMPLOS.length) { var sx = $('#exemplos'), bx = $('.ouvir-ex'); if (sx) sx.hidden = true; if (bx) bx.hidden = true; }
   var lista = $('#ex-lista');

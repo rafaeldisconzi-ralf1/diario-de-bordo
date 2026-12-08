@@ -90,6 +90,8 @@ O Rafael notou palavras mal pronunciadas. A IA de música lê o texto ao pé da 
 - 08/12 (regra do Rafael): "boleia" (e churrasco) **só se o cliente escrever na história** (`proibidasPara()`); senão a letra é refeita.
 - 08/12: os 4 exemplos antigos tinham palavras erradas (BR 116, bolêia…) → **tirados da página**. `EXEMPLOS` em `musica.js` fica vazio
   (seção e botão "Ouvir exemplos" escondidos) até o Rafael aprovar músicas novas de ouvido (`musica/ouvir-testes.html`).
+- 08/12 12h41: Rafael aprovou as 3 músicas do pack v2 → viraram os exemplos da página. **Pixel do Meta** (2259208501675823, o mesmo do app)
+  colocado em /musica: PageView, Lead (quiz enviado), InitiateCheckout (tocou em pagar), Purchase (aprovado, R$ 14,90).
 
 ## "Ouvido" da IA (08/12/2026, pedido do Rafael: "pesquise algo para você poder OUVIR")
 - Sem skill pronta; os sites dos modelos (Hugging Face, OpenAI) são bloqueados no servidor do Claude.

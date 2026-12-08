@@ -20,9 +20,9 @@ Só entra aqui o que ele ouviu e aprovou.
 
 | Música | Estilo | Link da prévia | Aprovada em |
 |---|---|---|---|
-| "O Caminho de Volta" (para a esposa) — ouvido 97 | sertanejo romântico | previa/2333bf70-f070-411b-8c57-888fb28f8897.mp3 | aguardando o Rafael ouvir (usada no M01) |
-| "Obrigado, Pai" (gospel, voz feminina) — ouvido 100 | gospel | previa/27f96d04-a93d-4130-8f4f-f1af3517be18.mp3 | aguardando o Rafael ouvir (usada no M03) |
-| Pai chegando para os filhos (sertanejo) — ouvido 98 | sertanejo | previa/c0c2d9ea-a62e-40d1-875f-86d18811a995.mp3 | aguardando o Rafael ouvir (usada no M02) |
+| "O Caminho de Volta" (para a esposa) — ouvido 97 | sertanejo romântico | previa/2333bf70-f070-411b-8c57-888fb28f8897.mp3 | **aprovada 08/12** (M01) |
+| "Obrigado, Pai" (gospel, voz feminina) — ouvido 100 | gospel | previa/27f96d04-a93d-4130-8f4f-f1af3517be18.mp3 | **aprovada 08/12** (M03) |
+| Pai chegando para os filhos (sertanejo) — ouvido 98 | sertanejo | previa/c0c2d9ea-a62e-40d1-875f-86d18811a995.mp3 | **aprovada 08/12** (M02) |
 
 ## Registro de criativos
 | Id | Data | Gancho | Imagem | Música de fundo | Status |
