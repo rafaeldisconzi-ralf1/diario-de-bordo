@@ -14,7 +14,7 @@
 // Segredos (Supabase -> Edge Functions -> Secrets; nunca no código):
 //   já existem: MP_ACCESS_TOKEN, SMTP_PASS
 //   novos:      ANTHROPIC_API_KEY (letra), FAL_KEY (música)
-// Opcionais: MUSICA_PRECO (padrão 49.90), MUSICA_LIMITE_DIA (padrão 20 músicas automáticas por dia),
+// Opcionais: MUSICA_PRECO (padrão 14.90), MUSICA_LIMITE_DIA (padrão 20 músicas automáticas por dia),
 //            MUSICA_PROVEDOR (minimax|ace, padrão minimax), LYRICS_MODEL, MUSICA_AVISO (e-mail que recebe avisos)
 // "Verify JWT" desligado (igual às outras funções).
 import { createClient } from "jsr:@supabase/supabase-js@2";
@@ -26,7 +26,7 @@ const SITE = "https://frete.trilhanova.shop/musica/";
 const MARCA = "Canção da Estrada";
 const DE = "nao-responda@trilhanova.shop";
 const AVISO = () => Deno.env.get("MUSICA_AVISO") || "rafaeldisconzi@gmail.com";
-const PRECO = () => Math.max(5, Number(Deno.env.get("MUSICA_PRECO") || "49.90") || 49.9);
+const PRECO = () => Math.max(5, Number(Deno.env.get("MUSICA_PRECO") || "14.90") || 14.9);
 const LIMITE_DIA = () => Number(Deno.env.get("MUSICA_LIMITE_DIA") || "20") || 20;
 
 const CORS = {

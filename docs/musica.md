@@ -9,7 +9,7 @@ feito para caminhoneiro e família. Começou em 08/12/2026. **Ainda não está n
   - endereço **frete.trilhanova.shop/musica** (pasta `musica/` deste repositório);
   - pagamento **Mercado Pago** (Pix e cartão até 3x), igual ao app, pagamento único;
   - servidor: **função nova `musica`** no Supabase do Diário de Bordo. O Heartnote não foi mexido.
-- Nome "Canção da Estrada" e preço **R$ 49,90** (o mesmo do Heartnote em PT) são provisórios.
+- Nome "Canção da Estrada" e preço **R$ 14,90** (decidido pelo Rafael em 08/12/2026; nome ainda provisório).
 
 ## Arquivos
 | Arquivo | O que é |
