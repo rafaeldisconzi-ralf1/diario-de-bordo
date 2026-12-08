@@ -120,20 +120,25 @@ const CLIMA: Record<string, string> = {
 // Palavras que a IA de música já pronunciou errado (Rafael ouviu em 08/12/2026). A letra não pode ter nenhuma delas.
 const PROIBIDAS = ["boleia", "boleias", "churrasco", "churrascos", "churrasquinho"];
 // O que pode sair errado no canto: algarismos, siglas/letras soltas, palavras proibidas.
-export function riscosDaLetra(letra: string): string[] {
+// Palavra da lista só pode aparecer se o próprio cliente escreveu ela na história (pedido do Rafael, 08/12/2026).
+export function proibidasPara(historia: string): string[] {
+  const h = String(historia || "").toLowerCase();
+  return PROIBIDAS.filter((w) => !new RegExp("\\b" + w + "\\b").test(h));
+}
+export function riscosDaLetra(letra: string, proibidas: string[] = PROIBIDAS): string[] {
   const r: string[] = [];
   const texto = letra.split("\n").filter((l) => !/^\s*\[[^\]]*\]\s*$/.test(l)).join("\n");
   if (/\d/.test(texto)) r.push("números");
   const siglas = texto.match(/\b[A-Z]{2,5}\b/g);
   if (siglas) r.push("siglas " + [...new Set(siglas)].join(" "));
-  for (const w of PROIBIDAS) if (new RegExp("\\b" + w + "\\b", "i").test(texto)) r.push(w);
+  for (const w of proibidas) if (new RegExp("\\b" + w + "\\b", "i").test(texto)) r.push(w);
   return r;
 }
 async function escreverLetra(q: any): Promise<{ titulo: string; letra: string }> {
   let ultimo: { titulo: string; letra: string } | null = null, riscos: string[] = [];
   for (let tentativa = 0; tentativa < 3; tentativa++) {
     ultimo = await escreverLetraUmaVez(q, riscos);
-    riscos = riscosDaLetra(ultimo.letra);
+    riscos = riscosDaLetra(ultimo.letra, proibidasPara(q.historia));
     if (!riscos.length) return ultimo;
     console.log("letra com riscos, refazendo:", riscos.join(", "));
   }
@@ -153,7 +158,7 @@ SINGABILITY (very important: the singing AI mispronounces numbers and codes, and
 - No abbreviations, acronyms or single letters. Truck brands are fine written normally (Scania, Volvo, Mercedes), but never with a model number.
 - No English or foreign words, no emojis, no symbols (&, %, /, +).
 - Prefer common, everyday words that are easy to sing; avoid rare words and tongue twisters. Keep correct accents (você, coração, saudade).
-- NEVER use these words, the singing AI mispronounces them: ${PROIBIDAS.join(", ")}. Use other words (cabine, volante, almoço de domingo, a festa em casa).
+${proibidasPara(q.historia).length ? `- NEVER use these words, the singing AI mispronounces them: ${proibidasPara(q.historia).join(", ")}. Use other words (cabine, volante, almoço de domingo, a festa em casa).` : ""}
 Plain text only, no commentary.${riscosAntes.length ? `\nYOUR PREVIOUS DRAFT WAS REJECTED because it had: ${riscosAntes.join(", ")}. Rewrite it without any of that.` : ""}`;
   const r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",

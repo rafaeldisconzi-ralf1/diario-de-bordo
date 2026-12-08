@@ -87,6 +87,10 @@ O Rafael notou palavras mal pronunciadas. A IA de música lê o texto ao pé da 
 - 08/12 (3ª rodada): `PROIBIDAS` (boleia, churrasco…) e `riscosDaLetra()`: se a letra vier com número, sigla ou palavra proibida,
   o servidor pede de novo à IA (até 3 vezes). O pedido à IA não sugere mais "boleia" nem "BR".
 
+- 08/12 (regra do Rafael): "boleia" (e churrasco) **só se o cliente escrever na história** (`proibidasPara()`); senão a letra é refeita.
+- 08/12: os 4 exemplos antigos tinham palavras erradas (BR 116, bolêia…) → **tirados da página**. `EXEMPLOS` em `musica.js` fica vazio
+  (seção e botão "Ouvir exemplos" escondidos) até o Rafael aprovar músicas novas de ouvido (`musica/ouvir-testes.html`).
+
 ## Pendências / ideias
 - Nome definitivo e preço. Promoção de Natal?
 - E-mail de contato para suporte e reembolso.

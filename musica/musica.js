@@ -314,13 +314,11 @@
 
   // ================= EXEMPLOS =================
   var ST = 'https://kmaldmypdvapihsxpfmz.supabase.co/storage/v1/object/public/musicas/previa/';
+  // Exemplos: só músicas que o Rafael ouviu e aprovou (sem palavra mal pronunciada). Vazio = seção escondida.
   var EXEMPLOS = [
-    { ic: '🤠', titulo: 'Boa Noite às Nove', sub: 'Modão · do caminhoneiro para a esposa', mp3: ST + '5a1978b8-d462-4fbd-9da3-9e74fe5218e0.mp3' },
-    { ic: '🎄', titulo: 'Pedrinha pra Luísa', sub: 'Sertanejo · do pai para os filhos, no Natal', mp3: ST + 'c1a6631d-74c1-4117-9851-b30b2efa38d4.mp3' },
-    { ic: '🙌', titulo: 'Obrigada, Seu Antônio', sub: 'Gospel · da filha para o pai caminhoneiro', mp3: ST + 'e848bf1d-56c5-4288-9b2d-1c97ec10818a.mp3' },
-    { ic: '🤘', titulo: 'Zé da Boleia Chegou', sub: 'Rock de estrada · a história do próprio motorista', mp3: ST + '06f22014-1120-484b-8924-1cc54aac3a24.mp3' }
-  ];
+];
   var exAudio = null, exAtual = null;
+  if (!EXEMPLOS.length) { var sx = $('#exemplos'), bx = $('.ouvir-ex'); if (sx) sx.hidden = true; if (bx) bx.hidden = true; }
   var lista = $('#ex-lista');
   EXEMPLOS.forEach(function (e, i) {
     var d = document.createElement('div'); d.className = 'ex';
