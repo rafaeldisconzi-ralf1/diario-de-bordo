@@ -20,7 +20,9 @@ Só entra aqui o que ele ouviu e aprovou.
 
 | Música | Estilo | Link da prévia | Aprovada em |
 |---|---|---|---|
-| — | — | — | nenhuma ainda (M01–M03 usam música provisória) |
+| "O Caminho de Volta" (para a esposa) — ouvido 97 | sertanejo romântico | previa/2333bf70-f070-411b-8c57-888fb28f8897.mp3 | aguardando o Rafael ouvir (usada no M01) |
+| "Obrigado, Pai" (gospel, voz feminina) — ouvido 100 | gospel | previa/27f96d04-a93d-4130-8f4f-f1af3517be18.mp3 | aguardando o Rafael ouvir (usada no M03) |
+| Pai chegando para os filhos (sertanejo) — ouvido 98 | sertanejo | previa/c0c2d9ea-a62e-40d1-875f-86d18811a995.mp3 | aguardando o Rafael ouvir (usada no M02) |
 
 ## Registro de criativos
 | Id | Data | Gancho | Imagem | Música de fundo | Status |
@@ -37,3 +39,9 @@ Arquivos: `marketing/musica/criativos/2026-12-08/` — `M0x.png` (1080x1920), `M
 - M01: a imagem do ChatGPT tinha uma "perna a mais" atrás do casal; foi apagada no PIL (fica uma sombra leve entre as pernas).
 - Como as imagens/músicas vieram do navegador para o workspace: captura de tela sem perda (zoom do Claude in Chrome)
   da imagem em tamanho real, em 2 partes coladas; as prévias vieram codificadas em pixels e conferidas por SHA-256.
+
+## 08/12/2026 — pack corrigido (v2)
+- M01, M02, M03 refeitos com música limpa (sem número, sigla, boleia; nota do ouvido 97–100), 15 s do trecho mais forte, fade.
+- Montados **no Chrome do Rafael** (canvas + MediaRecorder, MP4 H.264) e salvos na pasta Downloads dele como
+  `Cancao-da-Estrada-M01.mp4` etc. (o servidor do Claude não alcança o Supabase para baixar o áudio).
+- Imagens e textos iguais ao lote 1 (`marketing/musica/criativos/2026-12-08/`).
