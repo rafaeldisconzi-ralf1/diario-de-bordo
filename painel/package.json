@@ -1,0 +1,3 @@
+{ "name": "painel-tracking", "private": true, "version": "1.0.0",
+  "scripts": { "dev": "wrangler dev --local --test-scheduled", "test": "node test/simular.mjs" },
+  "devDependencies": { "wrangler": "^4.0.0" } }

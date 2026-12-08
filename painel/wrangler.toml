@@ -1,0 +1,20 @@
+name = "painel-tracking"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Cron a cada 15 minutos
+[triggers]
+crons = ["*/15 * * * *"]
+
+# Banco D1: sem database_id, o Cloudflare cria o banco sozinho no primeiro deploy.
+[[d1_databases]]
+binding = "DB"
+database_name = "painel-tracking"
+
+[vars]
+PIXEL_ID = "2259208501675823"
+META_ACCOUNT = "1143873108021402"
+SITE_ORIGINS = "https://frete.trilhanova.shop"
+FX_FALLBACK = "5.5"
+# Segredos (NUNCA aqui): PANEL_KEY, WEBHOOK_KEY, META_TOKEN
+# Coloque em Cloudflare → Worker → Settings → Variables and Secrets.
