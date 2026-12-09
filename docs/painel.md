@@ -16,4 +16,9 @@ Entrada do painel: `?k=<PANEL_KEY>` (sem chave = 404). Chaves só nos Secrets do
 - Falta: `META_TOKEN` (ler gastos). O Meta exige um app no portfólio para gerar token de usuário do sistema:
   criar app grátis, adicioná-lo ao portfólio, dar à conta de anúncios acesso de leitura ao usuário do sistema e gerar token (ads_read).
 - Ainda não testado com compra real depois da publicação das funções.
-- Fases 2 (painel/abas) e 3 (alertas, regras, mapa de calor, jornada): não iniciadas.
+## Fase 2 (feita em 08/12/2026 à noite, branch `painel`, `src/painel.js`)
+- Abas: Geral (frase do copiloto, KPIs, caminho do cliente), Ofertas, Tráfego (por anúncio + veredito), Financeiro, Tracking, Testes, Config.
+- Períodos: Hoje, Ontem, 7 dias, 30 dias (horário de Brasília). Abrir: `https://painel-tracking.rafaeldisconzi.workers.dev/?k=<PANEL_KEY>` (1ª vez; depois o cookie vale 1 ano).
+- O rótulo do link (M01, R1…) é ligado ao anúncio pelo nome em `meta_entities` (precisa do META_TOKEN); sem ele, aparece o próprio rótulo/número.
+- Ainda não visto com dados reais (só teste local com dados inventados).
+- Fase 3 (alertas, regras automáticas, mapa de calor, jornada do cliente): não iniciada.
