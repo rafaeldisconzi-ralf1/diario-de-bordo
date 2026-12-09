@@ -12,7 +12,8 @@ const SETE_DIAS = 7 * 86400;
 // enviado pelas funções do Supabase. Nunca recebe CPF nem endereço (e se vier, é ignorado).
 export async function webhook(req, env) {
   const url = new URL(req.url);
-  if (!igual(url.searchParams.get("k"), env.WEBHOOK_KEY)) return null; // 404
+  const chave = req.headers.get("x-webhook-key") || url.searchParams.get("k");
+  if (!igual(chave, env.WEBHOOK_KEY)) return null; // 404
   let corpo;
   try { corpo = await req.json(); } catch { return json({ erro: "json" }, 400); }
   const p = corpo.p || {}, x = corpo.extra || {};
@@ -125,7 +126,7 @@ export async function evento(req, env, ctx) {
     .bind(t, vid, nome, eid, limpa(b.path, 200), bot).run();
 
   // Robô: não manda ao Meta (a página abre normal para ele).
-  if (!bot) ctx.waitUntil(enviarCapi(env, { nome, eid, vid, ua, ip, fbc, fbp, pais, regiao, url: limpa(b.url, 500), t, rowid: ins.meta && ins.meta.last_row_id }));
+  if (!bot) ctx.waitUntil(enviarCapi(env, { nome, eid, vid, ua, ip, fbc, fbp, pais, regiao, url: limpa(b.url, 500), t, rowid: ins.meta && ins.meta.last_row_id, valor: Number(b.value) > 0 && Number(b.value) < 100000 ? Number(b.value) : null }));
   return json({ ok: true, bot: !!bot }, 200, cors);
 }
 
@@ -138,7 +139,7 @@ async function enviarCapi(env, d) {
     if (d.regiao) user.st = [await sha256(d.regiao)];
     const r = await fetch(`https://graph.facebook.com/v21.0/${env.PIXEL_ID}/events?access_token=${encodeURIComponent(env.META_TOKEN)}`, {
       method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ data: [{ event_name: d.nome, event_time: d.t, event_id: d.eid, event_source_url: d.url, action_source: "website", user_data: user }] }),
+      body: JSON.stringify({ data: [{ event_name: d.nome, event_time: d.t, event_id: d.eid, event_source_url: d.url, action_source: "website", user_data: user, ...(d.valor ? { custom_data: { value: d.valor, currency: "BRL" } } : {}) }] }),
     });
     ok = r.ok ? 1 : 0;
     if (!r.ok) err = String(await r.text()).replace(/access_token=[^&"\s]+/g, "").slice(0, 300);
@@ -163,14 +164,15 @@ var utm={};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].f
 // Pixel do Meta com external_id
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
 fbq("init",PIX,{external_id:vid});
-function send(ev){
+function send(ev,val){
  var eid=rid();
- try{fbq("track",ev,{},{eventID:eid})}catch(e){}
- var b=JSON.stringify({vid:vid,ev:ev,eid:eid,url:location.href.split("#")[0],path:location.pathname,fbc:rd("_fbc"),fbp:rd("_fbp"),fbclid:fbclid||"",
+ var cd=val>0?{value:val,currency:"BRL"}:{};
+ try{fbq("track",ev,cd,{eventID:eid})}catch(e){}
+ var b=JSON.stringify({vid:vid,ev:ev,eid:eid,value:val>0?val:0,url:location.href.split("#")[0],path:location.pathname,fbc:rd("_fbc"),fbp:rd("_fbp"),fbclid:fbclid||"",
   utm_source:utm.utm_source,utm_medium:utm.utm_medium,utm_campaign:utm.utm_campaign,utm_content:utm.utm_content,utm_term:utm.utm_term});
  try{fetch(EV,{method:"POST",body:b,keepalive:true,credentials:"omit",headers:{"content-type":"text/plain"}}).catch(function(){})}catch(e){}
 }
-window.__trk={vid:vid,send:send,get:function(){return{vid:vid,fbc:rd("_fbc"),fbp:rd("_fbp"),fbclid:fbclid||"",utm:utm}}};
+window.__trk={vid:vid,send:send,get:function(){return{vid:vid,fbc:rd("_fbc"),fbp:rd("_fbp"),fbclid:fbclid||"",utm_source:utm.utm_source||"",utm_medium:utm.utm_medium||"",utm_campaign:utm.utm_campaign||"",utm_content:utm.utm_content||"",utm_term:utm.utm_term||""}}};
 // o _fbp é criado pelo pixel um instante depois do primeiro fbq
 setTimeout(function(){send("PageView")},400);
 }catch(e){}
