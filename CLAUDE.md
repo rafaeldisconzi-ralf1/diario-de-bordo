@@ -20,6 +20,7 @@ Público: motoristas e donos de caminhão com pouca familiaridade com tecnologia
 - `docs/musica.md` — produto novo "Canção da Estrada": música personalizada com IA em /musica (estrutura do Heartnote)
 - `docs/painel.md` — painel de tracking de vendas e anúncios (Cloudflare Worker, branch `painel`)
 - `docs/marketing-musica.md` — marketing e anúncios da música. Agente responsável: `.claude/agents/marketing-musica.md`
+- `docs/meta-ads.md` — manual de Meta Ads (ABO, CBO, lances, diagnóstico)
 - Conversas do Project: uma por assunto. Finanças e Mercado Pago têm conversa própria (ver `docs/financas.md`).
 - Documento vivo "Diário de Bordo: onde paramos": https://claude.ai/artifact/8AwH8QNM59JcqFtv26xUGq
 
