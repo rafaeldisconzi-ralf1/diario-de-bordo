@@ -1,6 +1,7 @@
 import { naoAchou, json, igual, cookie } from "./util.js";
 import { webhook, evento, script } from "./collect.js";
 import { rodar } from "./cron.js";
+import { pagina } from "./painel.js";
 import { SCHEMA } from "./schema.js";
 
 let pronto = false;
@@ -37,8 +38,9 @@ export default {
           "set-cookie": `pk=${encodeURIComponent(env.PANEL_KEY)}; Max-Age=31536000; Path=/; HttpOnly; Secure; SameSite=Lax`,
         } });
       }
-      if (p === "/api/rodar") { await rodar(env); return json({ ok: true }); }
-      return new Response("Painel em construção (fase 2).", { headers: { "content-type": "text/plain; charset=utf-8" } });
+      if (p === "/api/rodar") { await rodar(env); return new Response(null, { status: 302, headers: { location: "/?a=testes", "cache-control": "no-store" } }); }
+      if (p === "/") return await pagina(env, url);
+      return naoAchou();
     } catch (e) {
       return json({ erro: String(e && e.message || e).slice(0, 200) }, 500);
     }
