@@ -469,6 +469,24 @@ async function gerar(id: string, q: any) {
 }
 
 // ---------- Mercado Pago ----------
+// ---- Painel de tracking (Cloudflare). Só avisa se PAINEL_URL e PAINEL_KEY existirem nos Secrets. Nunca trava o pagamento.
+const PAINEL_URL = Deno.env.get("PAINEL_URL"), PAINEL_KEY = Deno.env.get("PAINEL_KEY");
+const TRK_CAMPOS = ["vid", "fbc", "fbp", "fbclid", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+function trkMeta(o: any) { const m: Record<string, string> = {}; for (const k of TRK_CAMPOS) if (o && o[k]) m[k] = String(o[k]).slice(0, 300); return m; }
+async function painel(p: any, produto: string) {
+  if (!PAINEL_URL || !PAINEL_KEY || !p || !p.id) return;
+  try {
+    await fetch(`${PAINEL_URL}/api/mp`, {
+      method: "POST", headers: { "content-type": "application/json", "x-webhook-key": PAINEL_KEY },
+      body: JSON.stringify({
+        p: { id: p.id, status: p.status, transaction_amount: p.transaction_amount, payment_type_id: p.payment_type_id, payment_method_id: p.payment_method_id,
+          transaction_details: { net_received_amount: p.transaction_details?.net_received_amount }, payer: { email: p.payer?.email } },
+        extra: { product: produto, ...(p.metadata || {}) },
+      }),
+    });
+  } catch (_) { /* o painel é extra: erro aqui não pode atrapalhar a venda */ }
+}
+
 async function mp(path: string, init: RequestInit = {}) {
   const token = Deno.env.get("MP_ACCESS_TOKEN");
   if (!token) throw new Error("MP_ACCESS_TOKEN não configurado");
@@ -487,6 +505,7 @@ async function conferirPagamento(pagamentoId: string): Promise<{ status: string;
   const p = await mp(`/v1/payments/${pagamentoId}`);
   const [tipo, id] = String(p.external_reference || "").split("|");
   if (tipo !== "musica" || !ID_RE.test(id || "")) return { status: "outro" };
+  bg(painel(p, "musica"));
   if (p.status !== "approved") return { status: String(p.status), id };
   const { data: row } = await sb.from("musicas").select("quiz,titulo,letra,completa_url,pago_em,valor").eq("id", id).maybeSingle();
   if (!row) return { status: "desconhecida", id };
@@ -539,7 +558,7 @@ Deno.serve(async (req) => {
       q.nome = limpa(d.nome, 40);
       q.historia = limpa(d.historia, 1500);
       q.email = limpa(d.email, 120).toLowerCase();
-      for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "fbclid", "gclid"]) if (d[k]) q[k] = limpa(d[k], 200);
+      for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid", "vid", "fbc", "fbp"]) if (d[k]) q[k] = limpa(d[k], 300);
       if (!q.nome || q.historia.length < 20 || !EMAIL_RE.test(q.email)) return json({ erro: "Confira o nome, a história e o e-mail." }, 400);
       if (!(await liberado(req, "musica", 20, 60))) return json({ erro: MUITO }, 429);
       const { data, error } = await sb.from("musicas").insert({ quiz: q, etapa: ETAPAS[0], valor: PRECO() }).select("id").single();
@@ -584,7 +603,7 @@ Deno.serve(async (req) => {
           body: JSON.stringify({
             items: [{ title: nome, quantity: 1, unit_price: valor, currency_id: "BRL" }],
             payer: { email },
-            external_reference: `musica|${id}`,
+            external_reference: `musica|${id}`, metadata: trkMeta(q),
             notification_url: `${SB_URL}/functions/v1/musica/mp`,
             back_urls: { success: volta, pending: volta, failure: volta },
             auto_return: "approved",
@@ -600,10 +619,11 @@ Deno.serve(async (req) => {
         headers: { "X-Idempotency-Key": crypto.randomUUID() },
         body: JSON.stringify({
           transaction_amount: valor, description: nome, payment_method_id: "pix", payer: { email },
-          external_reference: `musica|${id}`, notification_url: `${SB_URL}/functions/v1/musica/mp`, date_of_expiration: vence,
+          external_reference: `musica|${id}`, metadata: trkMeta(q), notification_url: `${SB_URL}/functions/v1/musica/mp`, date_of_expiration: vence,
         }),
       });
       await salvar(id, { mp_id: String(p.id) });
+      bg(painel(p, "musica"));
       const td = p.point_of_interaction?.transaction_data || {};
       return json({ pagamento: String(p.id), copia_e_cola: td.qr_code, qr_base64: td.qr_code_base64, valor });
     }

@@ -29,6 +29,27 @@ const CORS = {
 const json = (b: unknown, s = 200) =>
   new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
 
+// @ts-ignore EdgeRuntime existe no Supabase
+const bg = (p: Promise<unknown>) => EdgeRuntime.waitUntil(p.catch((e) => console.error("bg", e)));
+
+// ---- Painel de tracking (Cloudflare). Só avisa se PAINEL_URL e PAINEL_KEY existirem nos Secrets. Nunca trava o pagamento.
+const PAINEL_URL = Deno.env.get("PAINEL_URL"), PAINEL_KEY = Deno.env.get("PAINEL_KEY");
+const TRK_CAMPOS = ["vid", "fbc", "fbp", "fbclid", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+function trkMeta(o: any) { const m: Record<string, string> = {}; for (const k of TRK_CAMPOS) if (o && o[k]) m[k] = String(o[k]).slice(0, 300); return m; }
+async function painel(p: any, produto: string) {
+  if (!PAINEL_URL || !PAINEL_KEY || !p || !p.id) return;
+  try {
+    await fetch(`${PAINEL_URL}/api/mp`, {
+      method: "POST", headers: { "content-type": "application/json", "x-webhook-key": PAINEL_KEY },
+      body: JSON.stringify({
+        p: { id: p.id, status: p.status, transaction_amount: p.transaction_amount, payment_type_id: p.payment_type_id, payment_method_id: p.payment_method_id,
+          transaction_details: { net_received_amount: p.transaction_details?.net_received_amount }, payer: { email: p.payer?.email } },
+        extra: { product: produto, ...(p.metadata || {}) },
+      }),
+    });
+  } catch (_) { /* o painel é extra: erro aqui não pode atrapalhar a venda */ }
+}
+
 async function mp(path: string, init: RequestInit = {}) {
   const token = Deno.env.get("MP_ACCESS_TOKEN");
   if (!token) throw new Error("MP_ACCESS_TOKEN não configurado");
@@ -46,6 +67,7 @@ async function atualizar(id: string) {
   if (!/^\d+$/.test(id)) return null;
   let { data: linha } = await sb.from("pagamentos").select("*").eq("id", id).maybeSingle();
   const p = await mp(`/v1/payments/${id}`);
+  bg(painel(p, "app_" + String(p.external_reference || "").split("|")[0]));
   if (!linha) {
     // pagamento com cartão (Checkout Pro): o id só existe depois que a pessoa paga
     const [plano, email] = String(p.external_reference || "").split("|");
@@ -86,7 +108,7 @@ Deno.serve(async (req) => {
           description: plano.nome,
           payment_method_id: "pix",
           payer: { email },
-          external_reference: `${body.plano}|${email}`,
+          external_reference: `${body.plano}|${email}`, metadata: trkMeta(body.trk),
           notification_url: `${SB_URL}/functions/v1/pix`,
           date_of_expiration: vence,
         }),
@@ -94,6 +116,7 @@ Deno.serve(async (req) => {
       await sb.from("pagamentos").insert({
         id: String(p.id), email, plano: body.plano, valor: plano.valor, dias: plano.dias, status: p.status,
       });
+      bg(painel(p, "app_" + body.plano));
       const td = p.point_of_interaction?.transaction_data || {};
       return json({ id: String(p.id), copia_e_cola: td.qr_code, qr_base64: td.qr_code_base64, valor: plano.valor });
     }
@@ -109,7 +132,7 @@ Deno.serve(async (req) => {
         body: JSON.stringify({
           items: [{ title: plano.nome, quantity: 1, unit_price: plano.valor, currency_id: "BRL" }],
           payer: { email },
-          external_reference: `${body.plano}|${email}`,
+          external_reference: `${body.plano}|${email}`, metadata: trkMeta(body.trk),
           notification_url: `${SB_URL}/functions/v1/pix`,
           back_urls: { success: volta, pending: volta, failure: volta },
           auto_return: "approved",

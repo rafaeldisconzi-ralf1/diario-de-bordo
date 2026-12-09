@@ -13,7 +13,13 @@
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.erro || 'erro'); return j; }); });
   };
   var get = function (rota, id) { return fetch(API + '/' + rota + '?id=' + encodeURIComponent(id)).then(function (r) { return r.json(); }); };
-  function px(ev, extra) { try { if (window.fbq) fbq('track', ev, extra || {}); } catch (e) {} }
+  function px(ev, extra) {
+    try {
+      // InitiateCheckout passa pelo painel (Pixel + API de Conversões com o mesmo event_id)
+      if (ev === 'InitiateCheckout' && window.__trk && window.__trk.send) { window.__trk.send(ev, extra && extra.value); return; }
+      if (window.fbq) fbq('track', ev, extra || {});
+    } catch (e) {}
+  }
 
   // ================= QUIZ =================
   var form = $('#quiz'), etapas = [].slice.call(form.querySelectorAll('.etapa'));
@@ -105,6 +111,7 @@
     d.email = d.email.toLowerCase();
     try { localStorage.setItem('musica-quiz', JSON.stringify(d)); } catch (e) {}
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'fbclid', 'gclid'].forEach(function (k) { if (q.get(k)) d[k] = q.get(k); });
+    try { var t = window.__trk && window.__trk.get && window.__trk.get(); if (t) for (var k in t) if (t[k] && !d[k]) d[k] = t[k]; } catch (e) {}
     post('quiz', d).then(function (j) {
       px('Lead', { content_name: 'quiz musica' });
       comecar(j.id, d.nome);
