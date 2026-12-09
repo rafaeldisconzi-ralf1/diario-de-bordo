@@ -28,13 +28,15 @@ export default {
       if (p === "/api/mp" && req.method === "POST") return (await webhook(req, env)) || naoAchou();
 
       // Painel (fase 2): sem a chave, 404.
-      const k = url.searchParams.get("k");
+      // A chave pode ter & ou outros símbolos: lê tudo depois de "k=" sem quebrar em "&".
+      let k = null;
+      const i = url.search.indexOf("k=");
+      if (i >= 0 && (i === 1 || url.search[i - 1] === "&")) { try { k = decodeURIComponent(url.search.slice(i + 2)); } catch { k = url.search.slice(i + 2); } }
       const logado = igual(cookie(req, "pk"), env.PANEL_KEY);
       if (!logado && !igual(k, env.PANEL_KEY)) return naoAchou();
       if (!logado) {
-        url.searchParams.delete("k");
         return new Response(null, { status: 302, headers: {
-          location: url.pathname + (url.search || ""), "cache-control": "no-store",
+          location: url.pathname, "cache-control": "no-store",
           "set-cookie": `pk=${encodeURIComponent(env.PANEL_KEY)}; Max-Age=31536000; Path=/; HttpOnly; Secure; SameSite=Lax`,
         } });
       }
