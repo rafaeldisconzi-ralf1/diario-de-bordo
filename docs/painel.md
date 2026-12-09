@@ -8,6 +8,12 @@ Entrada do painel: `?k=<PANEL_KEY>` (sem chave = 404). Chaves só nos Secrets do
 - Site: `/musica` e `/assinar` carregam `/s.js`; InitiateCheckout passa pelo painel com valor.
 - Pagamentos: `supabase/functions/musica` e `pix` mandam `metadata` (vid, fbc, fbp, utm_*) ao Mercado Pago e avisam o painel (`painel()`), sem nunca travar a venda.
 - Secrets do Supabase (Rafael cria): `PAINEL_URL` e `PAINEL_KEY` (= `WEBHOOK_KEY` do Cloudflare). Sem eles, nada é enviado.
-- Falta: publicar as 2 funções no editor do Supabase; criar `META_TOKEN` (ads_read, ads_management); UTMs nos anúncios
-  (`utm_source=meta&utm_campaign={{campaign.id}}&utm_medium={{adset.id}}&utm_content={{ad.id}}`).
+- Feito em 08/12 à noite: Secrets `PAINEL_URL` e `PAINEL_KEY` no Supabase; funções `pix` e `musica` publicadas com o aviso ao painel;
+  `META_CAPI_TOKEN` (token do conjunto de dados, Secret) no Cloudflare para a API de Conversões.
+- Os 8 anúncios da música já têm UTM por nome (`utm_source=meta&utm_medium=pago&utm_campaign=musica_dez&utm_content=M01`…),
+  então `utm_content` NÃO é número de anúncio. Falta: o painel ligar o nome (M01, R1…) ao anúncio pelo nome em `meta_entities`
+  (hoje `idDeAnuncio` só aceita número).
+- Falta: `META_TOKEN` (ler gastos). O Meta exige um app no portfólio para gerar token de usuário do sistema:
+  criar app grátis, adicioná-lo ao portfólio, dar à conta de anúncios acesso de leitura ao usuário do sistema e gerar token (ads_read).
+- Ainda não testado com compra real depois da publicação das funções.
 - Fases 2 (painel/abas) e 3 (alertas, regras, mapa de calor, jornada): não iniciadas.
