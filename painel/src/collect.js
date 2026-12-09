@@ -131,13 +131,14 @@ export async function evento(req, env, ctx) {
 }
 
 async function enviarCapi(env, d) {
-  if (!env.META_TOKEN || !env.PIXEL_ID) return;
+  const tokenCapi = env.META_CAPI_TOKEN || env.META_TOKEN;
+  if (!tokenCapi || !env.PIXEL_ID) return;
   let ok = 0, err = null;
   try {
     const user = { client_ip_address: d.ip || undefined, client_user_agent: d.ua, fbc: d.fbc || undefined, fbp: d.fbp || undefined, external_id: [await sha256(d.vid)] };
     if (d.pais) user.country = [await sha256(d.pais)];
     if (d.regiao) user.st = [await sha256(d.regiao)];
-    const r = await fetch(`https://graph.facebook.com/v21.0/${env.PIXEL_ID}/events?access_token=${encodeURIComponent(env.META_TOKEN)}`, {
+    const r = await fetch(`https://graph.facebook.com/v21.0/${env.PIXEL_ID}/events?access_token=${encodeURIComponent(tokenCapi)}`, {
       method: "POST", headers: { "content-type": "application/json" },
       body: JSON.stringify({ data: [{ event_name: d.nome, event_time: d.t, event_id: d.eid, event_source_url: d.url, action_source: "website", user_data: user, ...(d.valor ? { custom_data: { value: d.valor, currency: "BRL" } } : {}) }] }),
     });
