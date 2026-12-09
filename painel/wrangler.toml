@@ -1,6 +1,8 @@
 name = "painel-tracking"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
+# Mantém as variáveis e segredos criados no painel da Cloudflare a cada deploy.
+keep_vars = true
 
 # Cron a cada 15 minutos
 [triggers]
