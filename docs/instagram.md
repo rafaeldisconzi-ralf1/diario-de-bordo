@@ -236,3 +236,9 @@ Lido pela legenda (texto na tela + legenda do post). Não ouvi o áudio; li um q
 - Business Suite usa fuso 2 h à frente de Brasília: 21:00 no painel = 19:00 de Brasília. Posts antigos programados "19:00" saíram às 17:00 de Brasília.
 - Arquivos sobem no Business Suite só pelo Rafael (janela de arquivos do Windows); a legenda eu digito antes.
 - Áudio da ElevenLabs: captureStream+MediaRecorder na página, copiar base64 por textarea+ctrl+c, colar no editor do GitHub (branch nova), `git fetch` e apagar a branch pela tela do GitHub (git push --delete não passa no proxy).
+
+## 10/12/2026 — V50, V51 e V52 programados
+- Reels programados no Business Suite (só Instagram, 19:00): V50 quinta 10/12, V51 sexta 11/12, V52 sábado 12/12. Legendas = `marketing/videos/v50-lote/legenda-V5x.txt`.
+- Painel e Brasília estavam no mesmo horário hoje (o padrão do campo de hora veio 20 min à frente do relógio de Brasília). Conferir se o V50 saiu às 19h; se saiu às 17h, o fuso voltou a ser +2 h.
+- Caminho: Downloads do PC (`device_commit_files` a partir de /mnt/user-data/outputs) → `device_stage_files` → `file_upload` com origem https://business.facebook.com (mesmo método da seção 15). Vídeo 720x1280, ~800 kbps, até 3,1 MB.
+- Para a data: clicar no campo de data e escolher o dia no calendário; hora e minutos como na seção 15.
