@@ -322,7 +322,13 @@
   // ================= EXEMPLOS =================
   var ST = 'https://kmaldmypdvapihsxpfmz.supabase.co/storage/v1/object/public/musicas/previa/';
   // Exemplos: só músicas que o Rafael ouviu e aprovou (sem palavra mal pronunciada). Vazio = seção escondida.
-  var EXEMPLOS = [];
+  var EXEMPLOS = [
+    { ic: '🎄', titulo: 'Pisei no Seu Pé, Marta', sub: 'Sertanejo romântico · Natal, para a esposa', mp3: ST + '9d4cf566-b9ef-493f-b363-a3449704bf81.mp3' },
+    { ic: '🙏', titulo: 'Cada Oração, Dona Lúcia', sub: 'Gospel · Dia das Mães', mp3: ST + 'bab5eee2-b1a6-4646-9e1f-2e68013acb0a.mp3' },
+    { ic: '🎣', titulo: 'Café na Garrafa', sub: 'MPB · saudade do pai', mp3: ST + 'dab1f2bc-092a-4676-b8d3-816692cdad59.mp3' },
+    { ic: '🎉', titulo: 'Parceiro Rodrigo', sub: 'Pagode · aniversário de amigo', mp3: ST + '03399732-0469-4354-ac5d-af3da5ece838.mp3' },
+    { ic: '☂️', titulo: 'O Guarda-Chuva do Pedro', sub: 'Pop · casamento', mp3: ST + '875511ca-4590-451b-b572-af8d93a6d3b9.mp3' }
+  ];
   var exAudio = null, exAtual = null;
   if (!EXEMPLOS.length) { var sx = $('#exemplos'), bx = $('.ouvir-ex'); if (sx) sx.hidden = true; if (bx) bx.hidden = true; }
   var lista = $('#ex-lista');
