@@ -24,3 +24,6 @@ Sem fone, sem domínio na arte, só afirmações verdadeiras.
 - **H – Vovó e vovô, 50+** (19 s): "uma lembrança que seu neto vai guardar", selo 24/12.
 G e H usam cenas novas de gente de 50+ (Muse). Motor: `fonte/kit.py` + `fonte/engine.py`.
 B, F e H citam 24/12 na narração: tirar do ar depois.
+
+## Regra de qualidade (13/12)
+Antes de usar qualquer cena gerada por IA, olhar quadro a quadro (mãos, braços a mais, texto, lado do volante, espelhamento). Nunca espelhar cena de carro. Clipe O1 (velhinhos abraçados): usar só os primeiros 2,4 s (depois tem braço a mais).
