@@ -46,5 +46,5 @@ Público: motoristas e donos de caminhão com pouca familiaridade com tecnologia
   Instagram/Facebook e anúncios: `marketing/briefings/2026-12-03-teste-gratis.md`.
 - **Música com IA (/musica, "Canção da Estrada")** **no ar desde 08/12/2026** (frete.trilhanova.shop/musica, R$ 14,90). Compra real por Pix testada em 08/12 (entregue em 2 s). Marketing: agente `marketing-musica`. Ver `docs/musica.md`.
 - **Anúncios da música publicados em 08/12/2026** (8 anúncios: M01–M03 + 5 reações, R$ 20/dia, em análise da Meta). Ver `docs/marketing-musica.md`.
-- **/presente no ar com anúncios:** campanha "Presente - Canção Pra Quem Você Ama - dez/26" (R$ 30/dia, 4 anúncios P01–P04) publicada em 13/12/2026, **começa 14/12 às 09:00**. Ver `docs/presente.md`.
+- **/presente no ar com anúncios:** campanha "Presente - Canção Pra Quem Você Ama - dez/26" (R$ 30/dia, 12 anúncios P01–P12: vídeos + 3 imagens) publicada em 13/12/2026, **começa 14/12 às 09:00**. Campanha separada "Presente +50" (R$ 20/dia, 6 anúncios P13–P18, sugestão 50–65+) no mesmo horário. Ver `docs/presente.md`.
 - Falta: compra de teste com cartão, testar notificações num celular, liberar a conta do pai, vídeo real com o pai. Depoimentos (4 prints) já na página de vendas.
