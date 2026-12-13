@@ -15,3 +15,12 @@ Motor de edição novo (`fonte/engine.py`): legenda palavra por palavra, cortes 
 - **B – Flores** (20 s): "Flores duram alguns dias", voz Márcio, sertanejo, selo "só até 24/12 R$ 14,90". Narração cita 24/12: tirar do ar depois.
 - **C – Pra quem seria?** (20 s): pergunta com MÃE / PAI / SEU AMOR, voz Aline, música romântica. CTA: "Escolha quem vai chorar de emoção".
 Sem fone, sem domínio na arte, só afirmações verdadeiras.
+
+## Mais 5 anúncios (13/12/2026)
+- **D – Pai** (16 s): "Seu pai nunca pede nada". Voz Leonardo, sertanejo.
+- **E – Casal** (13 s): "Cansou de dar presente igual?". Voz Aline, romântica.
+- **F – Passo a passo** (53 s): 3 passos com telas da página, voz Márcio, gospel.
+- **G – Casados, 50+** (23 s): letra grande serifada, cortes suaves, voz Thiago.
+- **H – Vovó e vovô, 50+** (19 s): "uma lembrança que seu neto vai guardar", selo 24/12.
+G e H usam cenas novas de gente de 50+ (Muse). Motor: `fonte/kit.py` + `fonte/engine.py`.
+B, F e H citam 24/12 na narração: tirar do ar depois.

@@ -181,6 +181,8 @@ def transition(a, b, p, kind):
         out = cv2.addWeighted(A, 1 - a_, B, a_, 0)
         f = 0.35 * math.sin(math.pi * p)
         return cv2.addWeighted(out, 1 - f, np.full_like(out, 255), f, 0)
+    if kind == 'dissolve':
+        return cv2.addWeighted(a, 1 - smooth(p), b, smooth(p), 0)
     if kind == 'flash':
         f = math.sin(math.pi * p)
         base = a if p < 0.5 else b
