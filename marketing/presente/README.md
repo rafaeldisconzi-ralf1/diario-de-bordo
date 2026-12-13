@@ -8,3 +8,10 @@ Cenas geradas no Muse (sem legenda, sem fone, 10 s) + legenda e tela final feita
 
 ## Anúncio completo AD-V1 (12/12/2026, 27 s, 9:16)
 `Presente-AD-V1.mp4`: gancho (reação do pai), problema ("todo Natal é igual"), solução, demonstração da página (4 telas), prova (reações em cortes), preço, chamada "saiba mais". Cenas do Muse (sem legenda, sem fone), voz ElevenLabs Arnold-Br, música aprovada "O Caminho de Volta" por trás (ducking), whoosh nos cortes, legenda por grupo de palavras. Código: `fonte/ad.py`. Texto falado diz "só até 24 de dezembro": trocar na virada.
+
+## Anúncios AD-A, AD-B, AD-C (13/12/2026)
+Motor de edição novo (`fonte/engine.py`): legenda palavra por palavra, cortes whip/flash/glitch, grade de cor por anúncio, selos animados, efeitos sonoros e música baixa quando a voz fala.
+- **A – Mãe** (17 s): "Mãe que diz que não precisa de nada?", voz Leonardo, música gospel. CTA: "Faça a música da sua mãe".
+- **B – Flores** (20 s): "Flores duram alguns dias", voz Márcio, sertanejo, selo "só até 24/12 R$ 14,90". Narração cita 24/12: tirar do ar depois.
+- **C – Pra quem seria?** (20 s): pergunta com MÃE / PAI / SEU AMOR, voz Aline, música romântica. CTA: "Escolha quem vai chorar de emoção".
+Sem fone, sem domínio na arte, só afirmações verdadeiras.
