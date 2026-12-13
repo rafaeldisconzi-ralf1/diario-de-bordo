@@ -126,3 +126,11 @@ Música e imagens criadas com IA — exemplo.
 - Os vídeos mostram a marca antiga "Músicas Personalizada / Melodya" (empresa antiga do Rafael, ok para ele).
 - Saldo: a tela de cobrança mostrava R$ 0,00 às 18h45; o Rafael disse que colocou saldo. Conferir se entrou.
 - **Próximo passo:** em 1–2 dias ver vendas, custo por compra e se algum anúncio foi recusado. Preço sobe para R$ 24,90 em 24/12 (trocar o texto dos anúncios).
+
+## 12/12/2026 — 3 vídeos novos (V1, V2, V3) a pedido do Rafael
+- Referência: anúncio patrocinado de "suasmusicaspersonalizadas" (Reels de 57 s, R$ 19,90). Áudio gravado pelo Chrome e transcrito: narrador lendo a lista de recursos
+  ("Quer fazer uma música? Daquelas que emocionam de verdade..."), sem pessoa, sem emoção, sem preço no vídeo. Nos comentários: só "quanto?" e pedidos de música grátis.
+- Nossos 3 vídeos (voz ElevenLabs Arnold-Br, aprovada pelo Rafael em 12/12; música aprovada M01/M02/M03 baixinha por trás; legenda palavra a palavra; cartão final com R$ 14,90):
+  V1 "O pai chegou" (23 s), V2 "Presente de Natal" (21 s, cita "só até 24/12"), V3 "Qual história" (21 s, pergunta nos comentários).
+- Arquivos e script: `marketing/musica/videos/2026-12-12/`. **Nada publicado no Meta.**
+- V2 cita o prazo 24/12: tirar do ar depois dessa data.
