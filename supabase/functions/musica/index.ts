@@ -138,6 +138,14 @@ const ESTILO: Record<string, string> = {
   pop: "brazilian pop, warm modern production, catchy chorus, acoustic guitar and soft drums",
   mpb: "brazilian MPB, acoustic guitar, gentle percussion, poetic, intimate",
   romantico: "brazilian romantic ballad, piano and strings, emotional, slow tempo",
+  samba: "brazilian samba, cavaquinho, pandeiro, surdo, warm and joyful, classic samba groove",
+  bossa: "bossa nova, nylon guitar, soft brushed drums, intimate, smooth and romantic",
+  piseiro: "brazilian piseiro, accordion, keyboard, bass, danceable northeastern groove",
+  funk: "brazilian melody funk, catchy beat, bass, modern and romantic",
+  reggae: "reggae, relaxed offbeat guitar, warm bass, sunny and affectionate",
+  poprock: "brazilian pop rock, electric guitar, drums, energetic, anthem chorus",
+  rap: "brazilian rap, rhythmic spoken verses with a sung chorus, boom bap beat, heartfelt",
+  violao: "solo voice and acoustic guitar, simple and intimate, campfire feel",
 };
 const CLIMA: Record<string, string> = {
   emocionante: "emotional, heartfelt, tender",

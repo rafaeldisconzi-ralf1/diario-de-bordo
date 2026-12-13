@@ -347,7 +347,7 @@
 
   // ================= ATIVIDADE RECENTE (pedidos reais, sem nome) =================
   var PARA_TXT = { namorada: 'a namorada', namorado: 'o namorado', esposa: 'a esposa', marido: 'o marido', mae: 'a mãe', pai: 'o pai', filho: 'o filho', avos: 'os avós', amigo: 'um amigo', casal: 'um casal', eu: 'a própria história', outro: 'alguém especial' };
-  var EST_TXT = { pop: 'pop', romantico: 'balada romântica', sertanejo: 'sertanejo', mpb: 'MPB', pagode: 'pagode', forro: 'forró', gospel: 'gospel' };
+  var EST_TXT = { pop: 'pop', romantico: 'balada romântica', sertanejo: 'sertanejo', mpb: 'MPB', pagode: 'pagode', forro: 'forró', gospel: 'gospel', samba: 'samba', bossa: 'bossa nova', piseiro: 'piseiro', funk: 'funk melody', reggae: 'reggae', poprock: 'pop rock', rap: 'rap', violao: 'voz e violão' };
   fetch(API + '/recentes?produto=presente').then(function (r) { return r.json(); }).then(function (j) {
     var l = (j && j.lista) || []; if (!l.length) return;
     var box = document.createElement('div'); box.className = 'recente'; document.body.appendChild(box);
