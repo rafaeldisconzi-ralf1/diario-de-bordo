@@ -117,4 +117,4 @@ Produto paralelo, público geral (casal, pais, filhos, amigos). Mesma estrutura 
 - Sem exemplos de áudio por enquanto (seção escondida). Falta gerar exemplos gerais e o Rafael aprovar.
 - Painel: vendas entram como produto `presente`.
 - Limite diário de músicas (`MUSICA_LIMITE_DIA`, padrão 20) é dividido entre os dois produtos. Subir quando os anúncios rodarem.
-- Função com a mudança: escrita no código, **ainda não publicada no Supabase** (precisa do OK do Rafael).
+- Função com a mudança: **publicada no Supabase em 12/12/2026** (teste: `/recentes?produto=presente` responde lista vazia; `/recentes` segue com as músicas dos caminhoneiros).
