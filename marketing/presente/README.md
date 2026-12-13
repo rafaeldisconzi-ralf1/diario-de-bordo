@@ -27,3 +27,8 @@ B, F e H citam 24/12 na narração: tirar do ar depois.
 
 ## Regra de qualidade (13/12)
 Antes de usar qualquer cena gerada por IA, olhar quadro a quadro (mãos, braços a mais, texto, lado do volante, espelhamento). Nunca espelhar cena de carro. Clipe O1 (velhinhos abraçados): usar só os primeiros 2,4 s (depois tem braço a mais).
+
+## Versões sem falar o preço (13/12/2026)
+B, F, H e V1 tinham o preço na voz e na tela. Foram refeitos sem preço (voz nova, sem selo, sem "R$ 14,90 / 24/12" no cartão final):
+`Presente-AD-B-flores-sem-preco`, `F-passos-sem-preco` (58 s), `H-neto-sem-preco`, `V1-sem-preco`.
+A, C, D, E e G nunca falaram preço. Assim os vídeos não perdem validade em 24/12.
