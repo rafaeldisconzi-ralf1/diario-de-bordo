@@ -35,3 +35,6 @@ A, C, D, E e G nunca falaram preço. Assim os vídeos não perdem validade em 24
 
 ## Vídeos +50 (13/12/2026), sem preço
 I-pais, J-gaveta, K-ceia, e as versões 2 (I2, J2, K2: outra tipografia, cores, música, ordem e cortes). Mesmas cenas e vozes; O1 não é usado (braço extra).
+
+## Campanha publicada (13/12/2026)
+4 anúncios (A, B, I, J) em 1 campanha, R$ 30/dia, começa 14/12 09:00. Detalhes e reserva: `docs/presente.md`.

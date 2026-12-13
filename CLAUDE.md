@@ -18,6 +18,7 @@ Público: motoristas e donos de caminhão com pouca familiaridade com tecnologia
 - `docs/decisoes.md` — decisões já tomadas e por quê (não reabrir sem o Rafael pedir)
 - `docs/rotinas.md` — o que fazer toda semana / todo mês
 - `docs/musica.md` — produto novo "Canção da Estrada": música personalizada com IA em /musica (estrutura do Heartnote)
+- `docs/presente.md` — produto geral "Canção Pra Quem Você Ama" (/presente): campanha Meta, 4 anúncios, vídeos reserva
 - `docs/painel.md` — painel de tracking de vendas e anúncios (Cloudflare Worker, branch `painel`)
 - `docs/marketing-musica.md` — marketing e anúncios da música. Agente responsável: `.claude/agents/marketing-musica.md`
 - `docs/meta-ads.md` — manual de Meta Ads (ABO, CBO, lances, diagnóstico)
@@ -45,4 +46,5 @@ Público: motoristas e donos de caminhão com pouca familiaridade com tecnologia
   Instagram/Facebook e anúncios: `marketing/briefings/2026-12-03-teste-gratis.md`.
 - **Música com IA (/musica, "Canção da Estrada")** **no ar desde 08/12/2026** (frete.trilhanova.shop/musica, R$ 14,90). Compra real por Pix testada em 08/12 (entregue em 2 s). Marketing: agente `marketing-musica`. Ver `docs/musica.md`.
 - **Anúncios da música publicados em 08/12/2026** (8 anúncios: M01–M03 + 5 reações, R$ 20/dia, em análise da Meta). Ver `docs/marketing-musica.md`.
+- **/presente no ar com anúncios:** campanha "Presente - Canção Pra Quem Você Ama - dez/26" (R$ 30/dia, 4 anúncios P01–P04) publicada em 13/12/2026, **começa 14/12 às 09:00**. Ver `docs/presente.md`.
 - Falta: compra de teste com cartão, testar notificações num celular, liberar a conta do pai, vídeo real com o pai. Depoimentos (4 prints) já na página de vendas.
