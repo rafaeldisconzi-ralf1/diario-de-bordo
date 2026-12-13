@@ -7,7 +7,7 @@ plan=[('C3.mp4',0.5,1,dict(move='punch',zoom=0.2)),
 ('pai.mp4',2.0,3,dict(move='push',zoom=0.14,tr='glitch')),
 ('C3.mp4',4.5,6,dict(move='pull',zoom=0.14,tr='flash')),
 ('pai.mp4',6.0,10,dict(move='push',zoom=0.12)),
-('C3.mp4',2.0,12,dict(move='push',zoom=0.16,flip=True,tr='flash')),
+('C3.mp4',2.0,12,dict(move='push',zoom=0.16,tr='flash')),
 ('pai.mp4',8.0,None,dict(move='punch',zoom=0.14))]
 st=dict(skip=(5,),cta_idx=13,font='ArchivoBlack-Regular.ttf',size=80,y=1400,pal=dict(bg1=(40,24,10),bg2=(12,8,6),fg=(255,248,240),acc=(255,150,60),btn_fg=(40,20,8)),
 end_font='ArchivoBlack-Regular.ttf',end_size=88,end_head=['Faça a música','do seu pai'],end_sub=['Prévia grátis','Só paga se gostar'],

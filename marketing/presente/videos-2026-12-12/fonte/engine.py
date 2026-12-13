@@ -252,7 +252,7 @@ class Captions:
             if g['sent'] in self.skip: continue
             nxt = self.g[k + 1]['t0'] if k + 1 < len(self.g) else g['t1'] + 0.3
             if k + 1 < len(self.g) and self.g[k + 1]['sent'] != g['sent']: nxt = min(nxt, g['t1'] + 0.35)
-            a0, a1 = g['t0'] - 0.04, nxt
+            a0, a1 = g['t0'] - 0.04, nxt - 0.045
             if not (a0 <= t < a1): continue
             ai = 0
             for i, (w0, w1) in enumerate(g['words']):
