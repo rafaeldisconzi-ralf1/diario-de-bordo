@@ -109,3 +109,12 @@ O Rafael notou palavras mal pronunciadas. A IA de música lê o texto ao pé da 
 - Painel para refazer pedido da fila (hoje: pedir ao Claude).
 - Ler os termos de uso comercial do fal.ai (pendente desde o Heartnote).
 - Anúncio/vídeo: música de exemplo (com dados inventados) para a página.
+
+## /presente — "Canção Pra Quem Você Ama" (12/12/2026)
+Produto paralelo, público geral (casal, pais, filhos, amigos). Mesma estrutura da /musica, outro endereço.
+- Página: `presente/` (frete.trilhanova.shop/presente/). Preço R$ 14,90 (mesma promo até 24/12). Paleta vinho + rosa.
+- Usa a mesma função `musica` do Supabase. O quiz manda `produto: "presente"`; a função troca a letra (geral, não caminhoneiro), o nome da marca no e-mail/Mercado Pago e o site de retorno.
+- Sem exemplos de áudio por enquanto (seção escondida). Falta gerar exemplos gerais e o Rafael aprovar.
+- Painel: vendas entram como produto `presente`.
+- Limite diário de músicas (`MUSICA_LIMITE_DIA`, padrão 20) é dividido entre os dois produtos. Subir quando os anúncios rodarem.
+- Função com a mudança: escrita no código, **ainda não publicada no Supabase** (precisa do OK do Rafael).

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Canção Pra Quem Você Ama | Uma música feita com a sua história</title>
+<meta name="description" content="Dê de presente uma música feita com a história de quem você ama. Responda 8 perguntas, ouça a prévia grátis e só pague se gostar.">
+<meta name="theme-color" content="#16181b">
+<meta property="og:title" content="Canção Pra Quem Você Ama: uma música feita com a sua história">
+<meta property="og:description" content="Para o amor da sua vida, pai, mãe, filhos ou amigos. Ouça a prévia grátis em poucos minutos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='52'%3E%F0%9F%8E%B5%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="estilo.css?v=2">
+<!-- Rastreio do painel: Pixel do Meta + API de Conversões (mesmo event_id). ID público, não é segredo. Admin (bordo-admin=1) não conta. -->
+<script>
+(function(){try{if(localStorage.getItem('bordo-admin')==='1')return}catch(_){}
+var s=document.createElement('script');s.async=true;s.src='https://painel-tracking.rafaeldisconzi.workers.dev/s.js';document.head.appendChild(s);})();
+</script>
+</head>
+<body>
+<div class="faixa topo-aviso" id="oferta">PRÉVIA GRÁTIS · SÓ PAGA SE GOSTAR</div>
+<header class="faixa cabeca"><a class="logo" href="./"><span class="nota">♪</span> Canção <em>Pra Quem Você Ama</em></a><a class="meu-pedido" id="meu-pedido" href="#" hidden>Ver meu pedido</a></header>
+
+<main class="faixa">
+  <section class="miolo heroi">
+    <h1>Uma música feita com a <mark>história de quem você ama</mark></h1>
+    <p class="sub">Para o seu amor, seus pais, seus filhos ou um amigo. Responda 8 perguntas e ouça a prévia grátis em poucos minutos.</p>
+    <a class="ouvir-ex" href="#exemplos">▶ Ouvir exemplos</a>
+  </section>
+
+  <form class="miolo cartao" id="quiz" novalidate>
+    <div class="cartao-topo"><span id="passo">Passo 1 de 8</span><span>2 min · prévia grátis</span></div>
+    <div class="barra"><i id="barra" style="width:12.5%"></i></div>
+
+    <div class="etapa on" data-auto>
+      <h2>Para quem é a música?</h2>
+      <p class="dica">A letra é escrita pensando em quem vai ouvir.</p>
+      <div class="opcoes">
+        <label><input type="radio" name="para" value="namorada"><span class="ic">💖</span><span>Minha namorada</span></label>
+        <label><input type="radio" name="para" value="namorado"><span class="ic">💙</span><span>Meu namorado</span></label>
+        <label><input type="radio" name="para" value="esposa"><span class="ic">💍</span><span>Minha esposa</span></label>
+        <label><input type="radio" name="para" value="marido"><span class="ic">🤵</span><span>Meu marido</span></label>
+        <label><input type="radio" name="para" value="mae"><span class="ic">👩</span><span>Minha mãe</span></label>
+        <label><input type="radio" name="para" value="pai"><span class="ic">👨</span><span>Meu pai</span></label>
+        <label><input type="radio" name="para" value="filho"><span class="ic">👧</span><span>Meu filho ou filha</span></label>
+        <label><input type="radio" name="para" value="avos"><span class="ic">👵</span><span>Meus avós</span></label>
+        <label><input type="radio" name="para" value="casal"><span class="ic">💒</span><span>Um casal (casamento)</span></label>
+        <label><input type="radio" name="para" value="amigo"><span class="ic">🤝</span><span>Um amigo ou amiga</span></label>
+        <label><input type="radio" name="para" value="eu"><span class="ic">⭐</span><span>Para mim: a minha história</span></label>
+      </div>
+    </div>
+
+    <div class="etapa" data-auto>
+      <h2>Qual é a ocasião?</h2>
+      <p class="dica">Muda o tom e as palavras da música.</p>
+      <div class="opcoes">
+        <label><input type="radio" name="ocasiao" value="namoro"><span class="ic">💌</span><span>Declaração de amor</span></label>
+        <label><input type="radio" name="ocasiao" value="aniversario"><span class="ic">🎂</span><span>Aniversário</span></label>
+        <label><input type="radio" name="ocasiao" value="natal"><span class="ic">🎄</span><span>Natal e Ano Novo</span></label>
+        <label><input type="radio" name="ocasiao" value="casamento"><span class="ic">💒</span><span>Casamento ou bodas</span></label>
+        <label><input type="radio" name="ocasiao" value="nascimento"><span class="ic">👶</span><span>Nascimento de bebê</span></label>
+        <label><input type="radio" name="ocasiao" value="dia_das_maes"><span class="ic">🌷</span><span>Dia das Mães</span></label>
+        <label><input type="radio" name="ocasiao" value="dia_dos_pais"><span class="ic">👨‍👧</span><span>Dia dos Pais</span></label>
+        <label><input type="radio" name="ocasiao" value="homenagem"><span class="ic">🙏</span><span>Homenagem, agradecer</span></label>
+        <label><input type="radio" name="ocasiao" value="so_porque"><span class="ic">❤️</span><span>Só porque sim</span></label>
+      </div>
+    </div>
+
+    <div class="etapa" data-auto>
+      <h2>Qual estilo?</h2>
+      <p class="dica">O ritmo que combina com essa história.</p>
+      <div class="opcoes">
+        <label><input type="radio" name="estilo" value="pop"><span class="ic">🎤</span><span>Pop</span></label>
+        <label><input type="radio" name="estilo" value="romantico"><span class="ic">🌹</span><span>Balada romântica</span></label>
+        <label><input type="radio" name="estilo" value="sertanejo"><span class="ic">🎸</span><span>Sertanejo romântico</span></label>
+        <label><input type="radio" name="estilo" value="mpb"><span class="ic">🎶</span><span>MPB, voz e violão</span></label>
+        <label><input type="radio" name="estilo" value="pagode"><span class="ic">🥁</span><span>Pagode</span></label>
+        <label><input type="radio" name="estilo" value="forro"><span class="ic">🪗</span><span>Forró</span></label>
+        <label><input type="radio" name="estilo" value="gospel"><span class="ic">🙌</span><span>Gospel</span></label>
+      </div>
+    </div>
+
+    <div class="etapa" data-auto>
+      <h2>Quem canta?</h2>
+      <p class="dica">Escolha a voz da música.</p>
+      <div class="opcoes duas">
+        <label><input type="radio" name="voz" value="masculina"><span class="ic">👨‍🎤</span><span>Voz de homem</span></label>
+        <label><input type="radio" name="voz" value="feminina"><span class="ic">👩‍🎤</span><span>Voz de mulher</span></label>
+      </div>
+    </div>
+
+    <div class="etapa" data-auto>
+      <h2>Qual o sentimento?</h2>
+      <p class="dica">O que a música vai passar.</p>
+      <div class="opcoes">
+        <label><input type="radio" name="clima" value="emocionante"><span class="ic">🥹</span><span>Emocionante, de chorar</span></label>
+        <label><input type="radio" name="clima" value="saudade"><span class="ic">🌅</span><span>Cheio de carinho</span></label>
+        <label><input type="radio" name="clima" value="alegre"><span class="ic">😄</span><span>Alegre, pra cima</span></label>
+      </div>
+    </div>
+
+    <div class="etapa">
+      <h2 id="nome-titulo">Qual o nome de quem vai receber?</h2>
+      <p class="dica">É assim que a música vai chamar. Pode ser apelido.</p>
+      <input type="text" name="nome" maxlength="40" placeholder="Ex.: Ana" autocomplete="off" autocapitalize="words">
+    </div>
+
+    <div class="etapa">
+      <h2>Conte a história</h2>
+      <p class="dica">É aqui que a música fica única. Escreva como se estivesse falando. Coisas de verdade emocionam mais.</p>
+      <textarea name="historia" maxlength="1200" placeholder="Ex.: Ana e Pedro se conheceram numa festa junina, ele pisou no pé dela na quadrilha. Hoje fazem anos de casados e ela ainda ri dessa história…"></textarea>
+      <div class="ideias"><span>Toque numa ideia para começar:</span></div>
+      <div class="contador"><div class="cbarra"><i></i></div><p id="contador"></p></div>
+    </div>
+
+    <div class="etapa">
+      <h2>Para onde mandamos a prévia?</h2>
+      <p class="dica">A prévia toca aqui mesmo em uns 3 minutos. Também mandamos uma cópia no seu e-mail. Sem cartão.</p>
+      <input type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="seuemail@gmail.com">
+    </div>
+
+    <div class="erro" id="erro"></div>
+    <div class="nav">
+      <button type="button" class="voltar" id="voltar" hidden>Voltar</button>
+      <button type="button" class="btn" id="seguir">Continuar</button>
+    </div>
+    <div class="selos"><span>✔ Sem cartão para começar</span><span>✔ Ouve antes de pagar</span><span>✔ Pagamento único</span></div>
+  </form>
+
+  <section class="miolo exemplos" id="exemplos">
+    <h2>Ouça músicas que já fizemos</h2>
+    <p class="dica">Cada uma foi feita com uma história diferente. A sua sai do jeito que você contar.</p>
+    <div class="ex-lista" id="ex-lista"></div>
+    <a class="btn" href="#quiz" style="margin-top:16px">Fazer a minha</a>
+  </section>
+
+  <section class="miolo como">
+    <h2>Como funciona</h2>
+    <ol>
+      <li><b>Você conta a história.</b> Como vocês se conheceram, uma lembrança, o que você gostaria de dizer.</li>
+      <li><b>A gente faz a música.</b> Letra e voz feitas com inteligência artificial, só com o que você contou.</li>
+      <li><b>Você ouve a prévia grátis.</b> Gostou? Paga com Pix ou cartão e a música completa chega no seu e-mail.</li>
+    </ol>
+  </section>
+  <section class="miolo duvidas">
+    <h2>Dúvidas</h2>
+    <details><summary>Quanto tempo demora?</summary><p>A prévia fica pronta em uns 3 minutos e toca aqui mesmo. Pagou, a música completa aparece na hora para baixar e também vai para o seu e-mail.</p></details>
+    <details><summary>Preciso pagar para ouvir?</summary><p>Não. A prévia de 60 segundos é grátis e sem cartão. Só paga se gostar.</p></details>
+    <details><summary>Posso escolher o estilo e a voz?</summary><p>Sim: pop, balada romântica, sertanejo, MPB, pagode, forró ou gospel, com voz de homem ou de mulher.</p></details>
+    <details><summary>E se eu não gostar da prévia?</summary><p>Toque em "Refazer o quiz", mude as respostas e faça outra versão.</p></details>
+    <details><summary>Errei meu e-mail. Perdi a música?</summary><p>Não. Depois de pago, a música fica nesta mesma página para baixar. Use o botão "Ver meu pedido" no topo, no mesmo celular.</p></details>
+    <details><summary>Posso mandar no WhatsApp e postar?</summary><p>Pode. A música é sua para dar de presente e compartilhar.</p></details>
+    <details><summary>Como pago?</summary><p>Pix ou cartão, pelo Mercado Pago. Pagamento único, sem assinatura.</p></details>
+  </section>
+</main>
+
+<footer class="faixa rodape"><div class="miolo">
+  <p>As músicas são feitas com inteligência artificial a partir das respostas que você dá. Cada música é única.</p>
+  <p><a href="termos.html">Termos</a> · <a href="privacidade.html">Privacidade</a></p>
+</div></footer>
+
+<script src="musica.js?v=1"></script>
+</body>
+</html>

@@ -7,7 +7,7 @@ self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
   const u=new URL(r.url);
   // Página de música (/musica) é outro produto: não guarda nem mistura com o app.
-  if(u.origin===location.origin&&u.pathname.startsWith('/musica'))return;
+  if(u.origin===location.origin&&(u.pathname.startsWith('/musica')||u.pathname.startsWith('/presente')))return;
   // Página do app: tenta a versão nova primeiro; sem sinal, usa a guardada.
   if(r.mode==='navigate'){
     // cada endereço guarda a própria página (/ e /nuvem/ não se misturam)

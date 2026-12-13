@@ -24,6 +24,13 @@ const SB_URL = Deno.env.get("SUPABASE_URL")!;
 const sb = createClient(SB_URL, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const SITE = "https://frete.trilhanova.shop/musica/";
 const MARCA = "Canção da Estrada";
+// Produto paralelo (página /presente, público geral). Mesmo servidor, mesma tabela; o pedido leva quiz.produto = "presente".
+const SITE_PRES = "https://frete.trilhanova.shop/presente/";
+const MARCA_PRES = "Canção Pra Quem Você Ama";
+const ePres = (q: any) => q?.produto === "presente";
+const siteDe = (q: any) => (ePres(q) ? SITE_PRES : SITE);
+const marcaDe = (q: any) => (ePres(q) ? MARCA_PRES : MARCA);
+const prodDe = (q: any) => (ePres(q) ? "presente" : "musica");
 const DE = "nao-responda@trilhanova.shop";
 const AVISO = () => Deno.env.get("MUSICA_AVISO") || "rafaeldisconzi@gmail.com";
 // Oferta com data de fim de verdade: até MUSICA_PROMO_ATE vale MUSICA_PRECO; depois, MUSICA_PRECO_DEPOIS (o preço sobe sozinho).
@@ -52,11 +59,11 @@ const brl = (v: number) => "R$ " + v.toFixed(2).replace(".", ",");
 const MUITO = "Muitos pedidos saindo desta internet agora. Espere uns minutos e tente de novo, ou use os dados móveis.";
 
 // ---------- e-mail ----------
-async function mandar(to: string, assunto: string, texto: string) {
+async function mandar(to: string, assunto: string, texto: string, marca = MARCA) {
   const pass = Deno.env.get("SMTP_PASS");
   if (!pass) throw new Error("SMTP_PASS não configurado");
   const t = nodemailer.createTransport({ host: "smtp.hostinger.com", port: 465, secure: true, auth: { user: DE, pass } });
-  await t.sendMail({ from: `${MARCA} <${DE}>`, to, subject: assunto, text: texto });
+  await t.sendMail({ from: `${marca} <${DE}>`, to, subject: assunto, text: texto });
 }
 const avisar = (assunto: string, texto: string) => mandar(AVISO(), `[Música] ${assunto}`, texto).catch((e) => console.error("aviso", e));
 
@@ -93,7 +100,26 @@ const PARA: Record<string, string> = {
   eu: "the truck driver himself (a song about his own life and story on the road, sung in first person)",
   outro: "someone special in a truck driver's life",
 };
+const PARA_GERAL: Record<string, string> = {
+  namorada: "my girlfriend (a love song from me to her)",
+  namorado: "my boyfriend (a love song from me to him)",
+  esposa: "my wife (a love song from her husband)",
+  marido: "my husband (a love song from his wife)",
+  mae: "my mother (a thank-you song from her child)",
+  pai: "my father (a thank-you song from his child)",
+  filho: "my child (a song from a parent to their son or daughter)",
+  avos: "my grandparents (a tribute from a grandchild)",
+  amigo: "a close friend (a song about our friendship)",
+  casal: "a couple, for their wedding or anniversary",
+  eu: "myself (a song about my own story, sung in first person)",
+  outro: "someone special in my life",
+};
 const OCASIAO: Record<string, string> = {
+  casamento: "a wedding",
+  namoro: "a romantic declaration of love",
+  nascimento: "the birth of a baby",
+  dia_das_maes: "Mother's Day",
+  formatura: "a graduation",
   saudade: "missing home and family while on the road",
   aniversario: "birthday",
   natal: "Christmas and New Year",
@@ -109,6 +135,9 @@ const ESTILO: Record<string, string> = {
   forro: "brazilian forro, accordion, zabumba, triangle, danceable",
   pagode: "brazilian pagode, cavaquinho, pandeiro, samba groove",
   rock: "brazilian road rock, electric guitar, drums, driving rhythm, anthem",
+  pop: "brazilian pop, warm modern production, catchy chorus, acoustic guitar and soft drums",
+  mpb: "brazilian MPB, acoustic guitar, gentle percussion, poetic, intimate",
+  romantico: "brazilian romantic ballad, piano and strings, emotional, slow tempo",
 };
 const CLIMA: Record<string, string> = {
   emocionante: "emotional, heartfelt, tender",
@@ -148,10 +177,10 @@ async function escreverLetraUmaVez(q: any, riscosAntes: string[]): Promise<{ tit
   const key = Deno.env.get("ANTHROPIC_API_KEY");
   if (!key) throw new Error("ANTHROPIC_API_KEY não configurado");
   const prompt = `Write original song lyrics in Brazilian Portuguese (natural, colloquial Brazilian, the way people talk in the interior of Brazil; not European Portuguese).
-This is for a Brazilian truck driver (caminhoneiro) and his family. Use road life imagery only where it fits naturally (estrada, caminhão, cabine, volante, rodovia, posto, saudade de casa, voltar pra casa, a família esperando), without clichés piled up and without inventing facts.
+${ePres(q) ? "This is a personalized gift song for anyone (not about truck drivers). Do not mention trucks or roads unless the customer's own details do. Use warm everyday imagery that fits the story, without clichés piled up and without inventing facts." : "This is for a Brazilian truck driver (caminhoneiro) and his family. Use road life imagery only where it fits naturally (estrada, caminhão, cabine, volante, rodovia, posto, saudade de casa, voltar pra casa, a família esperando), without clichés piled up and without inventing facts."}
 First line "TITLE: ...", then the lyrics with section tags in square brackets on their own line, in this order: [Verse], [Chorus], [Verse], [Chorus], [Bridge], [Chorus].
 Keep the whole text, including tags, between 900 and 1500 characters, with short singable lines that rhyme naturally.
-The song is for: ${PARA[q.para] || PARA.outro}. Name to use: ${q.nome}. Occasion: ${OCASIAO[q.ocasiao] || q.ocasiao}. Style: ${ESTILO[q.estilo] || q.estilo}. Mood: ${CLIMA[q.clima] || q.clima}. Sung by a ${q.voz === "feminina" ? "female" : "male"} voice.
+The song is for: ${ePres(q) ? (PARA_GERAL[q.para] || PARA_GERAL.outro) : (PARA[q.para] || PARA.outro)}. Name to use: ${q.nome}. Occasion: ${OCASIAO[q.ocasiao] || q.ocasiao}. Style: ${ESTILO[q.estilo] || q.estilo}. Mood: ${CLIMA[q.clima] || q.clima}. Sung by a ${q.voz === "feminina" ? "female" : "male"} voice.
 Use these real details naturally and do not invent other facts (keep names, places and truck models as written): """${q.historia}"""
 SINGABILITY (very important: the singing AI mispronounces numbers and codes, and the customer reads these lyrics):
 - Do NOT use numbers or quantities at all (no ages, years, hours, kilometers, model numbers, highway numbers, "35 anos", "nove da noite", "BR 116"). Say it another way: "tantos anos de estrada", "toda noite", "a rodovia", "o meu Scania".
@@ -405,7 +434,7 @@ async function falConferir(id: string): Promise<string> {
       await salvar(id, { status: "pronta", progresso: 100, etapa: PRONTA, erro: null, previa_url: pub(caminhoPrevia) + "?v=" + Date.now(), completa_url: pub(caminhoCompleta), meta: { ...meta, fin_em: undefined, pronta_em: Date.now(), provedor: p, bytes: buf.length } });
       try {
         await mandar(q.email, `Sua música para ${q.nome} está pronta para ouvir`,
-          `Olá!\n\nA prévia grátis da música que fizemos para ${q.nome} está pronta. Ouça aqui:\n${SITE}?id=${id}\n\nSe gostar, você libera a música completa nessa mesma página, com Pix ou cartão.\n\n${MARCA}`);
+          `Olá!\n\nA prévia grátis da música que fizemos para ${q.nome} está pronta. Ouça aqui:\n${siteDe(q)}?id=${id}\n\nSe gostar, você libera a música completa nessa mesma página, com Pix ou cartão.\n\n${marcaDe(q)}`, marcaDe(q));
       } catch (e) { console.error("e-mail prévia", id, e); }
       bg(ouvirComIA(id).catch((e) => console.error("ouvido", id, e)));
       return "pronta";
@@ -505,7 +534,7 @@ async function conferirPagamento(pagamentoId: string): Promise<{ status: string;
   const p = await mp(`/v1/payments/${pagamentoId}`);
   const [tipo, id] = String(p.external_reference || "").split("|");
   if (tipo !== "musica" || !ID_RE.test(id || "")) return { status: "outro" };
-  bg(painel(p, "musica"));
+  bg(painel(p, p.metadata?.produto === "presente" ? "presente" : "musica"));
   if (p.status !== "approved") return { status: String(p.status), id };
   const { data: row } = await sb.from("musicas").select("quiz,titulo,letra,completa_url,pago_em,valor").eq("id", id).maybeSingle();
   if (!row) return { status: "desconhecida", id };
@@ -525,7 +554,7 @@ async function entregar(id: string, emailPagador: string) {
   if (!row.completa_url) { await avisar(`PAGO sem música completa (${q.nome})`, `Pedido ${id}, e-mail ${para}. Mande a música à mão.`); return; }
   try {
     await mandar(para, `Sua música completa para ${q.nome} chegou`,
-      `Olá!\n\nPagamento confirmado. Obrigado!\nAqui está a música completa que fizemos para ${q.nome} ("${row.titulo || "sua música"}"):\n${row.completa_url}\n\nAbra o link para ouvir. Para baixar e mandar no WhatsApp, use esta página (guarde o link):\n${SITE}?id=${id}\n\nLetra completa:\n\n${row.letra || ""}\n\nEsta música foi feita com inteligência artificial a partir das respostas que você deu.\n\n${MARCA}`);
+      `Olá!\n\nPagamento confirmado. Obrigado!\nAqui está a música completa que fizemos para ${q.nome} ("${row.titulo || "sua música"}"):\n${row.completa_url}\n\nAbra o link para ouvir. Para baixar e mandar no WhatsApp, use esta página (guarde o link):\n${siteDe(q)}?id=${id}\n\nLetra completa:\n\n${row.letra || ""}\n\nEsta música foi feita com inteligência artificial a partir das respostas que você deu.\n\n${marcaDe(q)}`, marcaDe(q));
     await salvar(id, { entregue_em: new Date().toISOString() });
     await avisar(`VENDA ${brl(Number(row.valor || PRECO()))} (${q.nome})`, `Pedido ${id}, e-mail ${para}. Música completa enviada sozinha.`);
   } catch (e) {
@@ -549,7 +578,8 @@ Deno.serve(async (req) => {
   try {
     if (req.method === "POST" && rota === "quiz") {
       const d = await req.json().catch(() => ({})), q: any = {};
-      q.para = Object.hasOwn(PARA, String(d.para)) ? String(d.para) : "outro";
+      if (d.produto === "presente") q.produto = "presente";
+      q.para = Object.hasOwn(ePres(q) ? PARA_GERAL : PARA, String(d.para)) ? String(d.para) : "outro";
       q.ocasiao = Object.hasOwn(OCASIAO, String(d.ocasiao)) ? String(d.ocasiao) : "so_porque";
       q.estilo = Object.hasOwn(ESTILO, String(d.estilo)) ? String(d.estilo) : "sertanejo";
       q.clima = Object.hasOwn(CLIMA, String(d.clima)) ? String(d.clima) : "emocionante";
@@ -595,19 +625,19 @@ Deno.serve(async (req) => {
       const q: any = row.quiz || {};
       const email = EMAIL_RE.test(String(b.email || "")) ? String(b.email).trim().toLowerCase() : q.email;
       const valor = Number(row.valor || PRECO());
-      const nome = `${MARCA} - música para ${q.nome}`.slice(0, 120);
+      const nome = `${marcaDe(q)} - música para ${q.nome}`.slice(0, 120);
       if (b.forma === "cartao") {
-        const volta = `${SITE}?id=${id}&pago=cartao`;
+        const volta = `${siteDe(q)}?id=${id}&pago=cartao`;
         const pref = await mp("/checkout/preferences", {
           method: "POST",
           body: JSON.stringify({
             items: [{ title: nome, quantity: 1, unit_price: valor, currency_id: "BRL" }],
             payer: { email },
-            external_reference: `musica|${id}`, metadata: trkMeta(q),
+            external_reference: `musica|${id}`, metadata: { ...trkMeta(q), produto: prodDe(q) },
             notification_url: `${SB_URL}/functions/v1/musica/mp`,
             back_urls: { success: volta, pending: volta, failure: volta },
             auto_return: "approved",
-            statement_descriptor: "CANCAODAESTRADA",
+            statement_descriptor: ePres(q) ? "CANCAOPRAQUEMAMA" : "CANCAODAESTRADA",
             payment_methods: { excluded_payment_types: [{ id: "ticket" }, { id: "atm" }], installments: 3 },
           }),
         });
@@ -619,11 +649,11 @@ Deno.serve(async (req) => {
         headers: { "X-Idempotency-Key": crypto.randomUUID() },
         body: JSON.stringify({
           transaction_amount: valor, description: nome, payment_method_id: "pix", payer: { email },
-          external_reference: `musica|${id}`, metadata: trkMeta(q), notification_url: `${SB_URL}/functions/v1/musica/mp`, date_of_expiration: vence,
+          external_reference: `musica|${id}`, metadata: { ...trkMeta(q), produto: prodDe(q) }, notification_url: `${SB_URL}/functions/v1/musica/mp`, date_of_expiration: vence,
         }),
       });
       await salvar(id, { mp_id: String(p.id) });
-      bg(painel(p, "musica"));
+      bg(painel(p, prodDe(q)));
       const td = p.point_of_interaction?.transaction_data || {};
       return json({ pagamento: String(p.id), copia_e_cola: td.qr_code, qr_base64: td.qr_code_base64, valor });
     }
@@ -658,7 +688,7 @@ Deno.serve(async (req) => {
       // Atividade recente de verdade, sem nome nem e-mail: só para quem, estilo e há quantos minutos ficou pronta.
       const desde = new Date(Date.now() - 48 * 3600000).toISOString();
       const { data } = await sb.from("musicas").select("quiz,meta,criado_em").eq("status", "pronta").gte("criado_em", desde).order("criado_em", { ascending: false }).limit(30);
-      const lista = (data || []).filter((r: any) => !String(r.quiz?.utm_source || "").startsWith("teste")).slice(0, 10)
+      const lista = (data || []).filter((r: any) => !String(r.quiz?.utm_source || "").startsWith("teste") && ePres(r.quiz) === (u.searchParams.get("produto") === "presente")).slice(0, 10)
         .map((r: any) => ({ para: r.quiz?.para, estilo: r.quiz?.estilo, minutos: Math.max(1, Math.round((Date.now() - Number(r.meta?.pronta_em || Date.parse(r.criado_em))) / 60000)) }));
       return new Response(JSON.stringify({ lista }), { headers: { ...CORS, "Content-Type": "application/json", "Cache-Control": "public, max-age=60" } });
     }
