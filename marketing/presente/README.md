@@ -32,3 +32,6 @@ Antes de usar qualquer cena gerada por IA, olhar quadro a quadro (mãos, braços
 B, F, H e V1 tinham o preço na voz e na tela. Foram refeitos sem preço (voz nova, sem selo, sem "R$ 14,90 / 24/12" no cartão final):
 `Presente-AD-B-flores-sem-preco`, `F-passos-sem-preco` (58 s), `H-neto-sem-preco`, `V1-sem-preco`.
 A, C, D, E e G nunca falaram preço. Assim os vídeos não perdem validade em 24/12.
+
+## Vídeos +50 (13/12/2026), sem preço
+I-pais, J-gaveta, K-ceia, e as versões 2 (I2, J2, K2: outra tipografia, cores, música, ordem e cortes). Mesmas cenas e vozes; O1 não é usado (braço extra).
