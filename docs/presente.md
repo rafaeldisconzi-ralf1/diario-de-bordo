@@ -28,3 +28,11 @@ O Chrome do Rafael não abre o seletor de arquivos nativo. Solução: no `javasc
 - Em 3–4 dias: trocar os anúncios que não gastam ou não geram finalização por reservas.
 - **24/12:** trocar o texto dos anúncios para R$ 24,90.
 - Conferir "Erro no pagamento" antigo na conta.
+
+## 17/12/2026 — idade dos anúncios (45+)
+- Problema: nas campanhas Advantage+ a idade é só sugestão. Os anúncios chegavam a 18–34 anos (cerca de 90% do alcance no conjunto 25+).
+- Advantage+ só trava idade mínima (máx. 25). Idade máxima não trava.
+- Feito: idade mínima 25 nos conjuntos "25+" e "50+" (já publicado).
+- Criada e publicada 17/12 ~07:20: campanha "Presente 45+ manual" (R$ 30/dia), conjunto "Manual 45-65+ Brasil" com idade 45–65+ TRAVADA (opção "Limitar mais o alcance" + "Usar como sugestão" desmarcado), 12 anúncios P01–P12 copiados.
+- Campanha "Presente" (25+, R$ 30/dia) PAUSADA em 17/12. "Presente +50" (R$ 20/dia) segue ativa.
+- Conferir em 18/12: detalhamento por idade da campanha 45+ manual (não deve ter ninguém abaixo de 45).
