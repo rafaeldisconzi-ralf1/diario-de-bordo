@@ -91,6 +91,7 @@ p{margin:0}
 .plano{background:var(--asfalto2);border:3px solid var(--linha);border-radius:20px;padding:24px 22px;display:flex;flex-direction:column;gap:10px;position:relative}
 .plano.melhor{border-color:var(--placa)}
 .plano .selo{position:absolute;top:-17px;left:18px;background:var(--placa);color:var(--placa-tinta);font-weight:700;font-size:16px;padding:5px 12px;border-radius:99px}
+.plano .selo.oferta{background:#ff6b5b;color:var(--placa-tinta)}
 .plano .nome{font-family:var(--display);font-weight:800;font-size:32px}
 .plano .de{color:var(--apagado);font-size:20px}
 .plano .de s{text-decoration-thickness:2px}
@@ -291,7 +292,7 @@ var s=document.createElement('script');s.async=true;s.src='https://painel-tracki
     </div>
     <p class="chips"><span>✋ Botões grandes</span><span>📶 Funciona sem internet</span><span>🎤 Fala e IA na assinatura</span></p>
     <a class="btn" id="btn-topo" href="/nuvem/?novo=1" data-teste="1">Testar 7 dias grátis</a>
-    <p class="oferta" id="oferta-topo"><b>Sem cartão · Sem Pix · Só o seu e-mail</b><br>Gostou? Depois são R$ 19,90 por mês.</p>
+    <p class="oferta" id="oferta-topo"><b>Sem cartão · Sem Pix · Só o seu e-mail</b><br>Gostou? Depois são R$ 19,90 por mês (de R$ 24,90, por tempo limitado).</p>
   </div>
 
   <div class="celular" aria-hidden="true"><div class="tela">
@@ -399,8 +400,9 @@ var s=document.createElement('script');s.async=true;s.src='https://painel-tracki
   <a class="btn btn2" href="/nuvem/?novo=1" data-teste="1">Testar grátis primeiro</a>
   <div class="planos">
     <div class="plano surge">
+      <span class="selo oferta">Oferta por tempo limitado</span>
       <span class="nome">Mensal</span>
-      <span class="de" id="m-de">Sem fidelidade. Pague mês a mês.</span>
+      <span class="de" id="m-de">De <s>R$ 24,90</s> por</span>
       <span class="valor" id="m-valor">R$ 19,90<small>/mês</small></span>
       <span class="dia" id="m-dia">Dá R$ 0,66 por dia</span>
       <a class="btn" href="/nuvem/" data-plano="mensal">Assinar mensal</a>

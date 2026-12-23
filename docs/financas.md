@@ -71,3 +71,9 @@ rodar `select aplicar_pagamentos('<email>')`. Não entram como venda (valor 0).
 - Entre 01/12 00h e 02/12 ~20h o mensal voltou a R$ 24,90 sozinho (fim da Black Friday); depois ficou fixo em R$ 19,90.
 - Onde mudar o preço: `supabase/functions/pix/index.ts` (PLANOS, é o que cobra) e `assinar/index.html` (cartão, barra de baixo, linha do topo, janela de pagamento, VALORES do Pixel). Também o texto do e-mail de Pix vencido em `supabase/functions/emails/index.ts`.
 - O quadro e a faixa de Black Friday foram tirados da página.
+
+## Oferta "de R$ 24,90 por R$ 19,90" (23/12/2026)
+- Pedido do Rafael: escassez no preço. Página `assinar/index.html`: no cartão mensal entrou a selo vermelha "Oferta por tempo limitado" e a linha "De <s>R$ 24,90</s> por"; o topo diz "(de R$ 24,90, por tempo limitado)". Sem relógio e sem data (escolha do Rafael: "até quando eu quiser").
+- O servidor continua cobrando R$ 19,90 (`supabase/functions/pix/index.ts`, PLANOS.mensal). Nada mudou no pagamento.
+- **Para a frase continuar verdadeira, o preço tem que voltar a R$ 24,90 um dia** (risco de propaganda enganosa, o mesmo cuidado da Black Friday). Para encerrar: pix/index.ts mensal 24.9, e na página trocar R$ 19,90 por R$ 24,90, tirar o selo, o "De R$ 24,90 por" e o trecho do topo. Ver também VALORES do Pixel e e-mails.
+- Legendas dos reels V53 a V57 dizem só "R$ 19,90 por mês" (continua certo).
