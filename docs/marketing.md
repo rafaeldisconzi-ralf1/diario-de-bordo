@@ -172,6 +172,11 @@ Pasta `marketing/videos/v40-anuncios/` (roteiros, `gerar.py`, vozes, `out/*.mp4`
 | V50 caminhão parado (10/12; só cards + música, sem voz, 22,6 s; pasta v50-lote) | Caminhão parado custa quanto? Parcela 8.400 + seguro 1.350 + IPVA 300 + rastreador 150 = R$ 10.200 ÷ 30 = R$ 340/dia; 3 dias = R$ 1.020 · "Parou? Lança a diária" | idem |
 | V51 Zé correr a 90 (10/12; voz Arnold-Br, 29,3 s; para postar 11/12) | 1.000 km: 90 km/h a 2,3 km/l = 435 L x 80 km/h a 2,6 km/l = 385 L; 50 L x R$ 6,20 = R$ 310 para ganhar 1 h 20 · "Vale a pena?" | idem |
 | V52 gastos pequenos (10/12; só cards + música, sem voz, 22,6 s; para postar 12/12) | O que não entra no caderninho: chapa R$ 80 + borracharia R$ 60 + estacionamento R$ 40 = R$ 180/viagem x 8 = R$ 1.440/mês · "Lançou na hora? Nada some" | idem |
+| V53 pneu parcelado (23/12; só cards + música, 22,6 s; pasta v53-lote; postado 23/12) | Pneu de R$ 12.000 em 10x: lançar tudo de uma vez faz a conta mentir; parcelado vira R$ 1.200 por mês (recurso novo "gasto parcelado") · "Teste 7 dias grátis" | idem |
+| V54 consumo caiu (23/12; voz Arnold-Br, 25 s; para postar 24/12) | Consumo do Zé caiu de 2,5 para 2,3 km/l: 35 L a mais em 1.000 km x R$ 6,20 = R$ 217/viagem x 5 = R$ 1.085/mês · "Nem percebeu" | idem |
+| V55 Natal (23/12; só cards + música, 15,4 s; para postar 25/12) | Feliz Natal: quem roda hoje merece voltar com a conta feita | idem |
+| V56 meta 2027 (23/12; só cards + música, 22,6 s; para postar 26/12) | Sobrar R$ 6.000/mês = 4 viagens de R$ 1.500; com 3 viagens faltam R$ 1.500 · "Veja isso antes do fim do mês" | idem |
+| V57 fechou 2026 (23/12; voz Arnold-Br, 21,3 s; para postar 27/12) | Fechou 2026 sabendo quanto sobrou? Diesel, diária, frete que valeu mais · "Em 2027: cada viagem lançada" | idem |
 - Muse pesquisou 15 anúncios do nicho; a Biblioteca de Anúncios da Meta deu 403, então tempo rodando NÃO foi verificado. Padrão que se repete: pergunta com número nos 3 primeiros segundos, veredito antes de aceitar, conta fechando na tela, teste e preço só no fim.
 - Ficaram guardados: "Mão suja de graxa" (voz só na assinatura) e "Dois fretes" (já postado).
 - Skill `bressan-modelar` segue desligada (gasta crédito da KIE). Muse não manda DM para quem nunca escreveu (regra da Meta); só responde quem fala com a gente, com texto aprovado.

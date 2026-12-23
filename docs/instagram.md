@@ -242,3 +242,10 @@ Lido pela legenda (texto na tela + legenda do post). Não ouvi o áudio; li um q
 - Painel e Brasília estavam no mesmo horário hoje (o padrão do campo de hora veio 20 min à frente do relógio de Brasília). Conferir se o V50 saiu às 19h; se saiu às 17h, o fuso voltou a ser +2 h.
 - Caminho: Downloads do PC (`device_commit_files` a partir de /mnt/user-data/outputs) → `device_stage_files` → `file_upload` com origem https://business.facebook.com (mesmo método da seção 15). Vídeo 720x1280, ~800 kbps, até 3,1 MB.
 - Para a data: clicar no campo de data e escolher o dia no calendário; hora e minutos como na seção 15.
+
+## 23/12/2026 — V53 a V57 programados
+- Reels programados no Business Suite (só Instagram, 19:00): V53 qua 23/12, V54 qui 24/12, V55 sex 25/12 (Natal), V56 sáb 26/12, V57 dom 27/12. Legendas = `marketing/videos/v53-lote/legendas/V5x.txt`. Pedido do Rafael: "upe e agende".
+- Resolução 1080x1920 (V53 a V57), 3,2 a 3,6 MB, dentro do limite de 3,8 MB do `file_upload`. Isso resolve o aviso de 29/11 (cópias 720p com menos alcance).
+- Dica: na tela de legenda, clicar com as coordenadas na caixa (o clique por ref perdia o texto). Os botões Avançar funcionam por JS (texto do botão). Depois de Programar, a página vai sozinha para "Programados".
+- Aviso do Business Suite no topo: "Seus fundos pré-pagos acabaram" na conta de anúncios 1143873108021402. Anúncios pagos parados até adicionar fundos (só o Rafael pode).
+- Falta confirmar: se o V53 saiu às 19h de hoje (23/12).
