@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2b2e33">
-<meta name="app-version" content="nuvem-2026-12-07.1">
+<meta name="app-version" content="nuvem-2026-12-23.1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Diário de Bordo">
@@ -246,7 +246,7 @@ function calc(t){
   const km=t.kmFim&&t.kmIni?t.kmFim-t.kmIni:null;
   return {frete,diarias,nDias,receita,diesel,litros,gastos,adiant,comissao,km,media:km&&litros?km/litros:null,lucro:receita-comissao-diesel-gastos,aReceber:comissao-adiant};
 }
-const lbl=i=>i.tipo==='diesel'?'Diesel · '+fmtN(i.litros)+' L':i.tipo==='diaria'?'Diária · '+fmtN(i.dias,i.dias%1?1:0)+(i.dias===1?' dia':' dias'):esc(i.cat);
+const lbl=i=>i.tipo==='diesel'?'Diesel · '+fmtN(i.litros)+' L':i.tipo==='diaria'?'Diária · '+fmtN(i.dias,i.dias%1?1:0)+(i.dias===1?' dia':' dias'):esc(i.cat)+(i.parc?' · parcela '+i.parc.n+'/'+i.parc.de:'');
 const ativa=()=>S.trips.find(t=>t.status==='aberta');
 
 let view='inicio';
@@ -464,23 +464,61 @@ function gastei(ed,pre){
   const fora=t.itens===S.avulsos,lista=fora?CATS_FORA.concat(I.cat&&!CATS_FORA.includes(I.cat)?[I.cat]:[]):CATS.concat(I.cat&&!CATS.includes(I.cat)?[I.cat]:[]);
   open(`<h3>${ed?'Corrigir gasto':fora?'Gasto fora de viagem':'Gastei'}</h3><label class="f">Com o quê?</label>
    <div class="chips">${lista.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-cat="${c}">${c}</button>`).join('')}</div>
-   <label class="f">Valor (R$)<input id="val" inputmode="decimal" data-moeda value="${fmtIn(I.valor)}"></label>
-   ${fora?`<label class="f"><span>Dia do gasto <span class="h">(se não foi hoje, troque)</span></span><input id="dg" type="date" max="${hoje()}" value="${I.data||hoje()}"></label>`:''}
+   ${ed?'':`<label class="f">Pagou como?</label>
+   <div class="chips"><button class="chip" aria-pressed="true" data-pg="1">À vista</button><button class="chip" aria-pressed="false" data-pg="n">Parcelado</button></div>`}
+   <label class="f"><span id="vlab">${I.parc?'Valor desta parcela (R$)':'Valor (R$)'}</span><input id="val" inputmode="decimal" data-moeda value="${fmtIn(I.valor)}"></label>
+   ${ed?'':`<div id="parcbox" style="display:none;flex-direction:column;gap:10px">
+    <label class="f">Em quantas vezes?</label>
+    <div class="chips">${[2,3,4,5,6,8,10,12].map(n=>`<button class="chip" aria-pressed="false" data-np="${n}">${n}x</button>`).join('')}</div>
+    <label class="f"><span>Outro número de parcelas <span class="h">(até 60)</span></span><input id="np" inputmode="numeric" autocomplete="off"></label>
+    <div class="calc" id="pcalc">Escolha em quantas vezes.</div></div>`}
+   ${fora||!ed?`<label class="f"><span id="dlab">Dia do gasto <span class="h">(se não foi hoje, troque)</span></span><input id="dg" type="date" ${I.parc?'':`max="${hoje()}"`} value="${I.data||hoje()}"></label>`:''}
    <label class="f"><span>Observação <span class="h">(opcional)</span></span><input id="obs" autocomplete="off" value="${esc(I.obs||'')}"></label>`,
-  (ac)=>{const val=num(v('val'));if(!cat)return 'Escolha com o que gastou.';if(!(val>0))return 'Coloque o valor.';
-    const dia=fora?(v('dg')||hoje()):(I.data||hoje());if(dia>hoje())return 'Essa data ainda não chegou. Confira o dia.';
-    const velho=(new Date(hoje())-new Date(dia))/864e5>60;
+  (ac)=>{const val=num(v('val'));if(!cat)return 'Escolha com o que gastou.';if(!(val>0))return parc?'Coloque o valor total.':'Coloque o valor.';
+    if(parc&&!(np>=2&&np<=60))return 'Escolha em quantas vezes parcelou.';
+    const temDia=!!document.getElementById('dg');
+    const dia=temDia?(v('dg')||hoje()):(I.data||hoje());if(dia>hoje()&&!I.parc&&!parc)return 'Essa data ainda não chegou. Confira o dia.';
+    if(parc&&(new Date(dia)-new Date(hoje()))/864e5>62)return 'A 1ª parcela pode ser no máximo daqui a 2 meses. Confira o dia.';
+    const velho=!I.parc&&(new Date(hoje())-new Date(dia))/864e5>60;
     const item={id:uid(),tipo:'gasto',cat,valor:val,data:dia,obs:v('obs').trim(),criado:Date.now()};
-    const lim=LIMITE_GASTO[cat]||5000,fx=dividido('val',100,1,lim);
+    const lim=LIMITE_GASTO[cat]||5000,vp=parc?val/np:val,fx=dividido('val',100,1,parc?lim*np:lim);
     const a=confere(ac,[
-      {se:val>lim,key:'alto',msg:`${brl(val)} com ${cat.toLowerCase()} parece muito.${fx?` Você quis dizer ${brl(fx)}?`:''}`,fix:fx&&fixVal('val',fx)},
+      {se:vp>lim,key:'alto',msg:`${brl(val)} com ${cat.toLowerCase()} parece muito.${fx?` Você quis dizer ${brl(fx)}?`:''}`,fix:fx&&fixVal('val',fx)},
       {se:val<1,key:'baixo',msg:`${brl(val)} parece pouco. Confere o valor?`},
       {se:velho,key:'velho',msg:`O dia ${dia.split('-').reverse().join('/')} já faz mais de 2 meses. Está certo?`},
       {se:!ed&&repetido(t.itens,item),key:'rep',msg:`Você já lançou ${cat} de ${brl(val)} agora há pouco. Lançar de novo?`}]);
     if(a)return a;
     if(ed){Object.assign(ed.item,{cat,valor:val,obs:item.obs,data:dia});save();ed.depois();return}
+    if(parc){const ps=parcelas(item,np);S.avulsos.push(...ps);save();
+      setTimeout(()=>toast(`${np} parcelas de ${brl(ps[0].valor)} lançadas: uma por mês, até ${nomeMes(ps[np-1].data.slice(0,7)).toLowerCase()}`));return}
     t.itens.push(item);save();setTimeout(()=>toast(dia===hoje()?'Gasto salvo':'Gasto salvo no dia '+dia.split('-').reverse().slice(0,2).join('/')))});
   document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;document.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  // parcelado: o valor vira o total e o app lança uma parcela por mês
+  let parc=false,np=0;if(ed)return;
+  const box=document.getElementById('parcbox'),pc=document.getElementById('pcalc'),dg=document.getElementById('dg'),dl=document.getElementById('dlab');
+  const mostra=(el,sim)=>el.style.display=sim?'flex':'none';
+  if(!fora)mostra(dg.closest('label'),false);
+  const conta=()=>{const tot=num(v('val'))||0;
+    if(!(np>=2))return pc.textContent='Escolha em quantas vezes.';
+    const d=(v('dg')||hoje()).split('-');
+    pc.textContent=`${np}x de ${brl(Math.round(tot/np*100)/100)}`+(tot?'':' (coloque o valor total)')+` · a 1ª no dia ${d[2]}/${d[1]}, depois todo mês no dia ${+d[2]}.`};
+  document.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{parc=b.dataset.pg==='n';
+    document.querySelectorAll('[data-pg]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    mostra(box,parc);document.getElementById('vlab').textContent=parc?'Valor total (R$)':'Valor (R$)';
+    mostra(dg.closest('label'),fora||parc);if(parc)dg.removeAttribute('max');else dg.max=hoje();dl.innerHTML=parc?'Dia da 1ª parcela <span class="h">(pode ser no mês que vem)</span>':'Dia do gasto <span class="h">(se não foi hoje, troque)</span>';conta()});
+  document.querySelectorAll('[data-np]').forEach(b=>b.onclick=()=>{np=+b.dataset.np;document.getElementById('np').value='';
+    document.querySelectorAll('[data-np]').forEach(x=>x.setAttribute('aria-pressed',x===b));conta()});
+  document.getElementById('np').oninput=e=>{np=Math.floor(num(e.target.value))||0;document.querySelectorAll('[data-np]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.np===np));conta()};
+  document.getElementById('val').addEventListener('input',conta);dg.addEventListener('input',conta);
+}
+// cria as parcelas: mesmo dia todo mês (dia 31 vira o último dia do mês), centavos que sobram vão na última
+function parcelas(base,n){
+  const [y,m,d]=base.data.split('-').map(Number),grupo=uid(),cada=Math.floor(base.valor/n*100)/100,out=[];
+  for(let k=0;k<n;k++){const mm=m-1+k,ano=y+Math.floor(mm/12),mes=mm%12,ult=new Date(Date.UTC(ano,mes+1,0)).getUTCDate();
+    const data=`${ano}-${String(mes+1).padStart(2,'0')}-${String(Math.min(d,ult)).padStart(2,'0')}`;
+    const valor=k===n-1?Math.round((base.valor-cada*(n-1))*100)/100:cada;
+    out.push({...base,id:uid(),valor,data,parc:{n:k+1,de:n,grupo,total:base.valor}});}
+  return out;
 }
 function diaria(ed,pre){
   if(ed&&!ed.t)ed=null;
@@ -559,8 +597,12 @@ function editar(tid,iid,fromDetail){
 }
 function askDel(tid,iid,fromDetail){
   const t=tid==='avulso'?{itens:S.avulsos}:S.trips.find(x=>x.id===tid);const i=t.itens.find(x=>x.id===iid);
+  const prox=i.parc?S.avulsos.filter(x=>x.parc&&x.parc.grupo===i.parc.grupo&&x.parc.n>i.parc.n):[];
   open(`<h3>Apagar lançamento?</h3><p style="margin:0">${lbl(i)} de ${brl(i.valor)} em ${dBR(i.data)}.</p>
-   <button class="save dark" id="sim" style="min-height:60px;border-radius:12px;font-weight:700;font-size:18px">Sim, apagar</button>`,null);
+   <button class="save dark" id="sim" style="min-height:60px;border-radius:12px;font-weight:700;font-size:18px">${prox.length?'Apagar só esta parcela':'Sim, apagar'}</button>
+   ${prox.length?`<button class="save dark" id="simtodas" style="min-height:60px;border-radius:12px;font-weight:700;font-size:18px">Apagar esta e as próximas ${prox.length}</button>`:''}`,null);
+  const st=document.getElementById('simtodas');
+  if(st)st.onclick=()=>{const fora=new Set([iid,...prox.map(x=>x.id)]);S.avulsos=S.avulsos.filter(x=>!fora.has(x.id));save();close();render();toast((prox.length+1)+' parcelas apagadas')};
   document.getElementById('sim').onclick=()=>{t.itens.splice(t.itens.findIndex(x=>x.id===iid),1);save();close();render();if(fromDetail)detalhe(tid);toast('Lançamento apagado')};
 }
 function limpar(){
@@ -582,7 +624,7 @@ function mesesComDados(){
   const m=new Set([hoje().slice(0,7)]);
   S.trips.forEach(t=>m.add(mesViagem(t)));
   S.avulsos.forEach(i=>i.data&&m.add(i.data.slice(0,7)));
-  return [...m].sort().reverse().slice(0,12);
+  return [...m].filter(x=>x<=hoje().slice(0,7)).sort().reverse().slice(0,12);
 }
 function carregarXlsx(){
   if(window.XLSX)return Promise.resolve();

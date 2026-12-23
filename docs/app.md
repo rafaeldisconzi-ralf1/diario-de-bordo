@@ -152,3 +152,10 @@ Sem mudança (anotado):
 - Quem paga antes de criar conta ganha os 7 dias do teste + os dias pagos (os dias contam a partir da entrada).
 - Estorno ou contestação no Mercado Pago não tira o acesso sozinho: tirar à mão se acontecer.
 - `aplicar_pagamentos` usa a data do servidor (UTC): pagando depois das 21h, a pessoa pode ganhar 1 dia a mais. Inofensivo.
+
+## Gasto parcelado (23/12/2026, ideia do pai do Rafael)
+- Em "Gastei" (nova despesa) há "Pagou como? À vista / Parcelado". Parcelado: o valor vira o **total**, escolhe 2x a 12x (ou digita até 60) e o dia da 1ª parcela (pode ser até 2 meses à frente).
+- O app cria uma parcela por mês em `S.avulsos` (gastos do mês, mesmo se lançado durante uma viagem), no mesmo dia (dia 31 vira o último dia do mês). Os centavos que sobram vão na última. Cada parcela tem `parc:{n,de,grupo,total}` e aparece como "Manutenção · parcela 3/10".
+- Cada parcela entra no resumo e no relatório do seu próprio mês. Meses futuros não aparecem na lista do relatório.
+- Editar mexe só naquela parcela. Apagar oferece "só esta parcela" ou "esta e as próximas".
+- Função `parcelas(base,n)`. Testado com Playwright (10x de R$ 3.000 a partir de 31/12; 1.000 em 3x = 333,33 + 333,33 + 333,34).
