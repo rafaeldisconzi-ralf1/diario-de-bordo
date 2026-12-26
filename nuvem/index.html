@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2b2e33">
-<meta name="app-version" content="nuvem-2026-12-23.1">
+<meta name="app-version" content="nuvem-2026-12-25.1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Diário de Bordo">
@@ -288,6 +288,8 @@ function inicio(){
     <button class="btn full chegada" data-a="fechar">${ICON.flag}Cheguei, encerrar viagem</button>
     <button class="link" data-a="editv" data-t="${t.id}" style="align-self:center;font-size:16px">Corrigir dados da viagem (cidades, frete, km)</button>
     <h2>Lançamentos desta viagem</h2>${itens(t)}`;
+    const ym=hoje().slice(0,7),av=S.avulsos.filter(i=>(i.data||'').slice(0,7)===ym);
+    if(av.length)h+=`<h2>Gastos do mês fora da viagem</h2><p class="muted" style="margin:-6px 0 0">Parcelas e gastos que não são desta viagem. Entram no resumo do mês.</p>`+itens({id:'avulso',itens:av});
   }
   h+=resumoMes();
   return h;
@@ -310,7 +312,8 @@ function resumoMes(){
   tot.diesel+=avD;tot.gastos+=avG;tot.lucro-=avD+avG;
   const avDi=av.filter(i=>i.tipo==='diaria'),avR=avDi.reduce((a,i)=>a+i.valor,0),avC=avDi.reduce((a,i)=>a+i.valor*(i.comissao||0)/100,0);
   tot.frete+=avR;tot.diarias+=avR;tot.comissao+=avC;tot.lucro+=avR-avC;
-  return `<h2>Resumo ${label===`este mês`?`deste mês`:`de `+label}</h2>
+  const nv=ts.length,quais=label===`este mês`?`de ${nomeMes(ym).split(' ')[0].toLowerCase()}`:`de `+label;
+  return `<h2>Resumo ${quais}</h2><p class="muted" style="margin:-6px 0 0">Soma ${nv===1?'da viagem':nv>1?`das ${nv} viagens`:'dos lançamentos'} do mês${avG||avD?' e dos gastos fora de viagem':''}.</p>
   <div class="stats">
    <div class="stat"><div class="l">Faturamento</div><div class="v">${brl(tot.frete)}</div>${tot.diarias?`<div class="note nums">${brl(tot.diarias)} de diárias</div>`:''}</div>
    <div class="stat"><div class="l">Diesel</div><div class="v">${brl(tot.diesel)}</div></div>
@@ -490,7 +493,7 @@ function gastei(ed,pre){
     if(a)return a;
     if(ed){Object.assign(ed.item,{cat,valor:val,obs:item.obs,data:dia});save();ed.depois();return}
     if(parc){const ps=parcelas(item,np);S.avulsos.push(...ps);save();
-      setTimeout(()=>toast(`${np} parcelas de ${brl(ps[0].valor)} lançadas: uma por mês, até ${nomeMes(ps[np-1].data.slice(0,7)).toLowerCase()}`));return}
+      setTimeout(()=>toast(`${np} parcelas de ${brl(ps[0].valor)} lançadas: uma por mês, até ${nomeMes(ps[np-1].data.slice(0,7)).toLowerCase()}${fora?'':'. Ficam em Gastos do mês fora da viagem'}`));return}
     t.itens.push(item);save();setTimeout(()=>toast(dia===hoje()?'Gasto salvo':'Gasto salvo no dia '+dia.split('-').reverse().slice(0,2).join('/')))});
   document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;document.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
   // parcelado: o valor vira o total e o app lança uma parcela por mês

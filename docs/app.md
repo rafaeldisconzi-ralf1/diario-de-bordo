@@ -159,3 +159,4 @@ Sem mudança (anotado):
 - Cada parcela entra no resumo e no relatório do seu próprio mês. Meses futuros não aparecem na lista do relatório.
 - Editar mexe só naquela parcela. Apagar oferece "só esta parcela" ou "esta e as próximas".
 - Função `parcelas(base,n)`. Testado com Playwright (10x de R$ 3.000 a partir de 31/12; 1.000 em 3x = 333,33 + 333,33 + 333,34).
+- 25/12/2026: com uma viagem aberta, as parcelas (que vão para os gastos do mês) não apareciam no Início, e o usuário podia achar que não salvou e lançar de novo. Agora, em viagem, o Início mostra também "Gastos do mês fora da viagem". O resumo diz "Resumo de <mês> · Soma das N viagens do mês", para não confundir o faturamento do mês com o da viagem.
